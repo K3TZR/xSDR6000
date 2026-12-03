@@ -637,6 +637,8 @@ extension PanadapterViewController {
         _params.panadapter.xPixels = view.frame.width
         _params.panadapter.yPixels = view.frame.height
         
+//        print("----->>>>> width = \(view.frame.width), height = \(view.frame.height)")
+      
         // update the Constant values with the new size
         _panadapterRenderer.setConstants(size: view.frame.size)
         

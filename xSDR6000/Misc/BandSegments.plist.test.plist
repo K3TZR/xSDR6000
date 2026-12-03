@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>band</key>
+		<string>160</string>
+		<key>segment</key>
+		<string>Phone &amp; CW</string>
+		<key>start</key>
+		<string>1800000</string>
+		<key>end</key>
+		<string>2000000</string>
+		<key>startIsEdge</key>
+		<string>1</string>
+		<key>endIsEdge</key>
+		<string>1</string>
+		<key>useMarkers</key>
+		<string>1</string>
+		<key>enabled</key>
+		<string>1</string>
+	</dict>
+	<dict>
+		<key>band</key>
+		<string>GEN</string>
+		<key>segment</key>
+		<string></string>
+		<key>start</key>
+		<string>0</string>
+		<key>end</key>
+		<string>60000000</string>
+		<key>startIsEdge</key>
+		<string>0</string>
+		<key>endIsEdge</key>
+		<string>0</string>
+		<key>useMarkers</key>
+		<string>0</string>
+		<key>enabled</key>
+		<string>1</string>
+	</dict>
+</array>
+</plist>

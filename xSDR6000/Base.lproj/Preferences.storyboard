@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="16097" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="jcl-33-LeA">
+<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="jcl-33-LeA">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="16097"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="21507"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -77,14 +77,14 @@
             <objects>
                 <viewController title="Colors" id="3IL-Xb-5ey" userLabel="Colors Tab" customClass="ColorsPrefsViewController" customModule="xSDR6000" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" id="VEM-Wk-vwv" userLabel="Colors view">
-                        <rect key="frame" x="0.0" y="0.0" width="600" height="400"/>
+                        <rect key="frame" x="0.0" y="0.0" width="606" height="400"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="21" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kUW-DV-7jY" userLabel="Left Stack View">
-                                <rect key="frame" x="20" y="131" width="226" height="209"/>
+                                <rect key="frame" x="20" y="131" width="232" height="209"/>
                                 <subviews>
                                     <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Dff-WG-LiQ" userLabel="Spectrum Stack View">
-                                        <rect key="frame" x="0.0" y="184" width="226" height="25"/>
+                                        <rect key="frame" x="0.0" y="184" width="232" height="25"/>
                                         <subviews>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xFJ-0s-oMc" userLabel="Spectrum label">
                                                 <rect key="frame" x="-2" y="5" width="77" height="16"/>
@@ -95,7 +95,7 @@
                                                 </textFieldCell>
                                             </textField>
                                             <colorWell identifier="spectrum" translatesAutoresizingMaskIntoConstraints="NO" id="Xyk-ry-DaE" userLabel="Spectrum Color Well">
-                                                <rect key="frame" x="103" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="100" y="-2" width="56" height="29"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="50" id="JKx-WQ-Kej"/>
                                                     <constraint firstAttribute="height" constant="25" id="geg-d7-SH4"/>
@@ -106,7 +106,7 @@
                                                 </connections>
                                             </colorWell>
                                             <button identifier="SpectrumReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="3Co-Ab-OfB">
-                                                <rect key="frame" x="183" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="183" y="4" width="49" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="FKw-cV-go0">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -128,7 +128,7 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="0a4-gm-ppY" userLabel="Frequency Legend Stack View">
-                                        <rect key="frame" x="0.0" y="138" width="226" height="25"/>
+                                        <rect key="frame" x="0.0" y="138" width="232" height="25"/>
                                         <subviews>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dGa-yj-sZh" userLabel="Frequency label">
                                                 <rect key="frame" x="-2" y="5" width="77" height="16"/>
@@ -139,14 +139,14 @@
                                                 </textFieldCell>
                                             </textField>
                                             <colorWell identifier="frequencyLegend" translatesAutoresizingMaskIntoConstraints="NO" id="Wi4-40-WxH" userLabel="Frequency Legend Color Well">
-                                                <rect key="frame" x="103" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="100" y="-2" width="56" height="29"/>
                                                 <color key="color" red="0.05813049898" green="0.055541899059999997" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
                                                     <action selector="colors:" target="3IL-Xb-5ey" id="eij-aa-mjG"/>
                                                 </connections>
                                             </colorWell>
                                             <button identifier="FrequencyLegendReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="2e4-6H-iYb">
-                                                <rect key="frame" x="183" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="183" y="4" width="49" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="1m7-1M-5W2">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -168,7 +168,7 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fZ8-3h-joP" userLabel="Db Legend Stack View">
-                                        <rect key="frame" x="0.0" y="92" width="226" height="25"/>
+                                        <rect key="frame" x="0.0" y="92" width="232" height="25"/>
                                         <subviews>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bmD-e6-hXJ" userLabel="Db Level label">
                                                 <rect key="frame" x="-2" y="5" width="77" height="16"/>
@@ -179,14 +179,14 @@
                                                 </textFieldCell>
                                             </textField>
                                             <colorWell identifier="dbLegend" translatesAutoresizingMaskIntoConstraints="NO" id="Iwh-pb-hkL" userLabel="dbLegend Color Well">
-                                                <rect key="frame" x="103" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="100" y="-2" width="56" height="29"/>
                                                 <color key="color" red="0.05813049898" green="0.055541899059999997" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
                                                     <action selector="colors:" target="3IL-Xb-5ey" id="Eh6-AX-vdj"/>
                                                 </connections>
                                             </colorWell>
                                             <button identifier="DbLegendReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="qxd-k5-x4E">
-                                                <rect key="frame" x="183" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="183" y="4" width="49" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="mja-cw-lEc">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -208,7 +208,7 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Z1T-hZ-ITU" userLabel="Grid Lines Stack View">
-                                        <rect key="frame" x="0.0" y="46" width="226" height="25"/>
+                                        <rect key="frame" x="0.0" y="46" width="232" height="25"/>
                                         <subviews>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="3UA-tg-uEL" userLabel="Grid Lines label">
                                                 <rect key="frame" x="-2" y="5" width="77" height="16"/>
@@ -219,14 +219,14 @@
                                                 </textFieldCell>
                                             </textField>
                                             <colorWell identifier="gridLine" translatesAutoresizingMaskIntoConstraints="NO" id="WyR-v8-h7E" userLabel="Grid Lines Color Well">
-                                                <rect key="frame" x="103" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="100" y="-2" width="56" height="29"/>
                                                 <color key="color" red="0.05813049898" green="0.055541899059999997" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
                                                     <action selector="colors:" target="3IL-Xb-5ey" id="RaA-8j-CB0"/>
                                                 </connections>
                                             </colorWell>
                                             <button identifier="GridLineReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="kz5-ub-aFd">
-                                                <rect key="frame" x="183" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="183" y="4" width="49" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="tma-RY-4bD">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -248,7 +248,7 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="0uO-JY-iCS" userLabel="Background Stack View">
-                                        <rect key="frame" x="0.0" y="0.0" width="226" height="25"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="232" height="25"/>
                                         <subviews>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="eDo-xJ-0kF" userLabel="Background label">
                                                 <rect key="frame" x="-2" y="5" width="77" height="16"/>
@@ -259,14 +259,14 @@
                                                 </textFieldCell>
                                             </textField>
                                             <colorWell identifier="spectrumBackground" translatesAutoresizingMaskIntoConstraints="NO" id="rMS-7y-HFo" userLabel="Spectrum Background Color Well">
-                                                <rect key="frame" x="103" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="100" y="-2" width="56" height="29"/>
                                                 <color key="color" red="0.05813049898" green="0.055541899059999997" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
                                                     <action selector="colors:" target="3IL-Xb-5ey" id="lTW-zL-OEv"/>
                                                 </connections>
                                             </colorWell>
                                             <button identifier="SpectrumBackgroundReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="kRf-mD-hMd">
-                                                <rect key="frame" x="183" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="183" y="4" width="49" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" identifier="SpectrumBackgroundReset" inset="2" id="rLF-2H-fOp">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -342,16 +342,16 @@
                                 </customSpacing>
                             </stackView>
                             <box horizontalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="DOX-8z-A8u">
-                                <rect key="frame" x="258" y="0.0" width="5" height="400"/>
+                                <rect key="frame" x="261" y="0.0" width="5" height="400"/>
                             </box>
                             <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="20" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="K2N-AR-0ZL" userLabel="Right Stack View">
-                                <rect key="frame" x="296" y="93" width="264" height="287"/>
+                                <rect key="frame" x="296" y="93" width="270" height="287"/>
                                 <subviews>
                                     <stackView distribution="fill" orientation="horizontal" alignment="top" spacing="43" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9ve-A0-6V4" userLabel="Labels Stack View">
-                                        <rect key="frame" x="45" y="270" width="164" height="17"/>
+                                        <rect key="frame" x="45" y="270" width="170" height="17"/>
                                         <subviews>
                                             <textField verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="tKK-Wu-rZO" userLabel="Active label">
-                                                <rect key="frame" x="-2" y="1" width="77" height="16"/>
+                                                <rect key="frame" x="-2" y="1" width="83" height="16"/>
                                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Active" id="mE2-Vf-05t">
                                                     <font key="font" metaFont="system"/>
                                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -359,7 +359,7 @@
                                                 </textFieldCell>
                                             </textField>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="s65-VY-vFj" userLabel="Inactive label">
-                                                <rect key="frame" x="114" y="1" width="52" height="16"/>
+                                                <rect key="frame" x="120" y="1" width="52" height="16"/>
                                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Inactive" id="zSL-7w-xjg">
                                                     <font key="font" metaFont="system"/>
                                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -377,7 +377,7 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fillProportionally" orientation="horizontal" alignment="centerY" spacing="12" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Rz0-xa-hQK" userLabel="Tnf Stack View">
-                                        <rect key="frame" x="0.0" y="225" width="264" height="25"/>
+                                        <rect key="frame" x="0.0" y="225" width="270" height="25"/>
                                         <subviews>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="eM6-d3-Bc3" userLabel="Tnf label">
                                                 <rect key="frame" x="-2" y="5" width="34" height="16"/>
@@ -388,7 +388,7 @@
                                                 </textFieldCell>
                                             </textField>
                                             <colorWell identifier="tnfActive" translatesAutoresizingMaskIntoConstraints="NO" id="tcB-Ys-pgW" userLabel="Tnf Active Color Well">
-                                                <rect key="frame" x="42" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="39" y="-2" width="56" height="29"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="50" id="8QC-xf-R32"/>
                                                     <constraint firstAttribute="height" constant="25" id="SmL-eH-H4C"/>
@@ -399,7 +399,7 @@
                                                 </connections>
                                             </colorWell>
                                             <button identifier="TnfActiveReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="XMY-KY-HBE">
-                                                <rect key="frame" x="104" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="104" y="4" width="46" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="OZ6-IG-mXY">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -409,14 +409,14 @@
                                                 </connections>
                                             </button>
                                             <colorWell identifier="tnfInactive" translatesAutoresizingMaskIntoConstraints="NO" id="iaJ-7H-4XK" userLabel="Tnf Inactive Color Well">
-                                                <rect key="frame" x="159" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="159" y="-2" width="56" height="29"/>
                                                 <color key="color" red="0.05813049898" green="0.055541899059999997" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
                                                     <action selector="colors:" target="3IL-Xb-5ey" id="lCQ-rZ-6C0"/>
                                                 </connections>
                                             </colorWell>
                                             <button identifier="TnfInactiveReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="7ub-xn-xvs">
-                                                <rect key="frame" x="221" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="224" y="4" width="46" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="bVT-eE-8ST">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -446,7 +446,7 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fillProportionally" orientation="horizontal" alignment="centerY" spacing="12" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1xc-zn-aPf" userLabel="Slices Stack View">
-                                        <rect key="frame" x="0.0" y="180" width="264" height="25"/>
+                                        <rect key="frame" x="0.0" y="180" width="270" height="25"/>
                                         <subviews>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="N8N-xp-bll" userLabel="Slices label">
                                                 <rect key="frame" x="-2" y="5" width="34" height="16"/>
@@ -457,14 +457,14 @@
                                                 </textFieldCell>
                                             </textField>
                                             <colorWell identifier="sliceActive" translatesAutoresizingMaskIntoConstraints="NO" id="P5o-wZ-CxB" userLabel="Slice Active Color Well">
-                                                <rect key="frame" x="42" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="39" y="-2" width="56" height="29"/>
                                                 <color key="color" red="0.05813049898" green="0.055541899059999997" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
                                                     <action selector="colors:" target="3IL-Xb-5ey" id="Qxf-26-orm"/>
                                                 </connections>
                                             </colorWell>
                                             <button identifier="SliceActiveReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="FJS-Si-qWa">
-                                                <rect key="frame" x="104" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="104" y="4" width="46" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="2qW-nF-njp">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -474,14 +474,14 @@
                                                 </connections>
                                             </button>
                                             <colorWell identifier="sliceInactive" translatesAutoresizingMaskIntoConstraints="NO" id="BgP-dp-Luy" userLabel="Slice Inactive Color Well">
-                                                <rect key="frame" x="159" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="159" y="-2" width="56" height="29"/>
                                                 <color key="color" red="0.05813049898" green="0.055541899059999997" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
                                                     <action selector="colors:" target="3IL-Xb-5ey" id="XIF-eU-2RW"/>
                                                 </connections>
                                             </colorWell>
                                             <button identifier="SliceInactiveReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="lAL-Gd-3tP">
-                                                <rect key="frame" x="221" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="224" y="4" width="46" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="dwo-9y-ZYm">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -507,10 +507,10 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fillProportionally" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dpy-7d-z4o" userLabel="Slice Filter Stack View">
-                                        <rect key="frame" x="0.0" y="135" width="242" height="25"/>
+                                        <rect key="frame" x="0.0" y="135" width="248" height="25"/>
                                         <subviews>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="uDI-7p-NKC" userLabel="Slice Filter label">
-                                                <rect key="frame" x="-2" y="5" width="93" height="16"/>
+                                                <rect key="frame" x="-2" y="5" width="96" height="16"/>
                                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Slice Filter" id="69x-Ge-u1N">
                                                     <font key="font" metaFont="system"/>
                                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -518,14 +518,14 @@
                                                 </textFieldCell>
                                             </textField>
                                             <colorWell identifier="sliceFilter" translatesAutoresizingMaskIntoConstraints="NO" id="Sox-99-8dt" userLabel="Slice Filter Color Well">
-                                                <rect key="frame" x="119" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="119" y="-2" width="56" height="29"/>
                                                 <color key="color" red="0.05813049898" green="0.055541899059999997" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
                                                     <action selector="colors:" target="3IL-Xb-5ey" id="R4e-xG-yJb"/>
                                                 </connections>
                                             </colorWell>
                                             <button identifier="SliceFilterReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Xgp-qY-Kxh">
-                                                <rect key="frame" x="199" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="202" y="4" width="46" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="qmj-sj-cbu">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -547,10 +547,10 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fillProportionally" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Bo6-H6-Ff6" userLabel="Marker Stack View">
-                                        <rect key="frame" x="0.0" y="90" width="242" height="25"/>
+                                        <rect key="frame" x="0.0" y="90" width="248" height="25"/>
                                         <subviews>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="yoe-LH-ULa" userLabel="Marker label">
-                                                <rect key="frame" x="-2" y="5" width="93" height="16"/>
+                                                <rect key="frame" x="-2" y="5" width="96" height="16"/>
                                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Marker" id="ejr-xu-Zgu">
                                                     <font key="font" metaFont="system"/>
                                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -558,14 +558,14 @@
                                                 </textFieldCell>
                                             </textField>
                                             <colorWell identifier="marker" translatesAutoresizingMaskIntoConstraints="NO" id="6Di-5v-mpw" userLabel="Marker Color Well">
-                                                <rect key="frame" x="119" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="119" y="-2" width="56" height="29"/>
                                                 <color key="color" red="0.05813049898" green="0.055541899059999997" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
                                                     <action selector="colors:" target="3IL-Xb-5ey" id="5Tu-c3-h1M"/>
                                                 </connections>
                                             </colorWell>
                                             <button identifier="MarkerReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8O6-cr-jU4">
-                                                <rect key="frame" x="199" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="202" y="4" width="46" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="7cP-qD-UBO">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -587,10 +587,10 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fillProportionally" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1fO-8x-KpD" userLabel="Segment Edge Stack View">
-                                        <rect key="frame" x="0.0" y="45" width="242" height="25"/>
+                                        <rect key="frame" x="0.0" y="45" width="248" height="25"/>
                                         <subviews>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="991-Qa-Xke" userLabel="Segment Edge label">
-                                                <rect key="frame" x="-2" y="5" width="93" height="16"/>
+                                                <rect key="frame" x="-2" y="5" width="96" height="16"/>
                                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Segment Edge" id="Osz-6U-Daf">
                                                     <font key="font" metaFont="system"/>
                                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -598,14 +598,14 @@
                                                 </textFieldCell>
                                             </textField>
                                             <colorWell identifier="markerSegment" translatesAutoresizingMaskIntoConstraints="NO" id="mlF-LR-Qf3" userLabel="Segment Edge Color Well">
-                                                <rect key="frame" x="119" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="119" y="-2" width="56" height="29"/>
                                                 <color key="color" red="0.05813049898" green="0.055541899059999997" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
                                                     <action selector="colors:" target="3IL-Xb-5ey" id="ZkA-X2-20W"/>
                                                 </connections>
                                             </colorWell>
                                             <button identifier="MarkerSegmentReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="AgC-1q-jm2">
-                                                <rect key="frame" x="199" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="202" y="4" width="46" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="Qpv-PL-zEu">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -627,10 +627,10 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fillProportionally" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7d9-Vm-QFQ" userLabel="Band Edge Stack View">
-                                        <rect key="frame" x="0.0" y="0.0" width="242" height="25"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="248" height="25"/>
                                         <subviews>
                                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7Pn-S1-JXP" userLabel="Band Edge label">
-                                                <rect key="frame" x="-2" y="5" width="93" height="16"/>
+                                                <rect key="frame" x="-2" y="5" width="96" height="16"/>
                                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Band Edge" id="IRb-WU-qWE">
                                                     <font key="font" metaFont="system"/>
                                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -638,14 +638,14 @@
                                                 </textFieldCell>
                                             </textField>
                                             <colorWell identifier="markerEdge" translatesAutoresizingMaskIntoConstraints="NO" id="dbk-Wt-WNv" userLabel="Band Edge Color Well">
-                                                <rect key="frame" x="119" y="0.0" width="50" height="25"/>
+                                                <rect key="frame" x="119" y="-2" width="56" height="29"/>
                                                 <color key="color" red="0.05813049898" green="0.055541899059999997" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
                                                     <action selector="colors:" target="3IL-Xb-5ey" id="dx2-Be-z94"/>
                                                 </connections>
                                             </colorWell>
                                             <button identifier="MarkerEdgeReset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8d9-58-5x8">
-                                                <rect key="frame" x="199" y="5" width="43" height="14"/>
+                                                <rect key="frame" x="202" y="4" width="46" height="18"/>
                                                 <buttonCell key="cell" type="inline" title="RESET" bezelStyle="inline" alignment="center" borderStyle="border" inset="2" id="t2E-kx-OSk">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="miniSystemBold"/>
@@ -740,7 +740,7 @@
                                 </customSpacing>
                             </stackView>
                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="lAq-74-yVa">
-                                <rect key="frame" x="493" y="13" width="93" height="32"/>
+                                <rect key="frame" x="506" y="13" width="87" height="32"/>
                                 <buttonCell key="cell" type="push" title="Reset All" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="NAy-jF-VXV">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="system"/>
@@ -799,17 +799,17 @@
                             <box title="Radio Information" translatesAutoresizingMaskIntoConstraints="NO" id="nwu-TN-iWf" userLabel="Radio Information box">
                                 <rect key="frame" x="17" y="226" width="566" height="144"/>
                                 <view key="contentView" id="YKB-O8-nZS">
-                                    <rect key="frame" x="3" y="3" width="560" height="126"/>
+                                    <rect key="frame" x="4" y="5" width="558" height="124"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <stackView distribution="fillEqually" orientation="vertical" alignment="leading" spacing="20" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="YCs-8F-cnh" userLabel="Left Stack View">
-                                            <rect key="frame" x="20" y="20" width="260" height="91"/>
+                                            <rect key="frame" x="20" y="20" width="258" height="91"/>
                                             <subviews>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Y2c-Aj-Ggz" userLabel="Radio SN Stack View">
-                                                    <rect key="frame" x="0.0" y="74" width="260" height="17"/>
+                                                    <rect key="frame" x="0.0" y="74" width="258" height="17"/>
                                                     <subviews>
                                                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Shr-0h-xix">
-                                                            <rect key="frame" x="-2" y="1" width="148" height="16"/>
+                                                            <rect key="frame" x="-2" y="1" width="146" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="clipping" title="Radio SN:" id="iLU-QA-sXD">
                                                                 <font key="font" usesAppearanceFont="YES"/>
                                                                 <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -817,7 +817,7 @@
                                                             </textFieldCell>
                                                         </textField>
                                                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="OJ0-DD-LIw">
-                                                            <rect key="frame" x="172" y="1" width="90" height="16"/>
+                                                            <rect key="frame" x="170" y="1" width="90" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="clipping" enabled="NO" placeholderString="Serial Number" id="F9p-2k-94Z">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -835,10 +835,10 @@
                                                     </customSpacing>
                                                 </stackView>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Nyu-xQ-3Fn" userLabel="HW Version Stack View">
-                                                    <rect key="frame" x="0.0" y="37" width="260" height="17"/>
+                                                    <rect key="frame" x="0.0" y="37" width="258" height="17"/>
                                                     <subviews>
                                                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="gWN-xx-dba">
-                                                            <rect key="frame" x="-2" y="1" width="148" height="16"/>
+                                                            <rect key="frame" x="-2" y="1" width="146" height="16"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="75" id="FXv-fz-01e"/>
                                                             </constraints>
@@ -849,7 +849,7 @@
                                                             </textFieldCell>
                                                         </textField>
                                                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="K2q-2l-60I">
-                                                            <rect key="frame" x="172" y="1" width="90" height="16"/>
+                                                            <rect key="frame" x="170" y="1" width="90" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="clipping" enabled="NO" placeholderString="v20.100.200" id="WnS-ew-6mD">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -867,10 +867,10 @@
                                                     </customSpacing>
                                                 </stackView>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="oiV-zt-JqW" userLabel="Options Stack View">
-                                                    <rect key="frame" x="0.0" y="0.0" width="260" height="17"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="258" height="17"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="CdO-iB-6Fe">
-                                                            <rect key="frame" x="-2" y="1" width="148" height="16"/>
+                                                            <rect key="frame" x="-2" y="1" width="146" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="clipping" title="Options:" id="15l-r8-e3g">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -878,7 +878,7 @@
                                                             </textFieldCell>
                                                         </textField>
                                                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="c0c-fg-cVX">
-                                                            <rect key="frame" x="172" y="1" width="90" height="16"/>
+                                                            <rect key="frame" x="170" y="1" width="90" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="clipping" enabled="NO" placeholderString="None" id="tdX-RG-Yci">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -926,10 +926,10 @@
                                             </customSpacing>
                                         </stackView>
                                         <stackView distribution="fillEqually" orientation="vertical" alignment="leading" spacing="20" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CPi-gg-PZy" userLabel="Right Stack View">
-                                            <rect key="frame" x="326" y="22" width="184" height="89"/>
+                                            <rect key="frame" x="326" y="22" width="182" height="89"/>
                                             <subviews>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="18" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="uZ9-h7-IQm" userLabel="Region Stack View">
-                                                    <rect key="frame" x="0.0" y="68" width="184" height="21"/>
+                                                    <rect key="frame" x="0.0" y="68" width="182" height="21"/>
                                                     <subviews>
                                                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="fDm-0Y-3au">
                                                             <rect key="frame" x="-2" y="3" width="50" height="16"/>
@@ -948,7 +948,7 @@
                                                             </textFieldCell>
                                                         </textField>
                                                         <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="QTs-Ho-j3Y">
-                                                            <rect key="frame" x="103" y="-7" width="87" height="32"/>
+                                                            <rect key="frame" x="102" y="-6" width="87" height="32"/>
                                                             <buttonCell key="cell" type="push" title="Change" bezelStyle="rounded" alignment="center" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="3to-Tx-wKO">
                                                                 <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -970,7 +970,7 @@
                                                     </customSpacing>
                                                 </stackView>
                                                 <button identifier="RemoteOn" verticalHuggingPriority="750" verticalCompressionResistancePriority="749" translatesAutoresizingMaskIntoConstraints="NO" id="GsP-kj-ab2">
-                                                    <rect key="frame" x="-2" y="32" width="90" height="18"/>
+                                                    <rect key="frame" x="0.0" y="33" width="86" height="16"/>
                                                     <buttonCell key="cell" type="check" title="Remote On" bezelStyle="regularSquare" imagePosition="right" inset="2" id="LWS-E3-v3k">
                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                         <font key="font" metaFont="system"/>
@@ -980,7 +980,7 @@
                                                     </connections>
                                                 </button>
                                                 <button identifier="FlexControl" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="yqo-CO-FNl">
-                                                    <rect key="frame" x="-2" y="-2" width="91" height="18"/>
+                                                    <rect key="frame" x="0.0" y="-1" width="87" height="16"/>
                                                     <buttonCell key="cell" type="check" title="FlexControl" bezelStyle="regularSquare" imagePosition="right" inset="2" id="t7P-Qb-5ZU">
                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                         <font key="font" metaFont="system"/>
@@ -1035,17 +1035,17 @@
                             <box title="Radio Identification" translatesAutoresizingMaskIntoConstraints="NO" id="bK2-J6-Aor" userLabel="Radio Identification box">
                                 <rect key="frame" x="17" y="46" width="566" height="154"/>
                                 <view key="contentView" id="k4e-Ko-Jzn">
-                                    <rect key="frame" x="3" y="3" width="560" height="136"/>
+                                    <rect key="frame" x="4" y="5" width="558" height="134"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <stackView distribution="equalSpacing" orientation="vertical" alignment="centerX" spacing="20" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dgm-3X-gTf">
-                                            <rect key="frame" x="20" y="19" width="310" height="98"/>
+                                            <rect key="frame" x="20" y="18" width="308" height="98"/>
                                             <subviews>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bDg-aK-Q4e" userLabel="Model Stack View">
-                                                    <rect key="frame" x="0.0" y="82" width="310" height="16"/>
+                                                    <rect key="frame" x="0.0" y="82" width="308" height="16"/>
                                                     <subviews>
                                                         <button identifier="model" verticalHuggingPriority="749" translatesAutoresizingMaskIntoConstraints="NO" id="5TS-0F-rR7">
-                                                            <rect key="frame" x="-1" y="-1" width="83" height="18"/>
+                                                            <rect key="frame" x="-2" y="-1" width="80" height="18"/>
                                                             <buttonCell key="cell" type="radio" title="Model" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="idT-Ch-dKZ">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -1055,7 +1055,7 @@
                                                             </connections>
                                                         </button>
                                                         <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="snd-Be-vN5">
-                                                            <rect key="frame" x="108" y="0.0" width="204" height="16"/>
+                                                            <rect key="frame" x="106" y="0.0" width="204" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="clipping" placeholderString="Flex-6500" id="NYv-1r-enS">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -1073,10 +1073,10 @@
                                                     </customSpacing>
                                                 </stackView>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="WBs-aX-9T4" userLabel="Callsign Stack View">
-                                                    <rect key="frame" x="0.0" y="41" width="310" height="21"/>
+                                                    <rect key="frame" x="0.0" y="41" width="308" height="21"/>
                                                     <subviews>
                                                         <button identifier="callsign" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="xfr-b6-aVB">
-                                                            <rect key="frame" x="-1" y="2" width="83" height="18"/>
+                                                            <rect key="frame" x="-2" y="2" width="80" height="18"/>
                                                             <buttonCell key="cell" type="radio" title="Callsign" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="JwP-u3-wQg">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -1086,7 +1086,7 @@
                                                             </connections>
                                                         </button>
                                                         <textField identifier="CallsignText" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="yNt-QU-b8f">
-                                                            <rect key="frame" x="110" y="0.0" width="200" height="21"/>
+                                                            <rect key="frame" x="108" y="0.0" width="200" height="21"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="200" id="V56-Gy-BpO"/>
                                                             </constraints>
@@ -1110,10 +1110,10 @@
                                                     </customSpacing>
                                                 </stackView>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="30" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MI4-EM-js6" userLabel="Nickname Stack View">
-                                                    <rect key="frame" x="0.0" y="0.0" width="310" height="21"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="308" height="21"/>
                                                     <subviews>
                                                         <button identifier="nickname" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Ywk-PS-0bN">
-                                                            <rect key="frame" x="-1" y="2" width="83" height="18"/>
+                                                            <rect key="frame" x="-2" y="2" width="80" height="18"/>
                                                             <buttonCell key="cell" type="radio" title="Nickname" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="uCQ-Dg-giF">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -1123,7 +1123,7 @@
                                                             </connections>
                                                         </button>
                                                         <textField identifier="NicknameText" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="jYf-Vs-NmJ">
-                                                            <rect key="frame" x="110" y="0.0" width="200" height="21"/>
+                                                            <rect key="frame" x="108" y="0.0" width="200" height="21"/>
                                                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" id="hpX-GT-VPg">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -1206,23 +1206,23 @@
             <objects>
                 <viewController title="Info" id="BlG-y8-jgO" userLabel="Info Tab" customClass="InfoPrefsViewController" customModule="xSDR6000" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" id="MB7-kC-occ" userLabel="Info view">
-                        <rect key="frame" x="0.0" y="0.0" width="600" height="400"/>
+                        <rect key="frame" x="0.0" y="0.0" width="595" height="399"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <box borderType="line" title="Supporting Apps" translatesAutoresizingMaskIntoConstraints="NO" id="0pK-qh-Mne">
-                                <rect key="frame" x="17" y="158" width="566" height="222"/>
+                                <rect key="frame" x="17" y="158" width="561" height="221"/>
                                 <view key="contentView" id="dqe-nd-LUQ">
-                                    <rect key="frame" x="3" y="3" width="560" height="204"/>
+                                    <rect key="frame" x="4" y="5" width="553" height="201"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <scrollView autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="19" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uR2-12-kkb">
-                                            <rect key="frame" x="20" y="20" width="520" height="135"/>
+                                            <rect key="frame" x="19" y="18" width="515" height="134"/>
                                             <clipView key="contentView" id="YOL-Zr-1Al">
-                                                <rect key="frame" x="1" y="0.0" width="518" height="134"/>
+                                                <rect key="frame" x="1" y="1" width="513" height="132"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
                                                     <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" columnReordering="NO" columnSelection="YES" multipleSelection="NO" autosaveColumns="NO" rowSizeStyle="automatic" headerView="ca7-ZS-vxg" viewBased="YES" id="w2t-xf-mlK">
-                                                        <rect key="frame" x="0.0" y="0.0" width="518" height="109"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="513" height="107"/>
                                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                         <size key="intercellSpacing" width="3" height="2"/>
                                                         <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -1241,11 +1241,11 @@
                                                                 <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                                                 <prototypeCellViews>
                                                                     <tableCellView id="0RA-CV-1hu">
-                                                                        <rect key="frame" x="1" y="1" width="127" height="17"/>
+                                                                        <rect key="frame" x="1" y="1" width="132" height="17"/>
                                                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                                         <subviews>
                                                                             <textField identifier="appName" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="u6d-Qb-L78">
-                                                                                <rect key="frame" x="-2" y="0.0" width="131" height="17"/>
+                                                                                <rect key="frame" x="-2" y="0.0" width="136" height="17"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="17" id="WCH-3b-y6Q"/>
                                                                                 </constraints>
@@ -1283,7 +1283,7 @@
                                                                 <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                                                 <prototypeCellViews>
                                                                     <tableCellView id="rX1-mY-nlE">
-                                                                        <rect key="frame" x="131" y="1" width="59" height="17"/>
+                                                                        <rect key="frame" x="136" y="1" width="59" height="17"/>
                                                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                                         <subviews>
                                                                             <button identifier="enabled" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="B3h-xU-BlN" userLabel="Enabled Check Box">
@@ -1321,7 +1321,7 @@
                                                                 <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                                                 <prototypeCellViews>
                                                                     <tableCellView id="mra-4r-6g9">
-                                                                        <rect key="frame" x="193" y="1" width="48" height="17"/>
+                                                                        <rect key="frame" x="198" y="1" width="48" height="17"/>
                                                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                                         <subviews>
                                                                             <button identifier="delay" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Vsi-lI-C4r" userLabel="Delay Check Box">
@@ -1359,7 +1359,7 @@
                                                                 <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                                                 <prototypeCellViews>
                                                                     <tableCellView id="HSk-Pe-bVF">
-                                                                        <rect key="frame" x="244" y="1" width="74" height="17"/>
+                                                                        <rect key="frame" x="249" y="1" width="74" height="17"/>
                                                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                                         <subviews>
                                                                             <textField identifier="interval" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="JHh-JE-iX4">
@@ -1388,7 +1388,7 @@
                                                                     </tableCellView>
                                                                 </prototypeCellViews>
                                                             </tableColumn>
-                                                            <tableColumn identifier="parameters" width="195" minWidth="40" maxWidth="1000" headerToolTip="Command line parameters" id="gDq-gz-tXa" userLabel="Parameters">
+                                                            <tableColumn identifier="parameters" width="181" minWidth="40" maxWidth="1000" headerToolTip="Command line parameters" id="gDq-gz-tXa" userLabel="Parameters">
                                                                 <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Parameters">
                                                                     <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                                     <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
@@ -1401,11 +1401,11 @@
                                                                 <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                                                 <prototypeCellViews>
                                                                     <tableCellView id="2fk-8b-qCP">
-                                                                        <rect key="frame" x="321" y="1" width="195" height="17"/>
+                                                                        <rect key="frame" x="326" y="1" width="185" height="17"/>
                                                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                                         <subviews>
                                                                             <textField identifier="parameters" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="o9u-an-D7H">
-                                                                                <rect key="frame" x="-2" y="0.0" width="199" height="17"/>
+                                                                                <rect key="frame" x="-2" y="0.0" width="189" height="17"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="17" id="owU-Rh-8P1"/>
                                                                                 </constraints>
@@ -1439,20 +1439,20 @@
                                                 </subviews>
                                             </clipView>
                                             <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="0.75" horizontal="YES" id="nF1-TW-GIe">
-                                                <rect key="frame" x="1" y="118" width="518" height="16"/>
+                                                <rect key="frame" x="1" y="117" width="513" height="16"/>
                                                 <autoresizingMask key="autoresizingMask"/>
                                             </scroller>
                                             <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="1" horizontal="NO" id="w2E-fc-NfE">
                                                 <rect key="frame" x="224" y="17" width="15" height="102"/>
                                                 <autoresizingMask key="autoresizingMask"/>
                                             </scroller>
-                                            <tableHeaderView key="headerView" toolTip="Program name" id="ca7-ZS-vxg">
-                                                <rect key="frame" x="0.0" y="0.0" width="518" height="25"/>
+                                            <tableHeaderView key="headerView" toolTip="Program name" wantsLayer="YES" id="ca7-ZS-vxg">
+                                                <rect key="frame" x="0.0" y="0.0" width="513" height="25"/>
                                                 <autoresizingMask key="autoresizingMask"/>
                                             </tableHeaderView>
                                         </scrollView>
                                         <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="n5U-Ep-CkE">
-                                            <rect key="frame" x="466" y="168" width="80" height="32"/>
+                                            <rect key="frame" x="464" y="166" width="77" height="32"/>
                                             <buttonCell key="cell" type="push" title="Delete" bezelStyle="rounded" alignment="center" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="x37-Or-7PV">
                                                 <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                 <font key="font" metaFont="system"/>
@@ -1462,7 +1462,7 @@
                                             </connections>
                                         </button>
                                         <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="3DL-fL-bWs">
-                                            <rect key="frame" x="14" y="168" width="65" height="32"/>
+                                            <rect key="frame" x="12" y="166" width="62" height="32"/>
                                             <buttonCell key="cell" type="push" title="Add" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="acJ-1z-DlQ">
                                                 <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                 <font key="font" metaFont="system"/>
@@ -1489,14 +1489,14 @@
                                 </constraints>
                             </box>
                             <box autoresizesSubviews="NO" fixedFrame="YES" borderType="line" title="Versions" translatesAutoresizingMaskIntoConstraints="NO" id="PSK-bu-mrf">
-                                <rect key="frame" x="17" y="16" width="566" height="120"/>
+                                <rect key="frame" x="17" y="15" width="566" height="120"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <view key="contentView" id="XCj-td-LMQ">
-                                    <rect key="frame" x="3" y="3" width="560" height="102"/>
+                                    <rect key="frame" x="4" y="5" width="558" height="100"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="7" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="oel-ej-srH">
-                                            <rect key="frame" x="20" y="28" width="370" height="47"/>
+                                            <rect key="frame" x="20" y="27" width="370" height="47"/>
                                             <subviews>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="106" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gSF-go-o7s">
                                                     <rect key="frame" x="0.0" y="27" width="370" height="20"/>
@@ -1615,11 +1615,11 @@
                             <box title="Network" translatesAutoresizingMaskIntoConstraints="NO" id="c9J-oI-QWS" userLabel="Network Box">
                                 <rect key="frame" x="17" y="241" width="566" height="124"/>
                                 <view key="contentView" id="GJX-td-saf">
-                                    <rect key="frame" x="3" y="3" width="560" height="106"/>
+                                    <rect key="frame" x="4" y="5" width="558" height="104"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="20" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xwV-HF-eJl" userLabel="Network Stack View">
-                                            <rect key="frame" x="20" y="27" width="500" height="52"/>
+                                            <rect key="frame" x="19" y="26" width="500" height="52"/>
                                             <subviews>
                                                 <stackView distribution="equalSpacing" orientation="horizontal" alignment="centerY" spacing="31" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="AuZ-bR-1ho" userLabel="IP Stack View">
                                                     <rect key="frame" x="0.0" y="36" width="500" height="16"/>
@@ -1737,14 +1737,14 @@
                             <box title="Advanced Network" translatesAutoresizingMaskIntoConstraints="NO" id="d5j-a1-pVY" userLabel="Advanced Network Box">
                                 <rect key="frame" x="17" y="36" width="566" height="169"/>
                                 <view key="contentView" id="9xo-Tn-Vv8">
-                                    <rect key="frame" x="3" y="3" width="560" height="151"/>
+                                    <rect key="frame" x="4" y="5" width="558" height="149"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="20" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hDt-nr-gh1" userLabel="Adv Left Stack View">
-                                            <rect key="frame" x="20" y="33" width="205" height="86"/>
+                                            <rect key="frame" x="19" y="31" width="205" height="88"/>
                                             <subviews>
                                                 <button identifier="Static" verticalHuggingPriority="749" translatesAutoresizingMaskIntoConstraints="NO" id="m8t-KC-rdw">
-                                                    <rect key="frame" x="-1" y="69" width="103" height="18"/>
+                                                    <rect key="frame" x="-2" y="71" width="102" height="18"/>
                                                     <buttonCell key="cell" type="radio" title="Static" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="rwU-pB-Acl">
                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                         <font key="font" metaFont="system"/>
@@ -1754,7 +1754,7 @@
                                                     </connections>
                                                 </button>
                                                 <button identifier="Dhcp" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="NH1-pe-dVA">
-                                                    <rect key="frame" x="-1" y="33" width="103" height="18"/>
+                                                    <rect key="frame" x="-2" y="35" width="102" height="18"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="100" id="A5N-l6-E2J"/>
                                                     </constraints>
@@ -1767,7 +1767,7 @@
                                                     </connections>
                                                 </button>
                                                 <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="sCz-98-2Ji">
-                                                    <rect key="frame" x="-2" y="-2" width="209" height="18"/>
+                                                    <rect key="frame" x="-2" y="-1" width="207" height="18"/>
                                                     <buttonCell key="cell" type="check" title="Enforce Private IP Connections" bezelStyle="regularSquare" imagePosition="left" inset="2" id="egs-Z9-X5F">
                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                         <font key="font" metaFont="system"/>
@@ -1790,13 +1790,13 @@
                                             </customSpacing>
                                         </stackView>
                                         <stackView distribution="fill" orientation="vertical" alignment="trailing" spacing="14" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Kcy-ZM-cMp" userLabel="Adv Right Stack View">
-                                            <rect key="frame" x="289" y="13" width="232" height="126"/>
+                                            <rect key="frame" x="288" y="12" width="232" height="125"/>
                                             <subviews>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="top" spacing="44" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kB2-3W-oTG" userLabel="Apply Stack View">
-                                                    <rect key="frame" x="0.0" y="105" width="232" height="21"/>
+                                                    <rect key="frame" x="8" y="105" width="224" height="20"/>
                                                     <subviews>
                                                         <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="T9Y-Yr-Vzc">
-                                                            <rect key="frame" x="-6" y="-7" width="75" height="32"/>
+                                                            <rect key="frame" x="-7" y="-7" width="69" height="32"/>
                                                             <buttonCell key="cell" type="push" title="Apply" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="90A-ml-MdV">
                                                                 <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -1806,7 +1806,7 @@
                                                             </connections>
                                                         </button>
                                                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="mFw-8R-aLQ">
-                                                            <rect key="frame" x="105" y="5" width="129" height="16"/>
+                                                            <rect key="frame" x="97" y="4" width="129" height="16"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="125" id="f7z-ld-blG"/>
                                                             </constraints>
@@ -2028,20 +2028,20 @@
                             <box borderType="line" title="Timings" translatesAutoresizingMaskIntoConstraints="NO" id="u8l-TJ-2nm">
                                 <rect key="frame" x="17" y="223" width="566" height="154"/>
                                 <view key="contentView" id="PBJ-UD-eUx">
-                                    <rect key="frame" x="3" y="3" width="560" height="136"/>
+                                    <rect key="frame" x="4" y="5" width="558" height="134"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <stackView distribution="fill" orientation="horizontal" alignment="bottom" spacing="100" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" fixedFrame="YES" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="P9D-W4-YG0" userLabel="Timings Stack View">
-                                            <rect key="frame" x="20" y="20" width="520" height="107"/>
+                                            <rect key="frame" x="20" y="17" width="520" height="108"/>
                                             <subviews>
                                                 <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="7" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ggf-0I-eJh">
                                                     <rect key="frame" x="0.0" y="0.0" width="215" height="105"/>
                                                     <subviews>
                                                         <stackView distribution="fill" orientation="horizontal" alignment="bottom" spacing="48" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hrg-RB-VG9">
-                                                            <rect key="frame" x="0.0" y="84" width="212" height="21"/>
+                                                            <rect key="frame" x="0.0" y="84" width="215" height="21"/>
                                                             <subviews>
                                                                 <button identifier="AccTx" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="42G-DV-SH5">
-                                                                    <rect key="frame" x="-2" y="-2" width="73" height="18"/>
+                                                                    <rect key="frame" x="-2" y="-1" width="74" height="18"/>
                                                                     <buttonCell key="cell" type="check" title="ACC TX:" bezelStyle="regularSquare" imagePosition="left" inset="2" id="Kyz-qh-vTI">
                                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                         <font key="font" metaFont="system"/>
@@ -2051,7 +2051,7 @@
                                                                     </connections>
                                                                 </button>
                                                                 <textField identifier="AccTxDelay" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="imf-oY-r8n">
-                                                                    <rect key="frame" x="117" y="0.0" width="95" height="21"/>
+                                                                    <rect key="frame" x="120" y="0.0" width="95" height="21"/>
                                                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" id="1bo-Xk-ctf">
                                                                         <font key="font" metaFont="system"/>
                                                                         <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -2072,10 +2072,10 @@
                                                             </customSpacing>
                                                         </stackView>
                                                         <stackView distribution="fill" orientation="horizontal" alignment="bottom" spacing="42" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="tZF-sY-ukV">
-                                                            <rect key="frame" x="0.0" y="56" width="212" height="21"/>
+                                                            <rect key="frame" x="0.0" y="56" width="215" height="21"/>
                                                             <subviews>
                                                                 <button identifier="RcaTx1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Z4I-Ts-qWy">
-                                                                    <rect key="frame" x="-2" y="-2" width="79" height="18"/>
+                                                                    <rect key="frame" x="-2" y="-1" width="83" height="18"/>
                                                                     <buttonCell key="cell" type="check" title="RCA TX1:" bezelStyle="regularSquare" imagePosition="left" inset="2" id="tZA-NS-Qaw">
                                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                         <font key="font" metaFont="system"/>
@@ -2085,7 +2085,7 @@
                                                                     </connections>
                                                                 </button>
                                                                 <textField identifier="Tx1Delay" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="0H9-9I-Th1">
-                                                                    <rect key="frame" x="117" y="0.0" width="95" height="21"/>
+                                                                    <rect key="frame" x="123" y="0.0" width="92" height="21"/>
                                                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" id="1aq-pr-Luc">
                                                                         <font key="font" metaFont="system"/>
                                                                         <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -2106,10 +2106,10 @@
                                                             </customSpacing>
                                                         </stackView>
                                                         <stackView distribution="fill" orientation="horizontal" alignment="bottom" spacing="40" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="KjH-dp-XLn">
-                                                            <rect key="frame" x="0.0" y="28" width="212" height="21"/>
+                                                            <rect key="frame" x="0.0" y="28" width="215" height="21"/>
                                                             <subviews>
                                                                 <button identifier="RcaTx2" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="BSP-XT-bC5">
-                                                                    <rect key="frame" x="-2" y="-2" width="81" height="18"/>
+                                                                    <rect key="frame" x="-2" y="-1" width="84" height="18"/>
                                                                     <buttonCell key="cell" type="check" title="RCA TX2:" bezelStyle="regularSquare" imagePosition="left" inset="2" id="Nb8-Zw-erK">
                                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                         <font key="font" metaFont="system"/>
@@ -2119,7 +2119,7 @@
                                                                     </connections>
                                                                 </button>
                                                                 <textField identifier="Tx2Delay" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="5df-8n-Frq">
-                                                                    <rect key="frame" x="117" y="0.0" width="95" height="21"/>
+                                                                    <rect key="frame" x="122" y="0.0" width="93" height="21"/>
                                                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" id="8H6-DM-Wc4">
                                                                         <font key="font" metaFont="system"/>
                                                                         <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -2140,10 +2140,10 @@
                                                             </customSpacing>
                                                         </stackView>
                                                         <stackView distribution="fill" orientation="horizontal" alignment="bottom" spacing="40" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1Ww-Yp-vk5">
-                                                            <rect key="frame" x="0.0" y="0.0" width="212" height="21"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="215" height="21"/>
                                                             <subviews>
                                                                 <button identifier="RcaTx3" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="uHL-t9-R8G">
-                                                                    <rect key="frame" x="-2" y="-2" width="81" height="18"/>
+                                                                    <rect key="frame" x="-2" y="-1" width="85" height="18"/>
                                                                     <buttonCell key="cell" type="check" title="RCA TX3:" bezelStyle="regularSquare" imagePosition="left" inset="2" id="vBT-MS-Na3">
                                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                         <font key="font" metaFont="system"/>
@@ -2153,7 +2153,7 @@
                                                                     </connections>
                                                                 </button>
                                                                 <textField identifier="Tx3Delay" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Ymf-8U-zkG">
-                                                                    <rect key="frame" x="117" y="0.0" width="95" height="21"/>
+                                                                    <rect key="frame" x="123" y="0.0" width="92" height="21"/>
                                                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" id="abF-74-617">
                                                                         <font key="font" metaFont="system"/>
                                                                         <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -2191,10 +2191,10 @@
                                                     </customSpacing>
                                                 </stackView>
                                                 <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="10" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="U5o-jL-WkV">
-                                                    <rect key="frame" x="315" y="0.0" width="205" height="107"/>
+                                                    <rect key="frame" x="315" y="0.0" width="205" height="108"/>
                                                     <subviews>
                                                         <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="57" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="yon-64-FQ3">
-                                                            <rect key="frame" x="0.0" y="86" width="205" height="21"/>
+                                                            <rect key="frame" x="0.0" y="87" width="205" height="21"/>
                                                             <subviews>
                                                                 <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="hnB-oQ-wRY">
                                                                     <rect key="frame" x="-2" y="3" width="63" height="16"/>
@@ -2226,7 +2226,7 @@
                                                             </customSpacing>
                                                         </stackView>
                                                         <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="27" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8IE-gI-0kS">
-                                                            <rect key="frame" x="0.0" y="55" width="205" height="21"/>
+                                                            <rect key="frame" x="0.0" y="56" width="205" height="21"/>
                                                             <subviews>
                                                                 <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="886-eM-xvr">
                                                                     <rect key="frame" x="-2" y="3" width="93" height="16"/>
@@ -2258,16 +2258,16 @@
                                                             </customSpacing>
                                                         </stackView>
                                                         <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="0.0" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SgE-Mn-Q4y">
-                                                            <rect key="frame" x="0.0" y="24" width="200" height="21"/>
+                                                            <rect key="frame" x="0.0" y="26" width="200" height="20"/>
                                                             <subviews>
                                                                 <popUpButton identifier="TxProfile" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Nxt-Wl-RVi">
-                                                                    <rect key="frame" x="-2" y="-3" width="195" height="25"/>
+                                                                    <rect key="frame" x="-3" y="-4" width="197" height="25"/>
                                                                     <constraints>
                                                                         <constraint firstAttribute="width" constant="190" id="1u6-Bf-MQm"/>
                                                                     </constraints>
                                                                     <popUpButtonCell key="cell" type="push" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" id="MQ0-CI-CPA">
                                                                         <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
-                                                                        <font key="font" metaFont="system"/>
+                                                                        <font key="font" metaFont="menu"/>
                                                                         <menu key="menu" id="JTw-oH-ejE"/>
                                                                     </popUpButtonCell>
                                                                     <connections>
@@ -2287,10 +2287,10 @@
                                                             </customSpacing>
                                                         </stackView>
                                                         <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="0.0" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="LhF-dE-fXm">
-                                                            <rect key="frame" x="0.0" y="0.0" width="100" height="14"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="100" height="16"/>
                                                             <subviews>
                                                                 <button identifier="TxInhibit" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="L0m-uJ-x36">
-                                                                    <rect key="frame" x="-2" y="-2" width="80" height="18"/>
+                                                                    <rect key="frame" x="-2" y="-1" width="84" height="18"/>
                                                                     <buttonCell key="cell" type="check" title="TX Inhibit" bezelStyle="regularSquare" imagePosition="left" inset="2" id="6zy-4y-Q5x">
                                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                         <font key="font" metaFont="system"/>
@@ -2347,17 +2347,17 @@
                             <box borderType="line" title="Power" translatesAutoresizingMaskIntoConstraints="NO" id="7OC-eq-ty4">
                                 <rect key="frame" x="17" y="14" width="566" height="104"/>
                                 <view key="contentView" id="LxD-fz-i17">
-                                    <rect key="frame" x="3" y="3" width="560" height="86"/>
+                                    <rect key="frame" x="4" y="5" width="558" height="84"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="14" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" fixedFrame="YES" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MTi-7m-AR5" userLabel="Max Power Stack View">
-                                            <rect key="frame" x="20" y="22" width="510" height="44"/>
+                                            <rect key="frame" x="20" y="14" width="516" height="50"/>
                                             <subviews>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="45" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="PmA-78-RDT">
-                                                    <rect key="frame" x="0.0" y="28" width="510" height="16"/>
+                                                    <rect key="frame" x="0.0" y="30" width="516" height="20"/>
                                                     <subviews>
                                                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="zJo-EY-vKP">
-                                                            <rect key="frame" x="-2" y="0.0" width="74" height="16"/>
+                                                            <rect key="frame" x="-2" y="2" width="74" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="clipping" title="Max Power:" id="BP4-wH-hp5">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -2365,7 +2365,7 @@
                                                             </textFieldCell>
                                                         </textField>
                                                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="nq6-bC-T63">
-                                                            <rect key="frame" x="113" y="0.0" width="54" height="16"/>
+                                                            <rect key="frame" x="113" y="2" width="54" height="16"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="50" id="Srt-jW-j1S"/>
                                                             </constraints>
@@ -2376,7 +2376,7 @@
                                                             </textFieldCell>
                                                         </textField>
                                                         <slider verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="5h0-Qd-Na1">
-                                                            <rect key="frame" x="208" y="-1" width="154" height="19"/>
+                                                            <rect key="frame" x="208" y="-6" width="154" height="28"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="150" id="MF1-Ed-Wll"/>
                                                             </constraints>
@@ -2386,7 +2386,7 @@
                                                             </connections>
                                                         </slider>
                                                         <button identifier="HardwareAlc" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="VHH-0K-3Jl">
-                                                            <rect key="frame" x="403" y="-1" width="109" height="18"/>
+                                                            <rect key="frame" x="403" y="1" width="113" height="18"/>
                                                             <buttonCell key="cell" type="check" title="Hardware ALC" bezelStyle="regularSquare" imagePosition="left" inset="2" id="MnM-iP-LRi">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -2410,10 +2410,10 @@
                                                     </customSpacing>
                                                 </stackView>
                                                 <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="0.0" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="JLV-Cd-tYu">
-                                                    <rect key="frame" x="0.0" y="0.0" width="150" height="14"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="150" height="16"/>
                                                     <subviews>
                                                         <button identifier="TxInWaterfall" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Pws-pW-ngG">
-                                                            <rect key="frame" x="-2" y="-2" width="148" height="18"/>
+                                                            <rect key="frame" x="-2" y="-1" width="152" height="18"/>
                                                             <buttonCell key="cell" type="check" title="Show TX in Waterfall" bezelStyle="regularSquare" imagePosition="left" inset="2" id="k9p-WL-V9Y">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -2452,14 +2452,14 @@
                             <box borderType="line" title="Interlocks" translatesAutoresizingMaskIntoConstraints="NO" id="fdI-4d-ypt">
                                 <rect key="frame" x="17" y="131" width="566" height="74"/>
                                 <view key="contentView" id="KeZ-Nt-MVy">
-                                    <rect key="frame" x="3" y="3" width="560" height="56"/>
+                                    <rect key="frame" x="4" y="5" width="558" height="54"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <stackView distribution="fill" orientation="horizontal" alignment="top" spacing="64" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" fixedFrame="YES" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5Ni-vy-del" userLabel="Interlocks Stack View">
-                                            <rect key="frame" x="20" y="17" width="495" height="21"/>
+                                            <rect key="frame" x="20" y="16" width="493" height="20"/>
                                             <subviews>
                                                 <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="bEV-dJ-0RD">
-                                                    <rect key="frame" x="-2" y="5" width="34" height="16"/>
+                                                    <rect key="frame" x="-2" y="4" width="34" height="16"/>
                                                     <textFieldCell key="cell" lineBreakMode="clipping" title="RCA:" id="5ax-9Q-bUS">
                                                         <font key="font" metaFont="system"/>
                                                         <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -2467,10 +2467,10 @@
                                                     </textFieldCell>
                                                 </textField>
                                                 <popUpButton identifier="RcaInterlocks" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Njq-YV-IsC" userLabel="RCA Interlocks">
-                                                    <rect key="frame" x="92" y="-3" width="108" height="25"/>
+                                                    <rect key="frame" x="91" y="-4" width="109" height="25"/>
                                                     <popUpButtonCell key="cell" type="push" title="Disabled" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="faI-Ni-Yyy" id="iDo-Fx-NcQ">
                                                         <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
-                                                        <font key="font" metaFont="system"/>
+                                                        <font key="font" metaFont="menu"/>
                                                         <menu key="menu" id="QtP-QQ-zg9">
                                                             <items>
                                                                 <menuItem title="Disabled" state="on" identifier="RcaDisabled" id="faI-Ni-Yyy"/>
@@ -2484,7 +2484,7 @@
                                                     </connections>
                                                 </popUpButton>
                                                 <textField horizontalHuggingPriority="249" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="2UR-2S-DJ3">
-                                                    <rect key="frame" x="259" y="5" width="71" height="16"/>
+                                                    <rect key="frame" x="258" y="4" width="71" height="16"/>
                                                     <textFieldCell key="cell" lineBreakMode="clipping" title="Accessory:" id="w9i-br-iIy">
                                                         <font key="font" metaFont="system"/>
                                                         <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -2492,10 +2492,10 @@
                                                     </textFieldCell>
                                                 </textField>
                                                 <popUpButton identifier="AccessoryInterlocks" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="q4C-It-mjt" userLabel="Accessory Interlocks">
-                                                    <rect key="frame" x="390" y="-3" width="108" height="25"/>
+                                                    <rect key="frame" x="388" y="-4" width="109" height="25"/>
                                                     <popUpButtonCell key="cell" type="push" title="Disabled" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="3b8-5s-7yB" id="3Q6-9A-QCj">
                                                         <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
-                                                        <font key="font" metaFont="system"/>
+                                                        <font key="font" metaFont="menu"/>
                                                         <menu key="menu" id="GSG-9N-TYT">
                                                             <items>
                                                                 <menuItem title="Disabled" state="on" identifier="AccDisabled" id="3b8-5s-7yB"/>
@@ -2583,11 +2583,11 @@
                                     <box title="Microphone" translatesAutoresizingMaskIntoConstraints="NO" id="yWD-cZ-f3g">
                                         <rect key="frame" x="-3" y="260" width="566" height="119"/>
                                         <view key="contentView" id="wIf-yQ-1cF">
-                                            <rect key="frame" x="3" y="3" width="560" height="101"/>
+                                            <rect key="frame" x="4" y="5" width="558" height="99"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <subviews>
                                                 <button identifier="MicBias" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="UJJ-JM-LGl">
-                                                    <rect key="frame" x="18" y="65" width="123" height="18"/>
+                                                    <rect key="frame" x="18" y="62" width="127" height="18"/>
                                                     <buttonCell key="cell" type="check" title="Microphone Bias" bezelStyle="regularSquare" imagePosition="left" inset="2" id="mZA-XE-9PF">
                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                         <font key="font" metaFont="system"/>
@@ -2597,7 +2597,7 @@
                                                     </connections>
                                                 </button>
                                                 <button identifier="MicBoost" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ubb-3I-ZKM">
-                                                    <rect key="frame" x="18" y="23" width="171" height="18"/>
+                                                    <rect key="frame" x="10" y="18" width="175" height="18"/>
                                                     <buttonCell key="cell" type="check" title="+20 dB Microphone gain" bezelStyle="regularSquare" imagePosition="left" inset="2" id="xyS-JF-UTU">
                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                         <font key="font" metaFont="system"/>
@@ -2607,7 +2607,7 @@
                                                     </connections>
                                                 </button>
                                                 <button identifier="MetInRx" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="sYU-Qe-BjN">
-                                                    <rect key="frame" x="295" y="65" width="223" height="18"/>
+                                                    <rect key="frame" x="287" y="62" width="227" height="18"/>
                                                     <buttonCell key="cell" type="check" title="Microphone Level during Receive" bezelStyle="regularSquare" imagePosition="left" inset="2" id="OSL-9u-pdr">
                                                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                         <font key="font" metaFont="system"/>
@@ -2636,14 +2636,14 @@
                                     <box title="CW" translatesAutoresizingMaskIntoConstraints="NO" id="gF0-UT-NpX">
                                         <rect key="frame" x="-3" y="128" width="566" height="119"/>
                                         <view key="contentView" id="13C-mw-jWM">
-                                            <rect key="frame" x="3" y="3" width="560" height="101"/>
+                                            <rect key="frame" x="4" y="5" width="558" height="99"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <subviews>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="top" spacing="54" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" fixedFrame="YES" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2Ak-nM-7nm">
-                                                    <rect key="frame" x="20" y="65" width="388" height="16"/>
+                                                    <rect key="frame" x="20" y="63" width="409" height="16"/>
                                                     <subviews>
                                                         <button identifier="Iambic" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="EVl-OG-IRE">
-                                                            <rect key="frame" x="-2" y="0.0" width="62" height="18"/>
+                                                            <rect key="frame" x="-2" y="-1" width="66" height="18"/>
                                                             <buttonCell key="cell" type="check" title="Iambic" bezelStyle="regularSquare" imagePosition="left" inset="2" id="coa-qa-cWs">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -2653,7 +2653,7 @@
                                                             </connections>
                                                         </button>
                                                         <button identifier="IambicA" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="6RQ-ox-OKd">
-                                                            <rect key="frame" x="111" y="-1" width="31" height="18"/>
+                                                            <rect key="frame" x="116" y="-1" width="35" height="18"/>
                                                             <buttonCell key="cell" type="radio" title="A" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="oJK-rH-z4G">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -2663,7 +2663,7 @@
                                                             </connections>
                                                         </button>
                                                         <button identifier="IambicB" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Ebn-LF-VN4">
-                                                            <rect key="frame" x="193" y="-1" width="31" height="18"/>
+                                                            <rect key="frame" x="203" y="-1" width="35" height="18"/>
                                                             <buttonCell key="cell" type="radio" title="B" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="oln-0Z-kxD">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -2673,7 +2673,7 @@
                                                             </connections>
                                                         </button>
                                                         <button identifier="SwapDotDash" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="9tZ-ar-c1j">
-                                                            <rect key="frame" x="274" y="0.0" width="116" height="18"/>
+                                                            <rect key="frame" x="290" y="-1" width="119" height="18"/>
                                                             <buttonCell key="cell" type="check" title="Swap Dot/Dash" bezelStyle="regularSquare" imagePosition="left" inset="2" id="vb0-IK-Mws">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -2697,7 +2697,7 @@
                                                     </customSpacing>
                                                 </stackView>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="bottom" spacing="27" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" fixedFrame="YES" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2jS-BP-1fK">
-                                                    <rect key="frame" x="20" y="21" width="359" height="16"/>
+                                                    <rect key="frame" x="20" y="19" width="375" height="16"/>
                                                     <subviews>
                                                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="GNO-gV-VaN">
                                                             <rect key="frame" x="-2" y="0.0" width="87" height="16"/>
@@ -2708,7 +2708,7 @@
                                                             </textFieldCell>
                                                         </textField>
                                                         <button identifier="CwSidebandUpper" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="1gS-2P-OGT">
-                                                            <rect key="frame" x="109" y="-1" width="60" height="18"/>
+                                                            <rect key="frame" x="108" y="-1" width="64" height="18"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="57" id="fOz-JZ-9Mn"/>
                                                             </constraints>
@@ -2721,7 +2721,7 @@
                                                             </connections>
                                                         </button>
                                                         <button identifier="CwSidebandLower" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="N8v-Vu-Kwp">
-                                                            <rect key="frame" x="193" y="-1" width="59" height="18"/>
+                                                            <rect key="frame" x="197" y="-1" width="63" height="18"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="56" id="k7x-YJ-5o9"/>
                                                             </constraints>
@@ -2734,7 +2734,7 @@
                                                             </connections>
                                                         </button>
                                                         <button identifier="CWXSync" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="G1G-FE-SLc">
-                                                            <rect key="frame" x="275" y="-2" width="86" height="18"/>
+                                                            <rect key="frame" x="285" y="-1" width="90" height="18"/>
                                                             <buttonCell key="cell" type="check" title="CWX Sync" bezelStyle="regularSquare" imagePosition="left" inset="2" id="Qdg-VZ-ZT3">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -2767,11 +2767,11 @@
                                     <box title="Digital" translatesAutoresizingMaskIntoConstraints="NO" id="PC0-OU-VQW">
                                         <rect key="frame" x="-3" y="-4" width="566" height="119"/>
                                         <view key="contentView" id="e2T-yG-YOO">
-                                            <rect key="frame" x="3" y="3" width="560" height="101"/>
+                                            <rect key="frame" x="4" y="5" width="558" height="99"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <subviews>
                                                 <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Qyd-ze-wOF">
-                                                    <rect key="frame" x="18" y="40" width="123" height="16"/>
+                                                    <rect key="frame" x="19" y="38" width="122" height="16"/>
                                                     <textFieldCell key="cell" lineBreakMode="clipping" title="RTTY Mark Default:" id="ZAG-E9-vsN">
                                                         <font key="font" usesAppearanceFont="YES"/>
                                                         <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -2779,7 +2779,7 @@
                                                     </textFieldCell>
                                                 </textField>
                                                 <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Pfq-lX-VHh">
-                                                    <rect key="frame" x="161" y="38" width="96" height="21"/>
+                                                    <rect key="frame" x="161" y="36" width="96" height="21"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" constant="96" id="qmT-Lw-vIJ"/>
                                                     </constraints>
@@ -2858,14 +2858,14 @@
                                     <box title="Frequency Offset" translatesAutoresizingMaskIntoConstraints="NO" id="mp8-Xe-jzd" userLabel="Frequency Offset box">
                                         <rect key="frame" x="-3" y="246" width="566" height="114"/>
                                         <view key="contentView" id="Vnx-Fy-bUU">
-                                            <rect key="frame" x="3" y="3" width="560" height="96"/>
+                                            <rect key="frame" x="4" y="5" width="558" height="94"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <subviews>
                                                 <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="17" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9Hq-I5-4bh">
-                                                    <rect key="frame" x="20" y="18" width="520" height="61"/>
+                                                    <rect key="frame" x="19" y="16" width="520" height="61"/>
                                                     <subviews>
                                                         <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="51" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RoY-mX-kHG">
-                                                            <rect key="frame" x="0.0" y="39" width="402" height="22"/>
+                                                            <rect key="frame" x="0.0" y="39" width="394" height="22"/>
                                                             <subviews>
                                                                 <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Nxr-26-012">
                                                                     <rect key="frame" x="-2" y="3" width="125" height="16"/>
@@ -2893,7 +2893,7 @@
                                                                     </connections>
                                                                 </textField>
                                                                 <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Peb-3z-c1P">
-                                                                    <rect key="frame" x="313" y="-7" width="95" height="32"/>
+                                                                    <rect key="frame" x="312" y="-6" width="89" height="32"/>
                                                                     <constraints>
                                                                         <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="70" id="tSJ-Kw-82L"/>
                                                                     </constraints>
@@ -2987,14 +2987,14 @@
                                     <box title="Misc" translatesAutoresizingMaskIntoConstraints="NO" id="QmT-yT-Uck" userLabel="Misc box">
                                         <rect key="frame" x="-3" y="-4" width="566" height="239"/>
                                         <view key="contentView" id="gPc-eu-acy">
-                                            <rect key="frame" x="3" y="3" width="560" height="221"/>
+                                            <rect key="frame" x="4" y="5" width="558" height="219"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <subviews>
                                                 <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="24" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="vnK-au-84h">
-                                                    <rect key="frame" x="20" y="35" width="200" height="166"/>
+                                                    <rect key="frame" x="19" y="33" width="206" height="166"/>
                                                     <subviews>
-                                                        <button identifier="SnapTune" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8bP-2l-5Kn">
-                                                            <rect key="frame" x="-2" y="150" width="130" height="18"/>
+                                                        <button identifier="SnapTune" verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8bP-2l-5Kn">
+                                                            <rect key="frame" x="-2" y="159" width="134" height="8"/>
                                                             <buttonCell key="cell" type="check" title="Snap to tune step" bezelStyle="regularSquare" imagePosition="left" inset="2" id="exD-Za-g8e">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -3003,8 +3003,8 @@
                                                                 <action selector="checkBoxes:" target="ABp-0s-17Y" id="Fi1-E9-FVt"/>
                                                             </connections>
                                                         </button>
-                                                        <button identifier="ClickTune" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Blk-BX-9b2">
-                                                            <rect key="frame" x="-2" y="112" width="137" height="18"/>
+                                                        <button identifier="ClickTune" verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Blk-BX-9b2">
+                                                            <rect key="frame" x="-2" y="119" width="141" height="18"/>
                                                             <buttonCell key="cell" type="check" title="Single click to tune" bezelStyle="regularSquare" imagePosition="left" enabled="NO" inset="2" id="Oyz-kL-fPe">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -3013,8 +3013,8 @@
                                                                 <action selector="checkBoxes:" target="ABp-0s-17Y" id="enN-R3-ifh"/>
                                                             </connections>
                                                         </button>
-                                                        <button identifier="StartMinized" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Q9Q-qw-0yL">
-                                                            <rect key="frame" x="-2" y="74" width="157" height="18"/>
+                                                        <button identifier="StartMinized" verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Q9Q-qw-0yL">
+                                                            <rect key="frame" x="-2" y="79" width="160" height="18"/>
                                                             <buttonCell key="cell" type="check" title="Start Slices minimized" bezelStyle="regularSquare" imagePosition="left" enabled="NO" inset="2" id="x2y-vm-viv">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -3023,8 +3023,8 @@
                                                                 <action selector="checkBoxes:" target="ABp-0s-17Y" id="8SY-35-Tn7"/>
                                                             </connections>
                                                         </button>
-                                                        <button identifier="MuteLocalAudio" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="d2m-Nz-3FK">
-                                                            <rect key="frame" x="-2" y="36" width="204" height="18"/>
+                                                        <button identifier="MuteLocalAudio" verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="d2m-Nz-3FK">
+                                                            <rect key="frame" x="-2" y="39" width="208" height="18"/>
                                                             <buttonCell key="cell" type="check" title="Mute local audio when remote" bezelStyle="regularSquare" imagePosition="left" inset="2" id="dJ1-gQ-ygU">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -3033,8 +3033,8 @@
                                                                 <action selector="checkBoxes:" target="ABp-0s-17Y" id="xbq-cy-fUC"/>
                                                             </connections>
                                                         </button>
-                                                        <button identifier="BinauralAudio" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="kxN-bs-jgm">
-                                                            <rect key="frame" x="-2" y="-2" width="108" height="18"/>
+                                                        <button identifier="BinauralAudio" verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kxN-bs-jgm">
+                                                            <rect key="frame" x="-2" y="-1" width="112" height="18"/>
                                                             <buttonCell key="cell" type="check" title="Binaural audio" bezelStyle="regularSquare" imagePosition="left" inset="2" id="b7i-AN-xFB">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -3113,11 +3113,11 @@
                             <box title="Filter Options" translatesAutoresizingMaskIntoConstraints="NO" id="FHT-dM-9Vc" userLabel="Filter Options box">
                                 <rect key="frame" x="17" y="16" width="566" height="364"/>
                                 <view key="contentView" id="jBw-GA-8Jb">
-                                    <rect key="frame" x="3" y="3" width="560" height="346"/>
+                                    <rect key="frame" x="4" y="5" width="558" height="344"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <stackView distribution="fill" orientation="vertical" alignment="centerX" spacing="40" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" fixedFrame="YES" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="VZY-6z-glm">
-                                            <rect key="frame" x="44" y="108" width="477" height="188"/>
+                                            <rect key="frame" x="44" y="106" width="477" height="188"/>
                                             <subviews>
                                                 <stackView distribution="fill" orientation="horizontal" alignment="top" spacing="23" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2vc-ht-LGh" userLabel="Labels Stack View">
                                                     <rect key="frame" x="80" y="171" width="317" height="17"/>
@@ -3163,14 +3163,14 @@
                                                             </textFieldCell>
                                                         </textField>
                                                         <slider identifier="VoiceSlider" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="G7D-fc-R9W">
-                                                            <rect key="frame" x="96" y="-2" width="258" height="19"/>
+                                                            <rect key="frame" x="96" y="-6" width="258" height="25"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="254" id="WKR-Od-CFn"/>
                                                             </constraints>
                                                             <sliderCell key="cell" state="on" alignment="left" maxValue="3" doubleValue="2" tickMarkPosition="above" numberOfTickMarks="4" allowsTickMarkValuesOnly="YES" sliderType="linear" id="0lM-Tz-sgx"/>
                                                         </slider>
                                                         <button identifier="VoiceAuto" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="2HZ-wB-KIH">
-                                                            <rect key="frame" x="410" y="1" width="62" height="18"/>
+                                                            <rect key="frame" x="410" y="0.0" width="60" height="18"/>
                                                             <buttonCell key="cell" type="check" title="Auto" bezelStyle="regularSquare" imagePosition="left" inset="2" id="oJ3-b4-yA7">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -3197,23 +3197,23 @@
                                                 <stackView distribution="fill" orientation="horizontal" alignment="top" spacing="61" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kMX-5M-bhI" userLabel="CW Stack View">
                                                     <rect key="frame" x="15" y="57" width="448" height="17"/>
                                                     <subviews>
-                                                        <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="GJn-Qp-Md3">
-                                                            <rect key="frame" x="-2" y="1" width="29" height="16"/>
+                                                        <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="GJn-Qp-Md3">
+                                                            <rect key="frame" x="-2" y="1" width="23" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="clipping" title="CW:" id="nQA-Em-uk7">
                                                                 <font key="font" usesAppearanceFont="YES"/>
                                                                 <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                                                                 <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                                             </textFieldCell>
                                                         </textField>
-                                                        <slider identifier="CwSlider" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="mzN-UO-Otl">
-                                                            <rect key="frame" x="84" y="-2" width="258" height="19"/>
+                                                        <slider identifier="CwSlider" verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="mzN-UO-Otl">
+                                                            <rect key="frame" x="78" y="-6" width="258" height="25"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="254" id="8Qx-gI-NTO"/>
                                                             </constraints>
                                                             <sliderCell key="cell" state="on" alignment="left" maxValue="3" doubleValue="2" tickMarkPosition="above" numberOfTickMarks="4" allowsTickMarkValuesOnly="YES" sliderType="linear" id="2l0-4K-j1j"/>
                                                         </slider>
-                                                        <button identifier="CwAuto" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Gda-iJ-cIR">
-                                                            <rect key="frame" x="399" y="1" width="51" height="18"/>
+                                                        <button identifier="CwAuto" verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Gda-iJ-cIR">
+                                                            <rect key="frame" x="393" y="0.0" width="55" height="18"/>
                                                             <buttonCell key="cell" type="check" title="Auto" bezelStyle="regularSquare" imagePosition="left" inset="2" id="k1M-bs-Cjh">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
@@ -3249,14 +3249,14 @@
                                                             </textFieldCell>
                                                         </textField>
                                                         <slider identifier="DigitalSlider" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Dmg-ki-hJV">
-                                                            <rect key="frame" x="101" y="-2" width="258" height="19"/>
+                                                            <rect key="frame" x="101" y="-6" width="258" height="25"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="254" id="jQr-AX-gIg"/>
                                                             </constraints>
                                                             <sliderCell key="cell" state="on" alignment="left" maxValue="3" doubleValue="2" tickMarkPosition="above" numberOfTickMarks="4" allowsTickMarkValuesOnly="YES" sliderType="linear" id="o4r-cQ-G29"/>
                                                         </slider>
                                                         <button identifier="DigitalAuto" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="3VP-ew-VGC">
-                                                            <rect key="frame" x="415" y="1" width="64" height="18"/>
+                                                            <rect key="frame" x="415" y="0.0" width="62" height="18"/>
                                                             <buttonCell key="cell" type="check" title="Auto" bezelStyle="regularSquare" imagePosition="left" inset="2" id="9SQ-Vl-d9h">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="17701" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="17701"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="21701"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -37,7 +37,7 @@
                                                 </connections>
                                             </button>
                                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="IIP-rZ-aZg">
-                                                <rect key="frame" x="4" y="133" width="68" height="32"/>
+                                                <rect key="frame" x="4" y="133" width="67" height="32"/>
                                                 <buttonCell key="cell" type="push" title="+RX" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="u9J-YL-Skf">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="systemBold"/>
@@ -47,7 +47,7 @@
                                                 </connections>
                                             </button>
                                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="geb-DB-Cbj">
-                                                <rect key="frame" x="4" y="105" width="68" height="32"/>
+                                                <rect key="frame" x="4" y="105" width="67" height="32"/>
                                                 <buttonCell key="cell" type="push" title="+Tnf" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Ghh-Ib-kQb">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="systemBold"/>
@@ -57,7 +57,7 @@
                                                 </connections>
                                             </button>
                                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="oUc-6q-4aW">
-                                                <rect key="frame" x="4" y="77" width="68" height="32"/>
+                                                <rect key="frame" x="4" y="77" width="67" height="32"/>
                                                 <buttonCell key="cell" type="push" title="Band" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="UXu-oU-zjw">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="systemBold"/>
@@ -67,7 +67,7 @@
                                                 </connections>
                                             </button>
                                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="WtS-Dc-u17">
-                                                <rect key="frame" x="4" y="49" width="68" height="32"/>
+                                                <rect key="frame" x="4" y="49" width="67" height="32"/>
                                                 <buttonCell key="cell" type="push" title="Ant" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="n1O-IG-uy4">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="systemBold"/>
@@ -77,7 +77,7 @@
                                                 </connections>
                                             </button>
                                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="gCE-um-uTA">
-                                                <rect key="frame" x="4" y="21" width="68" height="32"/>
+                                                <rect key="frame" x="4" y="21" width="67" height="32"/>
                                                 <buttonCell key="cell" type="push" title="Disp" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Rp5-tf-g0l">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="systemBold"/>
@@ -87,7 +87,7 @@
                                                 </connections>
                                             </button>
                                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Rf4-7B-G4e">
-                                                <rect key="frame" x="4" y="-7" width="68" height="32"/>
+                                                <rect key="frame" x="4" y="-7" width="67" height="32"/>
                                                 <buttonCell key="cell" type="push" title="Dax" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="jHH-ux-SlR">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="systemBold"/>
@@ -126,7 +126,7 @@
                                         </customSpacing>
                                     </stackView>
                                     <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Nin-pl-kkY">
-                                        <rect key="frame" x="9" y="19" width="20" height="28"/>
+                                        <rect key="frame" x="10" y="19" width="19" height="27"/>
                                         <buttonCell key="cell" type="smallSquare" title="+" bezelStyle="smallSquare" imagePosition="overlaps" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="X9n-I1-EBD">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="systemBlack" size="18"/>
@@ -138,7 +138,7 @@
                                         </connections>
                                     </button>
                                     <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="5gd-Hj-A35">
-                                        <rect key="frame" x="52" y="19" width="16" height="28"/>
+                                        <rect key="frame" x="53" y="19" width="15" height="27"/>
                                         <buttonCell key="cell" type="smallSquare" title="-" bezelStyle="smallSquare" imagePosition="overlaps" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="IMZ-zB-9lG">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="systemBlack" size="18"/>
@@ -150,7 +150,7 @@
                                         </connections>
                                     </button>
                                     <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="z3L-Qa-zLq">
-                                        <rect key="frame" x="10" y="53" width="20" height="28"/>
+                                        <rect key="frame" x="10" y="52" width="19" height="27"/>
                                         <buttonCell key="cell" type="smallSquare" title="S" bezelStyle="smallSquare" imagePosition="overlaps" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="7mj-XF-dkV">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="systemBlack" size="18"/>
@@ -160,7 +160,7 @@
                                         </connections>
                                     </button>
                                     <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="LO9-xw-60U">
-                                        <rect key="frame" x="50" y="53" width="20" height="28"/>
+                                        <rect key="frame" x="51" y="52" width="19" height="27"/>
                                         <buttonCell key="cell" type="smallSquare" title="B" bezelStyle="smallSquare" imagePosition="overlaps" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="8UL-Ya-1wr">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="systemBlack" size="18"/>
@@ -389,7 +389,7 @@
                                 </connections>
                             </slider>
                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="toL-ka-cmf">
-                                <rect key="frame" x="13" y="42" width="74" height="32"/>
+                                <rect key="frame" x="13" y="42" width="73" height="32"/>
                                 <buttonCell key="cell" type="push" title="LoopA" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="FkW-hd-6PN">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
                                     <font key="font" metaFont="system"/>
@@ -399,7 +399,7 @@
                                 </connections>
                             </button>
                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="lpg-bU-E5y">
-                                <rect key="frame" x="111" y="41" width="40" height="16"/>
+                                <rect key="frame" x="110" y="41" width="40" height="16"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="36" id="gKO-8b-QrX"/>
                                 </constraints>
@@ -1033,6 +1033,6 @@
         </scene>
     </scenes>
     <resources>
-        <image name="NSStopProgressFreestandingTemplate" width="15" height="15"/>
+        <image name="NSStopProgressFreestandingTemplate" width="20" height="20"/>
     </resources>
 </document>
