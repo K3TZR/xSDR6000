@@ -46,6 +46,7 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
     private var _auth0ViewController    : Auth0ViewController?
     private let _log                    = Logger.sharedInstance.logMessage
     private var _previousIdToken        : IdToken? = nil
+    private var _imageRequestId         : UUID?
     private var _wanServer              : WanServer?
     
     // constants
@@ -85,6 +86,7 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
     /// Close the connection to the SmartLink server
     ///
     public func smartLinkLogout() {
+        _imageRequestId = nil
         _delegate.smartLinkIsLoggedIn = false
         _wanServer?.disconnect()
         _wanServer = nil
@@ -225,12 +227,17 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
                     // YES, save it
                     _delegate.userEmail = email
                 }
-                // is there a picture?
+                // Ignore responses from earlier tokens or a session that has logged out.
+                let requestId = UUID()
+                _imageRequestId = requestId
                 if let gravatar = jwt.claim(name: "picture").string, let url = URL(string: gravatar) {
-                    // YES, get the image
-                    if let data = try? Data(contentsOf: url) {
-                        _delegate.smartLinkImage(image: NSImage(data: data))
-                    }
+                    URLSession.shared.dataTask(with: url) { [weak self] data, _, error in
+                        guard let data = data, error == nil else { return }
+                        DispatchQueue.main.async { [weak self] in
+                            guard let self = self, self._imageRequestId == requestId else { return }
+                            self._delegate?.smartLinkImage(image: NSImage(data: data))
+                        }
+                    }.resume()
                 }
                 return true
                 
