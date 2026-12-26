@@ -6,14 +6,6 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Profiles-->
-        <scene sceneID="87n-Xa-ASU">
-            <objects>
-                <controllerPlaceholder storyboardName="Profiles" id="aQN-mH-neH" sceneMemberID="viewController"/>
-                <customObject id="zCF-hR-x3B" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="816" y="-652"/>
-        </scene>
         <!--xSDR6000 Help-->
         <scene sceneID="Tyz-zX-qCE">
             <objects>
@@ -101,7 +93,7 @@
                                         </menuItem>
                                         <menuItem title="Profiles" tag="3" enabled="NO" keyEquivalent="P" id="Bhn-Ih-OT8">
                                             <connections>
-                                                <segue destination="aQN-mH-neH" kind="show" id="ouk-mc-c3E"/>
+                                                <action selector="showProfiles:" target="Voe-Tx-rLC" id="ouk-mc-c3E"/>
                                             </connections>
                                         </menuItem>
                                         <menuItem title="Log Viewer" keyEquivalent="L" id="uMO-U5-Jxn">

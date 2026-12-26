@@ -50,7 +50,6 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     var _radioManager                           : RadioManager!
     
     private var _sideViewController             : SideViewController?
-    private var _profilesWindowController       : NSWindowController?
     private var _temperatureMeterAvailable      = false
     private var _voltageMeterAvailable          = false
     private var _pleaseWait                     : NSAlert!

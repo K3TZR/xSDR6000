@@ -15,6 +15,19 @@ import Cocoa
 
   private var preferencesWindowController: PreferencesWindowController?
 
+  private var profilesWindowController: ProfilesWindowController?
+
+  @IBAction func showProfiles(_ sender: Any?) {
+    if profilesWindowController == nil {
+      let controller = ProfilesWindowController()
+      controller.onClose = { [weak self] in self?.profilesWindowController = nil }
+      profilesWindowController = controller
+    }
+    profilesWindowController?.showWindow(sender)
+    profilesWindowController?.window?.deminiaturize(sender)
+    profilesWindowController?.window?.makeKeyAndOrderFront(sender)
+  }
+
   @IBAction func showPreferences(_ sender: Any?) {
     if preferencesWindowController == nil {
       let controller = PreferencesWindowController()

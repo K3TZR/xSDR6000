@@ -83,7 +83,7 @@
 		91E478D323B666EE004DA6A7 /* PanafallsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786D23B666EE004DA6A7 /* PanafallsViewController.swift */; };
 		91E478D423B666EE004DA6A7 /* PanafallButtonViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786E23B666EE004DA6A7 /* PanafallButtonViewController.swift */; };
 		91E478D523B666EE004DA6A7 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786F23B666EE004DA6A7 /* AppDelegate.swift */; };
-		91E478D623B666EE004DA6A7 /* ProfilesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787123B666EE004DA6A7 /* ProfilesViewController.swift */; };
+		91E478D623B666EE004DA6A7 /* ProfilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787123B666EE004DA6A7 /* ProfilesView.swift */; };
 		91E478D723B666EE004DA6A7 /* AppExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787223B666EE004DA6A7 /* AppExtensions.swift */; };
 		91E478D923B666EE004DA6A7 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787723B666EE004DA6A7 /* Keychain.swift */; };
 		91E478E123B666EE004DA6A7 /* Auth0ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788223B666EE004DA6A7 /* Auth0ViewController.swift */; };
@@ -93,7 +93,6 @@
 		91E4793123B69A2A004DA6A7 /* RadioPicker.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91E4792623B69A2A004DA6A7 /* RadioPicker.storyboard */; };
 		91E4793223B69A2A004DA6A7 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91E4792823B69A2A004DA6A7 /* Main.storyboard */; };
 		91E4793323B69A2A004DA6A7 /* Flag.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91E4792A23B69A2A004DA6A7 /* Flag.storyboard */; };
-		91E4793423B69A2A004DA6A7 /* Profiles.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91E4792C23B69A2A004DA6A7 /* Profiles.storyboard */; };
 		9FFE511130E0692100185B35 /* LogViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511030E0692100185B35 /* LogViewerView.swift */; };
 		9FFE511330E06F4100185B35 /* PreferencesSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511230E06F4100185B35 /* PreferencesSupport.swift */; };
 		9FFE511530E072F500185B35 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511430E072F500185B35 /* PreferencesView.swift */; };
@@ -195,7 +194,7 @@
 		91E4786D23B666EE004DA6A7 /* PanafallsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PanafallsViewController.swift; sourceTree = "<group>"; };
 		91E4786E23B666EE004DA6A7 /* PanafallButtonViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PanafallButtonViewController.swift; sourceTree = "<group>"; };
 		91E4786F23B666EE004DA6A7 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		91E4787123B666EE004DA6A7 /* ProfilesViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProfilesViewController.swift; sourceTree = "<group>"; };
+		91E4787123B666EE004DA6A7 /* ProfilesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProfilesView.swift; sourceTree = "<group>"; };
 		91E4787223B666EE004DA6A7 /* AppExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppExtensions.swift; sourceTree = "<group>"; };
 		91E4787423B666EE004DA6A7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		91E4787723B666EE004DA6A7 /* Keychain.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
@@ -205,7 +204,6 @@
 		91E4792723B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = RadioPicker.storyboard; sourceTree = "<group>"; };
 		91E4792923B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Main.storyboard; sourceTree = "<group>"; };
 		91E4792B23B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Flag.storyboard; sourceTree = "<group>"; };
-		91E4792D23B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Profiles.storyboard; sourceTree = "<group>"; };
 		9FFE511030E0692100185B35 /* LogViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewerView.swift; sourceTree = "<group>"; };
 		9FFE511230E06F4100185B35 /* PreferencesSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesSupport.swift; sourceTree = "<group>"; };
 		9FFE511430E072F500185B35 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
@@ -459,7 +457,7 @@
 		91E4787023B666EE004DA6A7 /* Profiles */ = {
 			isa = PBXGroup;
 			children = (
-				91E4787123B666EE004DA6A7 /* ProfilesViewController.swift */,
+				91E4787123B666EE004DA6A7 /* ProfilesView.swift */,
 			);
 			path = Profiles;
 			sourceTree = "<group>";
@@ -512,7 +510,6 @@
 				91E4792623B69A2A004DA6A7 /* RadioPicker.storyboard */,
 				91E4792823B69A2A004DA6A7 /* Main.storyboard */,
 				91E4792A23B69A2A004DA6A7 /* Flag.storyboard */,
-				91E4792C23B69A2A004DA6A7 /* Profiles.storyboard */,
 			);
 			path = Base.lproj;
 			sourceTree = "<group>";
@@ -605,7 +602,6 @@
 				91E4788C23B666EE004DA6A7 /* README.markdown in Resources */,
 				91E478B423B666EE004DA6A7 /* Tritanopia.tex in Resources */,
 				910BF87C25C39467000BE180 /* BandSegments.plist in Resources */,
-				91E4793423B69A2A004DA6A7 /* Profiles.storyboard in Resources */,
 				91E478AF23B666EE004DA6A7 /* Dark.tex in Resources */,
 				91E4792F23B69A2A004DA6A7 /* Panafall.storyboard in Resources */,
 				91E478B723B666EE004DA6A7 /* Assets.xcassets in Resources */,
@@ -697,7 +693,7 @@
 				91E478A323B666EE004DA6A7 /* InfoPrefsView.swift in Sources */,
 				91E478BA23B666EE004DA6A7 /* EqView.swift in Sources */,
 				9FFE511530E072F500185B35 /* PreferencesView.swift in Sources */,
-				91E478D623B666EE004DA6A7 /* ProfilesViewController.swift in Sources */,
+				91E478D623B666EE004DA6A7 /* ProfilesView.swift in Sources */,
 				91E478CA23B666EE004DA6A7 /* ModeViewController.swift in Sources */,
 				91E4789823B666EE004DA6A7 /* OpusPlayer.swift in Sources */,
 				91E478A223B666EE004DA6A7 /* PreferencesWindowController.swift in Sources */,
@@ -748,14 +744,6 @@
 				91E4792B23B69A2A004DA6A7 /* Base */,
 			);
 			name = Flag.storyboard;
-			sourceTree = "<group>";
-		};
-		91E4792C23B69A2A004DA6A7 /* Profiles.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				91E4792D23B69A2A004DA6A7 /* Base */,
-			);
-			name = Profiles.storyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
