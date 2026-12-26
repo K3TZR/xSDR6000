@@ -12,6 +12,19 @@ import Cocoa
   final class AppDelegate: NSObject, NSApplicationDelegate {
 
   static let kAppName = "xSDR6000"
+
+  private var preferencesWindowController: PreferencesWindowController?
+
+  @IBAction func showPreferences(_ sender: Any?) {
+    if preferencesWindowController == nil {
+      let controller = PreferencesWindowController()
+      controller.onClose = { [weak self] in self?.preferencesWindowController = nil }
+      preferencesWindowController = controller
+    }
+    preferencesWindowController?.showWindow(sender)
+    preferencesWindowController?.window?.deminiaturize(sender)
+    preferencesWindowController?.window?.makeKeyAndOrderFront(sender)
+  }
     
   // ----------------------------------------------------------------------------
   // MARK: - Internal methods

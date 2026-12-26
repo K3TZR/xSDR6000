@@ -130,16 +130,16 @@ public final class RadioManager: NSObject {
         Defaults.supportingApps.forEach({
             
             // if the app is enabled
-            if $0[InfoPrefsViewController.kEnabled] as? Bool ?? false {
+            if $0[SupportingAppKeys.kEnabled] as? Bool ?? false {
                 
                 // get the App name
-                let appName = ($0[InfoPrefsViewController.kAppName] as? String ?? "")
+                let appName = ($0[SupportingAppKeys.kAppName] as? String ?? "")
                 
                 // get the startup delay (ms)
-                let delay = ($0[InfoPrefsViewController.kDelay] as? Bool ?? false) ? $0[InfoPrefsViewController.kInterval] as? Int ?? 0 : 0
+                let delay = ($0[SupportingAppKeys.kDelay] as? Bool ?? false) ? $0[SupportingAppKeys.kInterval] as? Int ?? 0 : 0
                 
                 // get the Cmd Line parameters
-                //        let parameters = $0[InfoPrefsViewController.kParameters] as! String
+                //        let parameters = $0[SupportingAppKeys.kParameters] as! String
                 
                 // schedule the launch
                 _log("\(appName) launched with delay of \(delay)", .info, #function, #file, #line)

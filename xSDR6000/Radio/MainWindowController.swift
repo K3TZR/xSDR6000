@@ -51,7 +51,6 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     
     private var _sideViewController             : SideViewController?
     private var _profilesWindowController       : NSWindowController?
-    private var _preferencesWindowController    : NSWindowController?
     private var _temperatureMeterAvailable      = false
     private var _voltageMeterAvailable          = false
     private var _pleaseWait                     : NSAlert!
@@ -706,7 +705,6 @@ extension MainWindowController {
             
             self?._connectButton.title = (state ? "Disconnect" : "Connect")
             
-            self?._xSDR6000Menu?.item(title: "Preferences")?.isEnabled = state
             self?._xSDR6000Menu?.item(title: "Profiles")?.isEnabled = state
             
             self?._radioMenu?.item(title: "New Pan")?.isEnabled = state

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="B8D-0N-5wS">
+<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="B8D-0N-5wS">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="21701"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25408"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -59,157 +59,14 @@
             </objects>
             <point key="canvasLocation" x="1277" y="-329"/>
         </scene>
-        <!--Preferences-->
-        <scene sceneID="HgL-wS-0qc">
-            <objects>
-                <controllerPlaceholder storyboardName="Preferences" id="iKn-fq-oQ2" sceneMemberID="viewController"/>
-                <customObject id="npl-Hz-1rA" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="829" y="-585"/>
-        </scene>
         <!--Log Viewer-->
         <scene sceneID="bSa-qH-5fP">
             <objects>
                 <viewController title="Log Viewer" identifier="Log Viewer" showSeguePresentationStyle="single" id="33F-G6-de8" customClass="LogViewerViewController" customModule="xSDR6000" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" id="oNZ-nH-T2I">
-                        <rect key="frame" x="0.0" y="0.0" width="840" height="300"/>
+                        <rect key="frame" x="0.0" y="0.0" width="850" height="300"/>
                         <autoresizingMask key="autoresizingMask"/>
-                        <subviews>
-                            <scrollView borderType="none" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LBv-sT-TlG">
-                                <rect key="frame" x="20" y="60" width="800" height="220"/>
-                                <clipView key="contentView" drawsBackground="NO" copiesOnScroll="NO" id="H0x-n3-ggE">
-                                    <rect key="frame" x="0.0" y="0.0" width="800" height="220"/>
-                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                    <subviews>
-                                        <textView importsGraphics="NO" richText="NO" verticallyResizable="YES" spellingCorrection="YES" smartInsertDelete="YES" id="lGC-Gb-Z9x">
-                                            <rect key="frame" x="0.0" y="0.0" width="800" height="220"/>
-                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                            <size key="minSize" width="800" height="220"/>
-                                            <size key="maxSize" width="962" height="10000000"/>
-                                            <color key="insertionPointColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                        </textView>
-                                    </subviews>
-                                </clipView>
-                                <constraints>
-                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="600" id="51m-d0-5dg"/>
-                                </constraints>
-                                <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="Kiu-P6-XOz">
-                                    <rect key="frame" x="-100" y="-100" width="240" height="16"/>
-                                    <autoresizingMask key="autoresizingMask"/>
-                                </scroller>
-                                <scroller key="verticalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="w9V-ZQ-Zlr">
-                                    <rect key="frame" x="784" y="0.0" width="16" height="220"/>
-                                    <autoresizingMask key="autoresizingMask"/>
-                                </scroller>
-                            </scrollView>
-                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="mBJ-Dz-qdA">
-                                <rect key="frame" x="673" y="13" width="64" height="32"/>
-                                <buttonCell key="cell" type="push" title="Load" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="oEF-Fe-PQO">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="loadButton:" target="33F-G6-de8" id="EpG-FY-qUW"/>
-                                </connections>
-                            </button>
-                            <popUpButton verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="kSp-ja-Ebf" userLabel="Log Level">
-                                <rect key="frame" x="17" y="16" width="127" height="25"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="120" id="X68-NE-fMD"/>
-                                </constraints>
-                                <popUpButtonCell key="cell" type="push" title="Error" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="pml-3t-2GK" id="tgc-W8-zN1">
-                                    <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="menu"/>
-                                    <menu key="menu" id="pJK-Db-tmv">
-                                        <items>
-                                            <menuItem title="Error" state="on" id="pml-3t-2GK"/>
-                                            <menuItem title="Warning" id="BSu-0k-zRq"/>
-                                            <menuItem title="Info" id="OFa-kP-9WM"/>
-                                            <menuItem title="Debug" id="IUs-nI-6gH" userLabel="Debug">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                            </menuItem>
-                                        </items>
-                                    </menu>
-                                </popUpButtonCell>
-                                <connections>
-                                    <action selector="logLevelPopUp:" target="33F-G6-de8" id="P5e-XD-JlX"/>
-                                </connections>
-                            </popUpButton>
-                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="cY6-Se-xPI">
-                                <rect key="frame" x="763" y="13" width="64" height="32"/>
-                                <buttonCell key="cell" type="push" title="Save" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="48K-aa-OQQ">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="saveButton:" target="33F-G6-de8" id="EyS-qC-oc0"/>
-                                </connections>
-                            </button>
-                            <popUpButton verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="QyJ-zT-gLO" userLabel="Limit">
-                                <rect key="frame" x="222" y="16" width="107" height="25"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="100" id="TTR-Si-xnz"/>
-                                </constraints>
-                                <popUpButtonCell key="cell" type="push" title="None" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="0Hf-rR-uZ9" id="xSw-g0-i1p">
-                                    <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="menu"/>
-                                    <menu key="menu" id="PC6-xL-9XK">
-                                        <items>
-                                            <menuItem title="None" state="on" id="0Hf-rR-uZ9" userLabel="None">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                            </menuItem>
-                                            <menuItem title="Prefix" id="kiW-tJ-zcG" userLabel="Prefix"/>
-                                            <menuItem title="Contains" id="3Tp-2L-sG0" userLabel="Contains"/>
-                                            <menuItem title="Excludes" id="g5S-Nh-LoH" userLabel="Excludes"/>
-                                        </items>
-                                    </menu>
-                                </popUpButtonCell>
-                                <connections>
-                                    <action selector="limitPopUp:" target="33F-G6-de8" id="DI8-lO-0qh"/>
-                                </connections>
-                            </popUpButton>
-                            <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Adu-fS-etr">
-                                <rect key="frame" x="344" y="20" width="150" height="21"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="150" id="yJH-mq-KTg"/>
-                                </constraints>
-                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" id="li5-1B-C3d">
-                                    <font key="font" metaFont="system"/>
-                                    <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
-                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                </textFieldCell>
-                                <connections>
-                                    <action selector="limitToTextField:" target="33F-G6-de8" id="nL2-b5-GW5"/>
-                                </connections>
-                            </textField>
-                        </subviews>
-                        <constraints>
-                            <constraint firstAttribute="bottom" secondItem="Adu-fS-etr" secondAttribute="bottom" constant="20" id="1px-pL-CPg"/>
-                            <constraint firstAttribute="bottom" secondItem="kSp-ja-Ebf" secondAttribute="bottom" constant="20" id="292-aT-Q27"/>
-                            <constraint firstAttribute="bottom" secondItem="cY6-Se-xPI" secondAttribute="bottom" constant="20" id="2Oy-Tk-5H8"/>
-                            <constraint firstAttribute="trailing" secondItem="LBv-sT-TlG" secondAttribute="trailing" constant="20" symbolic="YES" id="3Nb-Ol-WYy"/>
-                            <constraint firstItem="mBJ-Dz-qdA" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Adu-fS-etr" secondAttribute="trailing" constant="186" id="BGJ-1u-Pn2"/>
-                            <constraint firstAttribute="bottom" secondItem="QyJ-zT-gLO" secondAttribute="bottom" constant="20" id="KwG-zt-Q9f"/>
-                            <constraint firstAttribute="trailing" secondItem="cY6-Se-xPI" secondAttribute="trailing" constant="20" id="R7v-dE-znj"/>
-                            <constraint firstItem="LBv-sT-TlG" firstAttribute="leading" secondItem="oNZ-nH-T2I" secondAttribute="leading" constant="20" symbolic="YES" id="REJ-LZ-Hbn"/>
-                            <constraint firstItem="QyJ-zT-gLO" firstAttribute="leading" secondItem="kSp-ja-Ebf" secondAttribute="trailing" constant="85" id="RXh-AR-pF0"/>
-                            <constraint firstItem="cY6-Se-xPI" firstAttribute="top" secondItem="LBv-sT-TlG" secondAttribute="bottom" constant="20" id="UpR-wQ-4l5"/>
-                            <constraint firstItem="LBv-sT-TlG" firstAttribute="top" secondItem="oNZ-nH-T2I" secondAttribute="top" constant="20" symbolic="YES" id="Wtv-4k-CcF"/>
-                            <constraint firstItem="mBJ-Dz-qdA" firstAttribute="baseline" secondItem="cY6-Se-xPI" secondAttribute="baseline" id="aRH-m1-kTb"/>
-                            <constraint firstItem="cY6-Se-xPI" firstAttribute="leading" secondItem="mBJ-Dz-qdA" secondAttribute="trailing" constant="40" id="lpA-OH-1yJ"/>
-                            <constraint firstItem="kSp-ja-Ebf" firstAttribute="leading" secondItem="oNZ-nH-T2I" secondAttribute="leading" constant="20" id="xkH-tb-Wyv"/>
-                            <constraint firstItem="Adu-fS-etr" firstAttribute="leading" secondItem="QyJ-zT-gLO" secondAttribute="trailing" constant="19" id="zSt-E4-MfD"/>
-                            <constraint firstAttribute="bottom" secondItem="mBJ-Dz-qdA" secondAttribute="bottom" constant="20" id="zUB-bb-bPQ"/>
-                        </constraints>
                     </view>
-                    <connections>
-                        <outlet property="_limitToPopUp" destination="QyJ-zT-gLO" id="iNZ-jt-G8Y"/>
-                        <outlet property="_limitValueTextField" destination="Adu-fS-etr" id="Vpf-6X-55V"/>
-                        <outlet property="_logLevelPopUp" destination="kSp-ja-Ebf" id="hSE-p2-gZY"/>
-                        <outlet property="_textView" destination="lGC-Gb-Z9x" id="KHw-jV-37K"/>
-                    </connections>
                 </viewController>
                 <customObject id="vGD-4I-NHv" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -237,9 +94,9 @@
                                                 <action selector="radioSelectionMenu:" target="Ady-hI-5gd" id="MTX-uh-Ert"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="Preferences" tag="3" enabled="NO" keyEquivalent="," id="BOF-NM-1cW">
+                                        <menuItem title="Settings…" tag="3" keyEquivalent="," id="BOF-NM-1cW">
                                             <connections>
-                                                <segue destination="iKn-fq-oQ2" kind="show" id="haz-BS-HBB"/>
+                                                <action selector="showPreferences:" target="Voe-Tx-rLC" id="haz-BS-HBB"/>
                                             </connections>
                                         </menuItem>
                                         <menuItem title="Profiles" tag="3" enabled="NO" keyEquivalent="P" id="Bhn-Ih-OT8">
@@ -418,7 +275,7 @@
                         <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
                         <rect key="contentRect" x="30" y="240" width="945" height="300"/>
                         <rect key="screenRect" x="0.0" y="0.0" width="2560" height="1440"/>
-                        <toolbar key="toolbar" implicitIdentifier="A44065CE-0360-4C00-A5E5-D3890B0E4516" explicitIdentifier="toolbar" displayMode="iconAndLabel" sizeMode="regular" id="C1P-Np-CDr">
+                        <toolbar key="toolbar" implicitIdentifier="A44065CE-0360-4C00-A5E5-D3890B0E4516" explicitIdentifier="toolbar" showsBaselineSeparator="NO" displayMode="iconAndLabel" sizeMode="regular" id="C1P-Np-CDr">
                             <allowedToolbarItems>
                                 <toolbarItem implicitItemIdentifier="E9ACE623-0962-48CD-82CD-F785533B6DE6" explicitItemIdentifier="addPan" label="Add Pan" paletteLabel="Add Pan" toolTip="Add a Panadapter" title="Pan" sizingBehavior="auto" id="SRQ-Qz-auw">
                                     <button key="view" verticalHuggingPriority="750" id="nXv-bQ-NeI">
@@ -436,7 +293,7 @@
                                     </button>
                                 </toolbarItem>
                                 <toolbarItem implicitItemIdentifier="CFC52F3D-8BFA-4108-A08F-468E2891B581" explicitItemIdentifier="tnfsEnabled" label="Tnf On/Off" paletteLabel="Tnf On/Off" toolTip="Tnf On/Off" tag="1" title="Tnf" sizingBehavior="auto" id="HTE-sv-0bk">
-                                    <button key="view" verticalHuggingPriority="750" tag="1" id="588-fP-5FQ">
+                                    <button key="view" tag="1" verticalHuggingPriority="750" id="588-fP-5FQ">
                                         <rect key="frame" x="14" y="14" width="36" height="23"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <buttonCell key="cell" type="roundTextured" title="Tnf" bezelStyle="texturedRounded" alignment="center" lineBreakMode="truncatingTail" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Jeg-wc-uw3">
@@ -451,7 +308,7 @@
                                     </button>
                                 </toolbarItem>
                                 <toolbarItem implicitItemIdentifier="111CF6C6-C149-4BA3-B5E8-F31B191875E4" explicitItemIdentifier="markersEnabled" label="Markers On/Off" paletteLabel="Markers On/Off" toolTip="Markers On/Off" tag="2" title="Mark" sizingBehavior="auto" id="JhY-lZ-UVg">
-                                    <button key="view" verticalHuggingPriority="750" tag="2" id="svQ-GW-lJt">
+                                    <button key="view" tag="2" verticalHuggingPriority="750" id="svQ-GW-lJt">
                                         <rect key="frame" x="20" y="14" width="48" height="23"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <buttonCell key="cell" type="roundTextured" title="Mark" bezelStyle="texturedRounded" alignment="center" lineBreakMode="truncatingTail" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="NQM-xK-XcC">
@@ -486,7 +343,7 @@
                                     </slider>
                                 </toolbarItem>
                                 <toolbarItem implicitItemIdentifier="66FEEF35-D9FD-4BEB-8572-F41E95491D3A" explicitItemIdentifier="sideEnabled" label="Side On/Off" paletteLabel="Side On/Off" toolTip="Sidebar On/Off" tag="7" title="Side" sizingBehavior="auto" autovalidates="NO" id="PJI-AR-W8E">
-                                    <button key="view" verticalHuggingPriority="750" tag="7" id="q5v-Kd-Um5">
+                                    <button key="view" tag="7" verticalHuggingPriority="750" id="q5v-Kd-Um5">
                                         <rect key="frame" x="13" y="14" width="44" height="23"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <buttonCell key="cell" type="roundTextured" title="Side" bezelStyle="texturedRounded" alignment="center" lineBreakMode="truncatingTail" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="RAZ-57-8JZ">
@@ -507,7 +364,7 @@
                                 <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="b3x-Xh-oFv"/>
                                 <toolbarItem implicitItemIdentifier="AE697A3C-2CBB-449E-ADBE-94E5A8F088C6" explicitItemIdentifier="macAudioEnabled" label="Mac Audio" paletteLabel="Mac Audio" tag="8" title="Mac Audio" sizingBehavior="auto" id="z4t-r2-UAf">
                                     <nil key="toolTip"/>
-                                    <button key="view" toolTip="Rx Audio to Mac" verticalHuggingPriority="750" tag="8" id="Jch-IC-yYb">
+                                    <button key="view" toolTip="Rx Audio to Mac" tag="8" verticalHuggingPriority="750" id="Jch-IC-yYb">
                                         <rect key="frame" x="0.0" y="14" width="80" height="23"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <buttonCell key="cell" type="roundTextured" title="Mac Audio" bezelStyle="texturedRounded" alignment="center" lineBreakMode="truncatingTail" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="MyA-4v-4Q1">
@@ -525,9 +382,9 @@
                                     <nil key="toolTip"/>
                                     <customView key="view" id="3lT-V6-Fqw" userLabel="Voltag/Temp">
                                         <rect key="frame" x="0.0" y="14" width="104" height="19"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                        <autoresizingMask key="autoresizingMask"/>
                                         <subviews>
-                                            <textField toolTip="Voltage" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ss6-7M-DK0">
+                                            <textField toolTip="Voltage" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ss6-7M-DK0">
                                                 <rect key="frame" x="0.0" y="2" width="52" height="16"/>
                                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" drawsBackground="YES" id="uEU-Zi-vP8">
                                                     <font key="font" metaFont="system"/>
@@ -535,7 +392,7 @@
                                                     <color key="backgroundColor" name="controlHighlightColor" catalog="System" colorSpace="catalog"/>
                                                 </textFieldCell>
                                             </textField>
-                                            <textField toolTip="PA Temp" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8dx-Bg-ocC">
+                                            <textField toolTip="PA Temp" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8dx-Bg-ocC">
                                                 <rect key="frame" x="52" y="2" width="52" height="16"/>
                                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" drawsBackground="YES" id="piH-Kq-rNe">
                                                     <font key="font" metaFont="system"/>
@@ -545,14 +402,14 @@
                                             </textField>
                                         </subviews>
                                         <constraints>
-                                            <constraint firstAttribute="width" constant="104" id="h7T-az-W4N"/>
-                                            <constraint firstAttribute="height" constant="19" id="d2F-vM-8Qg"/>
                                             <constraint firstAttribute="trailing" secondItem="ss6-7M-DK0" secondAttribute="trailing" constant="52" id="3ci-y2-nqa"/>
                                             <constraint firstItem="ss6-7M-DK0" firstAttribute="leading" secondItem="3lT-V6-Fqw" secondAttribute="leading" id="IiP-E9-6bR"/>
                                             <constraint firstItem="8dx-Bg-ocC" firstAttribute="leading" secondItem="3lT-V6-Fqw" secondAttribute="leading" constant="52" id="JEd-Kl-DN4"/>
                                             <constraint firstItem="ss6-7M-DK0" firstAttribute="centerY" secondItem="3lT-V6-Fqw" secondAttribute="centerY" id="Q6M-NI-BDd"/>
                                             <constraint firstItem="8dx-Bg-ocC" firstAttribute="centerY" secondItem="3lT-V6-Fqw" secondAttribute="centerY" id="WJ6-Yh-m5O"/>
                                             <constraint firstAttribute="trailing" secondItem="8dx-Bg-ocC" secondAttribute="trailing" id="agl-cq-iqL"/>
+                                            <constraint firstAttribute="height" constant="19" id="d2F-vM-8Qg"/>
+                                            <constraint firstAttribute="width" constant="104" id="h7T-az-W4N"/>
                                         </constraints>
                                     </customView>
                                     <connections>
@@ -562,7 +419,7 @@
                                 </toolbarItem>
                                 <toolbarItem implicitItemIdentifier="C5A6541A-00BD-423E-B387-A0AE1EB58540" explicitItemIdentifier="lineoutMute" label="Mute" paletteLabel="Mute Lineout" tag="3" image="NSStatusAvailable" sizingBehavior="auto" id="pp9-nf-Tmj">
                                     <nil key="toolTip"/>
-                                    <button key="view" toolTip="Mute Lineout" verticalHuggingPriority="750" tag="3" id="Bvj-ys-C6i">
+                                    <button key="view" toolTip="Mute Lineout" tag="3" verticalHuggingPriority="750" id="Bvj-ys-C6i">
                                         <rect key="frame" x="30" y="14" width="16" height="16"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <buttonCell key="cell" type="smallSquare" bezelStyle="smallSquare" image="NSStatusAvailable" imagePosition="overlaps" alignment="center" alternateImage="NSStatusUnavailable" lineBreakMode="truncatingTail" enabled="NO" state="on" imageScaling="proportionallyDown" inset="2" id="66T-fb-IQ2">
@@ -576,7 +433,7 @@
                                 </toolbarItem>
                                 <toolbarItem implicitItemIdentifier="94FCD323-E28C-4171-82B7-AF7182C4EC26" explicitItemIdentifier="headphoneMute" label="Mute" paletteLabel="Mute Headphone" tag="5" image="NSStatusAvailable" sizingBehavior="auto" id="MD2-zq-j4r">
                                     <nil key="toolTip"/>
-                                    <button key="view" toolTip="Mute Headphones" verticalHuggingPriority="750" tag="5" id="UGS-Cq-w2K">
+                                    <button key="view" toolTip="Mute Headphones" tag="5" verticalHuggingPriority="750" id="UGS-Cq-w2K">
                                         <rect key="frame" x="41" y="14" width="16" height="16"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <buttonCell key="cell" type="smallSquare" bezelStyle="smallSquare" image="NSStatusAvailable" imagePosition="overlaps" alignment="center" alternateImage="NSStatusUnavailable" lineBreakMode="truncatingTail" enabled="NO" state="on" imageScaling="proportionallyDown" inset="2" id="QVM-6g-KBJ">
@@ -589,7 +446,7 @@
                                     </button>
                                 </toolbarItem>
                                 <toolbarItem implicitItemIdentifier="DEEDC29B-D1E9-4A60-BBE3-577FC2873C04" explicitItemIdentifier="fdxEnabled" label="FDX On/Off" paletteLabel="FDX On/Off" toolTip="FDX On/Off" tag="2" title="FDX" sizingBehavior="auto" id="bSr-nw-2sZ">
-                                    <button key="view" verticalHuggingPriority="750" tag="2" id="lSI-pj-GOM">
+                                    <button key="view" tag="2" verticalHuggingPriority="750" id="lSI-pj-GOM">
                                         <rect key="frame" x="13" y="14" width="42" height="23"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <buttonCell key="cell" type="roundTextured" title="FDX" bezelStyle="texturedRounded" alignment="center" lineBreakMode="truncatingTail" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="XzU-Mb-mUg">
@@ -604,7 +461,7 @@
                                     </button>
                                 </toolbarItem>
                                 <toolbarItem implicitItemIdentifier="0DE5B23D-2F26-469E-9BF4-92EE46B481AA" explicitItemIdentifier="cwxEnabled" label="CWX On/Off" paletteLabel="CWX On/Off" toolTip="CWX On/Off" tag="2" title="CWX" sizingBehavior="auto" id="fPm-lX-g4y">
-                                    <button key="view" verticalHuggingPriority="750" tag="2" id="Yu1-bq-afA">
+                                    <button key="view" tag="2" verticalHuggingPriority="750" id="Yu1-bq-afA">
                                         <rect key="frame" x="12" y="14" width="48" height="23"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <buttonCell key="cell" type="roundTextured" title="CWX" bezelStyle="texturedRounded" alignment="center" lineBreakMode="truncatingTail" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="d4z-xR-ZpC">
@@ -729,7 +586,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="NSMenuOnStateTemplate" width="18" height="17"/>
+        <image name="NSMenuOnStateTemplate" width="18" height="16"/>
         <image name="NSStatusAvailable" width="16" height="16"/>
         <image name="NSStatusUnavailable" width="16" height="16"/>
     </resources>
