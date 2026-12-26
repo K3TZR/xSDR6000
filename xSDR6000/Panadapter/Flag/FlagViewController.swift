@@ -345,7 +345,6 @@ final class FlagViewController: NSViewController, NSTextFieldDelegate, NSGesture
             // select the desired tab
             controlsVc?.selectedTabViewItemIndex = sender.tag
             
-            if let sideViewController = _viewController as? SideViewController { sideViewController.setRxHeight(2 * FlagViewController.kLargeFlagHeight) }
             if let miniViewController = _viewController as? MiniViewController { miniViewController.setMiniHeight(2 * FlagViewController.kLargeFlagHeight) }
 
             // unhide the controls
@@ -356,7 +355,6 @@ final class FlagViewController: NSViewController, NSTextFieldDelegate, NSGesture
             // hide the controls
             controlsVc?.view.isHidden = true
             
-            if let sideViewController = _viewController as? SideViewController { sideViewController.setRxHeight(FlagViewController.kLargeFlagHeight) }
             if let miniViewController = _viewController as? MiniViewController { miniViewController.setMiniHeight(FlagViewController.kLargeFlagHeight) }
         }
     }

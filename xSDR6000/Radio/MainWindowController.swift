@@ -68,9 +68,6 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     private lazy var _xSDR6000Menu              = NSApplication.shared.mainMenu?.item(withTitle: AppDelegate.kAppName)
     private lazy var _radioMenu                 = NSApplication.shared.mainMenu?.item(withTitle: "Radio")
     
-    private let kSideStoryboardName             = "Side"
-    private let kSideIdentifier                 = "Side"
-    private let kSideViewDelay                  = 2   // seconds
     private let kAvailable                      = "available"
     private let kInUse                          = "in_use"
     
@@ -355,38 +352,20 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     /// Open the Side view
     ///
     private func openSideView() {
-        if _sideViewController == nil {
-            
-            let sideStoryboard = NSStoryboard(name: "Side", bundle: nil)
-            _sideViewController = sideStoryboard.instantiateController(withIdentifier: kSideIdentifier) as? SideViewController
-            
-            _log("Side view opened", .debug, #function, #file, #line)
-            DispatchQueue.main.async { [weak self] in
-                // add it to the split view
-                if let viewController = self?.contentViewController {
-                    viewController.addChild(self!._sideViewController!)
-                }
-            }
-        }
+        guard _sideViewController == nil, let parent = contentViewController else { return }
+        let side = SideViewController()
+        _sideViewController = side
+        parent.addChild(side)
+        _log("Side view opened", .debug, #function, #file, #line)
     }
-    
-    /// Close the Side view (if open)
-    ///
+
     private func closeSideView() {
-        if _sideViewController != nil {
-            
-            DispatchQueue.main.async { [weak self] in
-                // remove it from the split view
-                if let viewController = self?.contentViewController {
-                    // remove it
-                    viewController.removeChild(at: 1)
-                }
-                self?._sideViewController = nil
-                self?._log("Side view closed", .debug, #function, #file, #line)
-            }
-        }
+        guard let side = _sideViewController else { return }
+        side.removeFromParent()
+        _sideViewController = nil
+        _log("Side view closed", .debug, #function, #file, #line)
     }
-    
+
     /// Find and Open the Default Radio (if any) else the Radio Picker
     ///
     private func findDefault() {

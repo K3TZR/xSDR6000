@@ -17,23 +17,6 @@ import xLib6000
 final class ModeViewController: NSViewController {
     
     // swiftlint:disable colon
-    // filter values dictionary (by mode)
-    static let filterValues = [
-        "AM"    : [3_000, 4_000, 5_600, 6_000, 8_000, 10_000, 12_000, 14_000, 16_000, 20_000],
-        "SAM"   : [3_000, 4_000, 5_600, 6_000, 8_000, 10_000, 12_000, 14_000, 16_000, 20_000],
-        "CW"    : [50, 75, 100, 150, 250, 400, 800, 1_000, 1_500, 3_000],
-        "USB"   : [1_200, 1_400, 1_600, 1_800, 2_100, 2_400, 2_700, 2_900, 3_300, 4_000],
-        "LSB"   : [1_200, 1_400, 1_600, 1_800, 2_100, 2_400, 2_700, 2_900, 3_300, 4_000],
-        "FM"    : [],
-        "NFM"   : [],
-        "DFM"   : [3_000, 4_000, 6_000, 8_000, 10_000, 12_000, 14_000, 16_000, 18_000, 20_000],
-        "DIGU"  : [100, 200, 300, 400, 600, 1_000, 1_500, 2_000, 3_000, 5_000],
-        "DIGL"  : [100, 200, 300, 400, 600, 1_000, 1_500, 2_000, 3_000, 5_000],
-        "RTTY"  : [250, 300, 350, 400, 450, 500, 750, 1_000, 1_500, 3_000],
-        "RAW"   : [1_400, 1_800, 2_100, 2_400, 2_700, 2_900, 3_300, 4_000, 5_000, 6_000],
-        "ARQ"   : [1_400, 1_800, 2_100, 2_400, 2_700, 2_900, 3_300, 4_000, 5_000, 6_000],
-    ]
-    
     // ----------------------------------------------------------------------------
     // MARK: - Private properties
     
@@ -98,13 +81,13 @@ final class ModeViewController: NSViewController {
     @IBAction func filterButtons(_ sender: NSButton) {
         if let slice = _slice {
             // get the possible filters for the current mode, IGNORE UNKNOWN MODES
-            guard let filters = ModeViewController.filterValues[ slice.mode] else { return }
+            guard let filters = SliceFilters.filterValues[ slice.mode] else { return }
             
             // get the width of the filter
             let filterValue = filters[sender.tag]
             
             // position the filter based on mode
-            setFilterWidth(filterValue, forMode: slice.mode, andSlice: slice)
+            SliceFilters.setFilterWidth(filterValue, forMode: slice.mode, andSlice: slice)
         }
     }
     
@@ -123,61 +106,6 @@ final class ModeViewController: NSViewController {
     // ----------------------------------------------------------------------------
     // MARK: - Private methods
     
-    /// Calculate the filter values for a given mode
-    /// - Parameters:
-    ///   - width: the overall width
-    ///   - mode: the mode string
-    ///   - slice: a Slice reference
-    ///
-    private func setFilterWidth(_ width: Int, forMode mode: String, andSlice slice: xLib6000.Slice) {
-        
-        var hiCut = 0
-        var loCut = 0
-        
-        switch mode {
-        case "CW", "CWL", "CWU", "AM", "SAM":
-            loCut = -1 * width / 2
-            hiCut = +1 * width / 2
-        case "LSB":
-            hiCut = -100
-            loCut = hiCut - width
-        case "USB":
-            loCut = 100
-            hiCut = loCut + width
-        case "DIGL":
-            let offset = -1 * slice.digitalLowerOffset       // offset value from the slice is a positive value!
-            loCut = offset - (width / 2)
-            hiCut = offset + (width / 2)
-            if hiCut > 0 {
-                hiCut = 0
-                loCut = -1 * width
-            }
-        case "DIGU":
-            let offset = slice.digitalUpperOffset
-            loCut = offset - (width / 2)
-            hiCut = offset + (width / 2)
-            if loCut < 0 {
-                loCut = 0
-                hiCut = width
-            }
-        case "RTTY":
-            let shift = slice.rttyShift
-            let side = (width - shift) / 2
-            hiCut = side
-            loCut = -1 * (shift + side)
-        
-        case "RAW", "ARQ":
-            loCut = 100
-            hiCut = loCut + width
-
-        default:
-            // UNKNOWN MODE, no change
-            loCut = slice.filterLow
-            hiCut = slice.filterHigh
-        }
-        slice.filterLow = loCut
-        slice.filterHigh = hiCut
-    }
     /// Return a list of Filter Width strings
     ///
     /// - Parameter mode:             a Mode name
@@ -188,10 +116,10 @@ final class ModeViewController: NSViewController {
         var values: [Int]? = []
         
         // get the filter values for the mode
-        values = ModeViewController.filterValues[mode]
+        values = SliceFilters.filterValues[mode]
         
         // if no values for the mode, use RAW
-        if values == nil { values = ModeViewController.filterValues["RAW"] }
+        if values == nil { values = SliceFilters.filterValues["RAW"] }
         var formattedWidth = ""
         
         values!.forEach {
@@ -263,5 +191,81 @@ final class ModeViewController: NSViewController {
                 self?._filter9.title = filterTitles[9]
             }
         }
+    }
+}
+
+// Shared by the panadapter flag and the SwiftUI receiver panel.
+enum SliceFilters {
+    // filter values dictionary (by mode)
+    static let filterValues = [
+        "AM"    : [3_000, 4_000, 5_600, 6_000, 8_000, 10_000, 12_000, 14_000, 16_000, 20_000],
+        "SAM"   : [3_000, 4_000, 5_600, 6_000, 8_000, 10_000, 12_000, 14_000, 16_000, 20_000],
+        "CW"    : [50, 75, 100, 150, 250, 400, 800, 1_000, 1_500, 3_000],
+        "USB"   : [1_200, 1_400, 1_600, 1_800, 2_100, 2_400, 2_700, 2_900, 3_300, 4_000],
+        "LSB"   : [1_200, 1_400, 1_600, 1_800, 2_100, 2_400, 2_700, 2_900, 3_300, 4_000],
+        "FM"    : [],
+        "NFM"   : [],
+        "DFM"   : [3_000, 4_000, 6_000, 8_000, 10_000, 12_000, 14_000, 16_000, 18_000, 20_000],
+        "DIGU"  : [100, 200, 300, 400, 600, 1_000, 1_500, 2_000, 3_000, 5_000],
+        "DIGL"  : [100, 200, 300, 400, 600, 1_000, 1_500, 2_000, 3_000, 5_000],
+        "RTTY"  : [250, 300, 350, 400, 450, 500, 750, 1_000, 1_500, 3_000],
+        "RAW"   : [1_400, 1_800, 2_100, 2_400, 2_700, 2_900, 3_300, 4_000, 5_000, 6_000],
+        "ARQ"   : [1_400, 1_800, 2_100, 2_400, 2_700, 2_900, 3_300, 4_000, 5_000, 6_000],
+    ]
+
+    /// Calculate the filter values for a given mode
+    /// - Parameters:
+    ///   - width: the overall width
+    ///   - mode: the mode string
+    ///   - slice: a Slice reference
+    ///
+    static func setFilterWidth(_ width: Int, forMode mode: String, andSlice slice: xLib6000.Slice) {
+
+        var hiCut = 0
+        var loCut = 0
+
+        switch mode {
+        case "CW", "CWL", "CWU", "AM", "SAM":
+            loCut = -1 * width / 2
+            hiCut = +1 * width / 2
+        case "LSB":
+            hiCut = -100
+            loCut = hiCut - width
+        case "USB":
+            loCut = 100
+            hiCut = loCut + width
+        case "DIGL":
+            let offset = -1 * slice.digitalLowerOffset       // offset value from the slice is a positive value!
+            loCut = offset - (width / 2)
+            hiCut = offset + (width / 2)
+            if hiCut > 0 {
+                hiCut = 0
+                loCut = -1 * width
+            }
+        case "DIGU":
+            let offset = slice.digitalUpperOffset
+            loCut = offset - (width / 2)
+            hiCut = offset + (width / 2)
+            if loCut < 0 {
+                loCut = 0
+                hiCut = width
+            }
+        case "RTTY":
+            let shift = slice.rttyShift
+            let side = (width - shift) / 2
+            hiCut = side
+            loCut = -1 * (shift + side)
+
+        case "RAW", "ARQ":
+            loCut = 100
+            hiCut = loCut + width
+
+        default:
+            // UNKNOWN MODE, no change
+            loCut = slice.filterLow
+            hiCut = slice.filterHigh
+        }
+        slice.filterLow = loCut
+        slice.filterHigh = hiCut
     }
 }

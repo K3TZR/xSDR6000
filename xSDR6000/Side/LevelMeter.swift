@@ -1,0 +1,116 @@
+import SwiftUI
+import xLib6000
+
+// Observe each meter independently so samples do not invalidate the control panels.
+@MainActor @Observable
+final class MeterReading {
+    var value: Double
+    var peak: Double?
+
+    init(_ value: Double) { self.value = value }
+}
+
+@MainActor
+final class SideMeters {
+    let signal = MeterReading(-127)
+    let power = MeterReading(0)
+    let swr = MeterReading(1)
+    let alc = MeterReading(0)
+    let mic = MeterReading(-40)
+    let compression = MeterReading(0)
+
+    func update(_ meter: Meter, radio: Radio, slice: xLib6000.Slice?) {
+        let value = Double(meter.value)
+        guard value.isFinite else { return }
+        switch meter.name {
+        case Meter.ShortName.signalPassband.rawValue:
+            guard meter.group.objectId == slice?.id else { return }
+            signal.value = value > -73 ? (value + 73) * 0.6 - 73 : value
+        case Meter.ShortName.powerForward.rawValue:
+            power.value = Double(meter.value.powerFromDbm)
+        case Meter.ShortName.swr.rawValue:
+            swr.value = value
+        case Meter.ShortName.voltageHwAlc.rawValue:
+            alc.value = value
+        case Meter.ShortName.microphoneAverage.rawValue, Meter.ShortName.microphonePeak.rawValue:
+            let show = radio.interlock?.state == "TRANSMITTING" || radio.transmit?.metInRxEnabled == true
+            if meter.name == Meter.ShortName.microphonePeak.rawValue {
+                mic.peak = show ? value : -40
+            } else {
+                mic.value = show ? value : -40
+            }
+        case Meter.ShortName.postClipper.rawValue:
+            compression.value = radio.interlock?.state == "TRANSMITTING" && value > -30 ? value : 0
+        default:
+            break
+        }
+    }
+}
+
+struct LevelMeter: View {
+    enum Scale {
+        case power, swr, mic, compression, alc, signal
+
+        var configuration: (title: String, start: Double, end: Double, warning: Double, labels: [String]) {
+            switch self {
+            case .power: ("RF Pwr", 0, 120, 100, ["0","","","","40","","","","80","","100","","120"])
+            case .swr: ("SWR", 1, 3, 2.5, ["1","","1.5","","","","2.5","","3"])
+            case .mic: ("Level", -40, 5, 0, ["-40dB","","-30","","","","-10","","0",""])
+            case .compression: ("Compression", -25, 0, 1, ["-25dB","","","","","0"])
+            case .alc: ("ALC", 0, 100, 100, ["0","","","","","100"])
+            case .signal: ("Signal", -127, -43, -73, ["","1","","3","","5","","7","","9","","+20","","+40",""])
+            }
+        }
+    }
+
+    let scale: Scale
+    let reading: MeterReading
+
+    init(_ scale: Scale, _ reading: MeterReading) {
+        self.scale = scale
+        self.reading = reading
+    }
+
+    var body: some View {
+        let config = scale.configuration
+        let value = reading.value
+        let peak = reading.peak
+        Canvas { context, size in
+            let width = size.width
+            func position(_ number: Double) -> CGFloat {
+                width * max(0, min(1, (number - config.start) / (config.end - config.start)))
+            }
+            let bar = CGRect(x: 0, y: 16, width: width, height: 10)
+            context.fill(Path(bar), with: .color(.white.opacity(0.15)))
+            let x = position(value)
+            let limit = position(config.warning)
+            let start = scale == .compression ? x : 0
+            let end = scale == .compression ? width : min(x, limit)
+            context.fill(Path(CGRect(x: start, y: 16, width: end - start, height: 10)), with: .color(.green))
+            if x > limit {
+                context.fill(Path(CGRect(x: limit, y: 16, width: x - limit, height: 10)), with: .color(.red))
+            }
+            if let peak {
+                context.fill(Path(CGRect(x: position(peak) - 1, y: 15, width: 2, height: 12)), with: .color(.yellow))
+            }
+            for (index, label) in config.labels.enumerated() {
+                let tick = width * CGFloat(index) / CGFloat(config.labels.count - 1)
+                context.fill(Path(CGRect(x: tick, y: 13, width: 1, height: 5)), with: .color(.white))
+                let anchor: UnitPoint = tick == 0 ? .leading : (tick == width ? .trailing : .center)
+                context.draw(Text(verbatim: label).font(.caption2).foregroundStyle(.white),
+                             at: CGPoint(x: tick, y: 6), anchor: anchor)
+            }
+            if scale != .signal {
+                context.draw(Text(verbatim: config.title).font(.caption.bold()).foregroundStyle(.yellow),
+                             at: CGPoint(x: width / 2, y: 33))
+            }
+        }
+        .frame(height: scale == .signal ? 28 : 39)
+        .padding(.horizontal, 5)
+        .padding(.vertical, 2)
+        .background(.black)
+        .accessibilityElement()
+        .accessibilityLabel(Text(verbatim: config.title))
+        .accessibilityValue(Text(value, format: .number.precision(.fractionLength(1))))
+    }
+}
