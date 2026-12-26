@@ -54,7 +54,7 @@ struct TXPrefsView: View {
         }
     }
 
-    private func timing(_ title: String, _ enabled: PreferenceValue<Bool>, _ delay: PreferenceValue<Int>) -> some View {
+    private func timing(_ title: String, _ enabled: RadioValue<Bool>, _ delay: RadioValue<Int>) -> some View {
         GridRow {
             Toggle(title, isOn: enabled.binding)
             PreferenceField(title + " delay", delay)
@@ -62,7 +62,7 @@ struct TXPrefsView: View {
         }
     }
 
-    private func interlock(_ title: String, _ enabled: PreferenceValue<Bool>, _ high: PreferenceValue<Bool>) -> some View {
+    private func interlock(_ title: String, _ enabled: RadioValue<Bool>, _ high: RadioValue<Bool>) -> some View {
         let mode = Binding<Int>(
             get: { enabled.value ? (high.value ? 2 : 1) : 0 },
             set: { choice in
@@ -82,47 +82,47 @@ struct TXPrefsView: View {
 final class TXPrefsModel: NSObject {
     private let radio: Radio
     private var profile: Profile?
-    private(set) var profiles: PreferenceValue<[String]>?
-    private(set) var selection: PreferenceValue<String>?
-    let accTxEnabled: PreferenceValue<Bool>
-    let tx1Enabled: PreferenceValue<Bool>
-    let tx2Enabled: PreferenceValue<Bool>
-    let tx3Enabled: PreferenceValue<Bool>
-    let accTxDelay: PreferenceValue<Int>
-    let tx1Delay: PreferenceValue<Int>
-    let tx2Delay: PreferenceValue<Int>
-    let tx3Delay: PreferenceValue<Int>
-    let txDelay: PreferenceValue<Int>
-    let timeout: PreferenceValue<Int>
-    let rcaTxReqEnabled: PreferenceValue<Bool>
-    let rcaTxReqPolarity: PreferenceValue<Bool>
-    let accTxReqEnabled: PreferenceValue<Bool>
-    let accTxReqPolarity: PreferenceValue<Bool>
-    let inhibit: PreferenceValue<Bool>
-    let hwAlcEnabled: PreferenceValue<Bool>
-    let txInWaterfallEnabled: PreferenceValue<Bool>
-    let maxPowerLevel: PreferenceValue<Int>
+    private(set) var profiles: RadioValue<[String]>?
+    private(set) var selection: RadioValue<String>?
+    let accTxEnabled: RadioValue<Bool>
+    let tx1Enabled: RadioValue<Bool>
+    let tx2Enabled: RadioValue<Bool>
+    let tx3Enabled: RadioValue<Bool>
+    let accTxDelay: RadioValue<Int>
+    let tx1Delay: RadioValue<Int>
+    let tx2Delay: RadioValue<Int>
+    let tx3Delay: RadioValue<Int>
+    let txDelay: RadioValue<Int>
+    let timeout: RadioValue<Int>
+    let rcaTxReqEnabled: RadioValue<Bool>
+    let rcaTxReqPolarity: RadioValue<Bool>
+    let accTxReqEnabled: RadioValue<Bool>
+    let accTxReqPolarity: RadioValue<Bool>
+    let inhibit: RadioValue<Bool>
+    let hwAlcEnabled: RadioValue<Bool>
+    let txInWaterfallEnabled: RadioValue<Bool>
+    let maxPowerLevel: RadioValue<Int>
 
     init(_ radio: Radio) {
         self.radio = radio
-        accTxEnabled = PreferenceValue(radio.interlock, \.accTxEnabled)
-        tx1Enabled = PreferenceValue(radio.interlock, \.tx1Enabled)
-        tx2Enabled = PreferenceValue(radio.interlock, \.tx2Enabled)
-        tx3Enabled = PreferenceValue(radio.interlock, \.tx3Enabled)
-        accTxDelay = PreferenceValue(radio.interlock, \.accTxDelay)
-        tx1Delay = PreferenceValue(radio.interlock, \.tx1Delay)
-        tx2Delay = PreferenceValue(radio.interlock, \.tx2Delay)
-        tx3Delay = PreferenceValue(radio.interlock, \.tx3Delay)
-        txDelay = PreferenceValue(radio.interlock, \.txDelay)
-        timeout = PreferenceValue(radio.interlock, \.timeout)
-        rcaTxReqEnabled = PreferenceValue(radio.interlock, \.rcaTxReqEnabled)
-        rcaTxReqPolarity = PreferenceValue(radio.interlock, \.rcaTxReqPolarity)
-        accTxReqEnabled = PreferenceValue(radio.interlock, \.accTxReqEnabled)
-        accTxReqPolarity = PreferenceValue(radio.interlock, \.accTxReqPolarity)
-        inhibit = PreferenceValue(radio.transmit, \.inhibit)
-        hwAlcEnabled = PreferenceValue(radio.transmit, \.hwAlcEnabled)
-        txInWaterfallEnabled = PreferenceValue(radio.transmit, \.txInWaterfallEnabled)
-        maxPowerLevel = PreferenceValue(radio.transmit, \.maxPowerLevel)
+        accTxEnabled = RadioValue(radio.interlock, \.accTxEnabled)
+        tx1Enabled = RadioValue(radio.interlock, \.tx1Enabled)
+        tx2Enabled = RadioValue(radio.interlock, \.tx2Enabled)
+        tx3Enabled = RadioValue(radio.interlock, \.tx3Enabled)
+        accTxDelay = RadioValue(radio.interlock, \.accTxDelay)
+        tx1Delay = RadioValue(radio.interlock, \.tx1Delay)
+        tx2Delay = RadioValue(radio.interlock, \.tx2Delay)
+        tx3Delay = RadioValue(radio.interlock, \.tx3Delay)
+        txDelay = RadioValue(radio.interlock, \.txDelay)
+        timeout = RadioValue(radio.interlock, \.timeout)
+        rcaTxReqEnabled = RadioValue(radio.interlock, \.rcaTxReqEnabled)
+        rcaTxReqPolarity = RadioValue(radio.interlock, \.rcaTxReqPolarity)
+        accTxReqEnabled = RadioValue(radio.interlock, \.accTxReqEnabled)
+        accTxReqPolarity = RadioValue(radio.interlock, \.accTxReqPolarity)
+        inhibit = RadioValue(radio.transmit, \.inhibit)
+        hwAlcEnabled = RadioValue(radio.transmit, \.hwAlcEnabled)
+        txInWaterfallEnabled = RadioValue(radio.transmit, \.txInWaterfallEnabled)
+        maxPowerLevel = RadioValue(radio.transmit, \.maxPowerLevel)
         super.init()
         NCtr.makeObserver(self, with: #selector(added), of: .profileHasBeenAdded)
         NCtr.makeObserver(self, with: #selector(removed), of: .profileWillBeRemoved)
@@ -131,8 +131,8 @@ final class TXPrefsModel: NSObject {
 
     private func observeProfile(_ profile: Profile?) {
         self.profile = profile
-        profiles = profile.map { PreferenceValue($0, observing: \.list) }
-        selection = profile.map { PreferenceValue($0, \.selection) }
+        profiles = profile.map { RadioValue($0, observing: \.list) }
+        selection = profile.map { RadioValue($0, \.selection) }
     }
 
     @objc private func added(_ note: Notification) {

@@ -58,16 +58,16 @@ struct RadioPrefsView: View {
 @MainActor
 final class RadioPrefsModel {
     let radio: Radio
-    let callsign: PreferenceValue<String>
-    let nickname: PreferenceValue<String>
-    let radioScreenSaver: PreferenceValue<String>
-    let remoteOnEnabled: PreferenceValue<Bool>
+    let callsign: RadioValue<String>
+    let nickname: RadioValue<String>
+    let radioScreenSaver: RadioValue<String>
+    let remoteOnEnabled: RadioValue<Bool>
 
     init(_ radio: Radio) {
         self.radio = radio
-        callsign = PreferenceValue(radio, \.callsign)
-        nickname = PreferenceValue(radio, \.nickname)
-        radioScreenSaver = PreferenceValue(radio, \.radioScreenSaver)
-        remoteOnEnabled = PreferenceValue(radio, \.remoteOnEnabled)
+        callsign = RadioValue(radio, \.callsign)
+        nickname = RadioValue(radio, \.nickname)
+        radioScreenSaver = RadioValue(radio, \.radioScreenSaver)
+        remoteOnEnabled = RadioValue(radio, \.remoteOnEnabled)
     }
 }

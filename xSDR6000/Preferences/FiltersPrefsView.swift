@@ -24,7 +24,7 @@ struct FiltersPrefsView: View {
         }
     }
 
-    private func row(_ title: String, _ level: PreferenceValue<Int>, _ auto: PreferenceValue<Bool>) -> some View {
+    private func row(_ title: String, _ level: RadioValue<Int>, _ auto: RadioValue<Bool>) -> some View {
         GridRow {
             Text(title).gridColumnAlignment(.trailing)
             Slider(value: level.slider, in: 0...3, step: 1)
@@ -37,19 +37,19 @@ struct FiltersPrefsView: View {
 
 @MainActor
 final class FiltersPrefsModel {
-    let filterVoiceLevel: PreferenceValue<Int>
-    let filterCwLevel: PreferenceValue<Int>
-    let filterDigitalLevel: PreferenceValue<Int>
-    let filterVoiceAutoEnabled: PreferenceValue<Bool>
-    let filterCwAutoEnabled: PreferenceValue<Bool>
-    let filterDigitalAutoEnabled: PreferenceValue<Bool>
+    let filterVoiceLevel: RadioValue<Int>
+    let filterCwLevel: RadioValue<Int>
+    let filterDigitalLevel: RadioValue<Int>
+    let filterVoiceAutoEnabled: RadioValue<Bool>
+    let filterCwAutoEnabled: RadioValue<Bool>
+    let filterDigitalAutoEnabled: RadioValue<Bool>
 
     init(_ radio: Radio) {
-        filterVoiceLevel = PreferenceValue(radio, \.filterVoiceLevel)
-        filterCwLevel = PreferenceValue(radio, \.filterCwLevel)
-        filterDigitalLevel = PreferenceValue(radio, \.filterDigitalLevel)
-        filterVoiceAutoEnabled = PreferenceValue(radio, \.filterVoiceAutoEnabled)
-        filterCwAutoEnabled = PreferenceValue(radio, \.filterCwAutoEnabled)
-        filterDigitalAutoEnabled = PreferenceValue(radio, \.filterDigitalAutoEnabled)
+        filterVoiceLevel = RadioValue(radio, \.filterVoiceLevel)
+        filterCwLevel = RadioValue(radio, \.filterCwLevel)
+        filterDigitalLevel = RadioValue(radio, \.filterDigitalLevel)
+        filterVoiceAutoEnabled = RadioValue(radio, \.filterVoiceAutoEnabled)
+        filterCwAutoEnabled = RadioValue(radio, \.filterCwAutoEnabled)
+        filterDigitalAutoEnabled = RadioValue(radio, \.filterDigitalAutoEnabled)
     }
 }

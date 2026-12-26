@@ -17,22 +17,19 @@ import xLib6000
 final class PanafallButtonViewController: NSViewController {
     // swiftlint:disable colon
     
-    static let kTimeout                       = 10
-    
     // ----------------------------------------------------------------------------
     // MARK: - Private properties
     
     @IBOutlet private weak var buttonView     : PanafallButtonView!
     
     private var _params                       : Params!
-    private var _popover                      : NSPopover?
+    private let bandPopover = ButtonPopover()
+    private let antennaPopover = ButtonPopover()
+    private let displayPopover = ButtonPopover()
+    private let daxPopover = ButtonPopover()
     
     private let kPanafallEmbedIdentifier      = "PanafallEmbed"
-    private let kBandPopoverIdentifier        = "BandPopover"
-    private let kAntennaPopoverIdentifier     = "AntennaPopover"
-    private let kDisplayPopoverIdentifier     = "DisplayPopover"
-    private let kDaxPopoverIdentifier         = "DaxPopover"
-    
+
     // swiftlint:enable colon
     // ----------------------------------------------------------------------------
     // MARK: - Overridden methods
@@ -45,11 +42,7 @@ final class PanafallButtonViewController: NSViewController {
     ///
     override func prepare(for segue: NSStoryboardSegue, sender: Any?) {
         
-        _popover = segue.destinationController as? NSPopover
-        
-        switch segue.identifier! {
-        
-        case kPanafallEmbedIdentifier:                            // this will always occur first
+        if segue.identifier == kPanafallEmbedIdentifier {
             // save a reference to the Panafall view controller
             if let panafallViewController = segue.destinationController as? PanafallViewController {
                 panafallViewController.configure(params: _params)
@@ -62,24 +55,6 @@ final class PanafallButtonViewController: NSViewController {
                     waterfallViewController.configure(params: _params)
                 }
             }
-        case kDisplayPopoverIdentifier:
-            if let displayViewController = segue.destinationController as? DisplayViewController {
-                displayViewController.configure(params: _params)
-            }
-        case kAntennaPopoverIdentifier:
-            if let antennaViewController = segue.destinationController as? AntennaViewController {
-                antennaViewController.configure(params: _params)
-            }
-        case kBandPopoverIdentifier:
-            if let bandButtonViewController = segue.destinationController as? BandButtonViewController {
-                bandButtonViewController.configure(params: _params)
-            }
-        case kDaxPopoverIdentifier:
-            if let daxIqViewController = segue.destinationController as? DaxIqViewController {
-                daxIqViewController.configure(params: _params)
-            }
-        default:
-            break
         }
     }
     
@@ -93,6 +68,42 @@ final class PanafallButtonViewController: NSViewController {
     // ----------------------------------------------------------------------------
     // MARK: - Action methods
     
+    override func viewWillDisappear() {
+        super.viewWillDisappear()
+        closePopovers()
+    }
+
+    private func closePopovers() {
+        bandPopover.close()
+        antennaPopover.close()
+        displayPopover.close()
+        daxPopover.close()
+    }
+
+    @IBAction func showBand(_ sender: NSButton) {
+        bandPopover.show(from: sender, title: "Band") {
+            BandButtonView(model: BandButtonModel(_params.panadapter))
+        }
+    }
+
+    @IBAction func showAntenna(_ sender: NSButton) {
+        antennaPopover.show(from: sender, title: "Antenna") {
+            AntennaView(model: AntennaModel(_params))
+        }
+    }
+
+    @IBAction func showDisplay(_ sender: NSButton) {
+        displayPopover.show(from: sender, title: "Display") {
+            DisplayView(model: DisplayModel(_params))
+        }
+    }
+
+    @IBAction func showDax(_ sender: NSButton) {
+        daxPopover.show(from: sender, title: "DAX IQ") {
+            DaxIqView(model: DaxIqModel(_params.panadapter))
+        }
+    }
+
     /// Zoom + (decrease bandwidth)
     ///
     /// - Parameter sender:           the sender
@@ -149,6 +160,7 @@ final class PanafallButtonViewController: NSViewController {
     ///
     @IBAction func close(_ sender: NSButton) {
         
+        closePopovers()
         buttonView.removeTrackingArea()
         
         // tell the Radio to remove this Panafall

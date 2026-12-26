@@ -50,25 +50,25 @@ struct PCWPrefsView: View {
 
 @MainActor
 final class PCWPrefsModel {
-    let micBiasEnabled: PreferenceValue<Bool>
-    let micBoostEnabled: PreferenceValue<Bool>
-    let metInRxEnabled: PreferenceValue<Bool>
-    let cwIambicEnabled: PreferenceValue<Bool>
-    let cwIambicMode: PreferenceValue<Int>
-    let cwlEnabled: PreferenceValue<Bool>
-    let cwSwapPaddles: PreferenceValue<Bool>
-    let cwSyncCwxEnabled: PreferenceValue<Bool>
-    let rttyMark: PreferenceValue<Int>
+    let micBiasEnabled: RadioValue<Bool>
+    let micBoostEnabled: RadioValue<Bool>
+    let metInRxEnabled: RadioValue<Bool>
+    let cwIambicEnabled: RadioValue<Bool>
+    let cwIambicMode: RadioValue<Int>
+    let cwlEnabled: RadioValue<Bool>
+    let cwSwapPaddles: RadioValue<Bool>
+    let cwSyncCwxEnabled: RadioValue<Bool>
+    let rttyMark: RadioValue<Int>
 
     init(_ radio: Radio) {
-        micBiasEnabled = PreferenceValue(radio.transmit, \.micBiasEnabled)
-        micBoostEnabled = PreferenceValue(radio.transmit, \.micBoostEnabled)
-        metInRxEnabled = PreferenceValue(radio.transmit, \.metInRxEnabled)
-        cwIambicEnabled = PreferenceValue(radio.transmit, \.cwIambicEnabled)
-        cwIambicMode = PreferenceValue(radio.transmit, \.cwIambicMode)
-        cwlEnabled = PreferenceValue(radio.transmit, \.cwlEnabled)
-        cwSwapPaddles = PreferenceValue(radio.transmit, \.cwSwapPaddles)
-        cwSyncCwxEnabled = PreferenceValue(radio.transmit, \.cwSyncCwxEnabled)
-        rttyMark = PreferenceValue(radio, \.rttyMark)
+        micBiasEnabled = RadioValue(radio.transmit, \.micBiasEnabled)
+        micBoostEnabled = RadioValue(radio.transmit, \.micBoostEnabled)
+        metInRxEnabled = RadioValue(radio.transmit, \.metInRxEnabled)
+        cwIambicEnabled = RadioValue(radio.transmit, \.cwIambicEnabled)
+        cwIambicMode = RadioValue(radio.transmit, \.cwIambicMode)
+        cwlEnabled = RadioValue(radio.transmit, \.cwlEnabled)
+        cwSwapPaddles = RadioValue(radio.transmit, \.cwSwapPaddles)
+        cwSyncCwxEnabled = RadioValue(radio.transmit, \.cwSyncCwxEnabled)
+        rttyMark = RadioValue(radio, \.rttyMark)
     }
 }

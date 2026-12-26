@@ -37,18 +37,18 @@ struct RxPrefsView: View {
 @MainActor
 final class RxPrefsModel {
     let radio: Radio
-    let calFreq: PreferenceValue<Int>
-    let freqErrorPpb: PreferenceValue<Int>
-    let snapTuneEnabled: PreferenceValue<Bool>
-    let muteLocalAudio: PreferenceValue<Bool>
-    let binauralRxEnabled: PreferenceValue<Bool>
+    let calFreq: RadioValue<Int>
+    let freqErrorPpb: RadioValue<Int>
+    let snapTuneEnabled: RadioValue<Bool>
+    let muteLocalAudio: RadioValue<Bool>
+    let binauralRxEnabled: RadioValue<Bool>
 
     init(_ radio: Radio) {
         self.radio = radio
-        calFreq = PreferenceValue(radio, \.calFreq)
-        freqErrorPpb = PreferenceValue(radio, \.freqErrorPpb)
-        snapTuneEnabled = PreferenceValue(radio, \.snapTuneEnabled)
-        muteLocalAudio = PreferenceValue(radio, \.muteLocalAudio)
-        binauralRxEnabled = PreferenceValue(radio, \.binauralRxEnabled)
+        calFreq = RadioValue(radio, \.calFreq)
+        freqErrorPpb = RadioValue(radio, \.freqErrorPpb)
+        snapTuneEnabled = RadioValue(radio, \.snapTuneEnabled)
+        muteLocalAudio = RadioValue(radio, \.muteLocalAudio)
+        binauralRxEnabled = RadioValue(radio, \.binauralRxEnabled)
     }
 }

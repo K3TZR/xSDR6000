@@ -45,10 +45,10 @@
 		91E478A523B666EE004DA6A7 /* NetworkPrefsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782F23B666EE004DA6A7 /* NetworkPrefsView.swift */; };
 		91E478A623B666EE004DA6A7 /* TXPrefsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4783023B666EE004DA6A7 /* TXPrefsView.swift */; };
 		91E478A723B666EE004DA6A7 /* MainWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4783323B666EE004DA6A7 /* MainWindowController.swift */; };
-		91E478A923B666EE004DA6A7 /* BandButtonViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4783623B666EE004DA6A7 /* BandButtonViewController.swift */; };
-		91E478AA23B666EE004DA6A7 /* DisplayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4783723B666EE004DA6A7 /* DisplayViewController.swift */; };
-		91E478AB23B666EE004DA6A7 /* AntennaViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4783823B666EE004DA6A7 /* AntennaViewController.swift */; };
-		91E478AC23B666EE004DA6A7 /* DaxIqViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4783923B666EE004DA6A7 /* DaxIqViewController.swift */; };
+		91E478A923B666EE004DA6A7 /* BandButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4783623B666EE004DA6A7 /* BandButtonView.swift */; };
+		91E478AA23B666EE004DA6A7 /* DisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4783723B666EE004DA6A7 /* DisplayView.swift */; };
+		91E478AB23B666EE004DA6A7 /* AntennaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4783823B666EE004DA6A7 /* AntennaView.swift */; };
+		91E478AC23B666EE004DA6A7 /* DaxIqView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4783923B666EE004DA6A7 /* DaxIqView.swift */; };
 		91E478AD23B666EE004DA6A7 /* WaterfallRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4783B23B666EE004DA6A7 /* WaterfallRenderer.swift */; };
 		91E478AE23B666EE004DA6A7 /* Grayscale.tex in Resources */ = {isa = PBXBuildFile; fileRef = 91E4783D23B666EE004DA6A7 /* Grayscale.tex */; };
 		91E478AF23B666EE004DA6A7 /* Dark.tex in Resources */ = {isa = PBXBuildFile; fileRef = 91E4783E23B666EE004DA6A7 /* Dark.tex */; };
@@ -97,6 +97,8 @@
 		9FFE511130E0692100185B35 /* LogViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511030E0692100185B35 /* LogViewerView.swift */; };
 		9FFE511330E06F4100185B35 /* PreferencesSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511230E06F4100185B35 /* PreferencesSupport.swift */; };
 		9FFE511530E072F500185B35 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511430E072F500185B35 /* PreferencesView.swift */; };
+		9FFE511730E074D200185B35 /* RadioValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511630E074D200185B35 /* RadioValue.swift */; };
+		9FFE511930E074D900185B35 /* ButtonPopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511830E074D900185B35 /* ButtonPopover.swift */; };
 		ADF574EFEAFF488FB0628B03 /* RxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB49189643E94156B45E064C /* RxView.swift */; };
 		FDF876A926DF44BC83FBE7EC /* ProfilePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C036E4E09B44376AAEEB1DA /* ProfilePicker.swift */; };
 /* End PBXBuildFile section */
@@ -155,10 +157,10 @@
 		91E4782F23B666EE004DA6A7 /* NetworkPrefsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkPrefsView.swift; sourceTree = "<group>"; };
 		91E4783023B666EE004DA6A7 /* TXPrefsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TXPrefsView.swift; sourceTree = "<group>"; };
 		91E4783323B666EE004DA6A7 /* MainWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainWindowController.swift; sourceTree = "<group>"; };
-		91E4783623B666EE004DA6A7 /* BandButtonViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BandButtonViewController.swift; sourceTree = "<group>"; };
-		91E4783723B666EE004DA6A7 /* DisplayViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DisplayViewController.swift; sourceTree = "<group>"; };
-		91E4783823B666EE004DA6A7 /* AntennaViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AntennaViewController.swift; sourceTree = "<group>"; };
-		91E4783923B666EE004DA6A7 /* DaxIqViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DaxIqViewController.swift; sourceTree = "<group>"; };
+		91E4783623B666EE004DA6A7 /* BandButtonView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BandButtonView.swift; sourceTree = "<group>"; };
+		91E4783723B666EE004DA6A7 /* DisplayView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DisplayView.swift; sourceTree = "<group>"; };
+		91E4783823B666EE004DA6A7 /* AntennaView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AntennaView.swift; sourceTree = "<group>"; };
+		91E4783923B666EE004DA6A7 /* DaxIqView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DaxIqView.swift; sourceTree = "<group>"; };
 		91E4783B23B666EE004DA6A7 /* WaterfallRenderer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WaterfallRenderer.swift; sourceTree = "<group>"; };
 		91E4783D23B666EE004DA6A7 /* Grayscale.tex */ = {isa = PBXFileReference; lastKnownFileType = file; path = Grayscale.tex; sourceTree = "<group>"; };
 		91E4783E23B666EE004DA6A7 /* Dark.tex */ = {isa = PBXFileReference; lastKnownFileType = file; path = Dark.tex; sourceTree = "<group>"; };
@@ -207,6 +209,8 @@
 		9FFE511030E0692100185B35 /* LogViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewerView.swift; sourceTree = "<group>"; };
 		9FFE511230E06F4100185B35 /* PreferencesSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesSupport.swift; sourceTree = "<group>"; };
 		9FFE511430E072F500185B35 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
+		9FFE511630E074D200185B35 /* RadioValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioValue.swift; sourceTree = "<group>"; };
+		9FFE511830E074D900185B35 /* ButtonPopover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonPopover.swift; sourceTree = "<group>"; };
 		CB49189643E94156B45E064C /* RxView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RxView.swift; sourceTree = "<group>"; };
 		E0B703737AEF4EE69F19325A /* LevelMeter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LevelMeter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -296,6 +300,7 @@
 				919F57DB24109324001956B0 /* Logger.swift */,
 				91537D89245CEEDC000BE1C8 /* LogViewerViewController.swift */,
 				9FFE511030E0692100185B35 /* LogViewerView.swift */,
+				9FFE511630E074D200185B35 /* RadioValue.swift */,
 			);
 			path = Misc;
 			sourceTree = "<group>";
@@ -363,10 +368,11 @@
 		91E4783523B666EE004DA6A7 /* Buttons */ = {
 			isa = PBXGroup;
 			children = (
-				91E4783623B666EE004DA6A7 /* BandButtonViewController.swift */,
-				91E4783723B666EE004DA6A7 /* DisplayViewController.swift */,
-				91E4783823B666EE004DA6A7 /* AntennaViewController.swift */,
-				91E4783923B666EE004DA6A7 /* DaxIqViewController.swift */,
+				91E4783623B666EE004DA6A7 /* BandButtonView.swift */,
+				91E4783723B666EE004DA6A7 /* DisplayView.swift */,
+				91E4783823B666EE004DA6A7 /* AntennaView.swift */,
+				91E4783923B666EE004DA6A7 /* DaxIqView.swift */,
+				9FFE511830E074D900185B35 /* ButtonPopover.swift */,
 			);
 			path = Buttons;
 			sourceTree = "<group>";
@@ -642,7 +648,7 @@
 				91E4789423B666EE004DA6A7 /* BarView.swift in Sources */,
 				91E478A723B666EE004DA6A7 /* MainWindowController.swift in Sources */,
 				91E478B623B666EE004DA6A7 /* WaterfallShaders.metal in Sources */,
-				91E478AC23B666EE004DA6A7 /* DaxIqViewController.swift in Sources */,
+				91E478AC23B666EE004DA6A7 /* DaxIqView.swift in Sources */,
 				91E478D323B666EE004DA6A7 /* PanafallsViewController.swift in Sources */,
 				91E478D923B666EE004DA6A7 /* Keychain.swift in Sources */,
 				91E478CF23B666EE004DA6A7 /* PanadapterRenderer.swift in Sources */,
@@ -651,12 +657,13 @@
 				2160FA349B224710B4C66201 /* LevelMeter.swift in Sources */,
 				ADF574EFEAFF488FB0628B03 /* RxView.swift in Sources */,
 				91E4789023B666EE004DA6A7 /* Band.swift in Sources */,
-				91E478AB23B666EE004DA6A7 /* AntennaViewController.swift in Sources */,
+				91E478AB23B666EE004DA6A7 /* AntennaView.swift in Sources */,
 				91E478D123B666EE004DA6A7 /* PanafallButtonView.swift in Sources */,
 				916E98A7246196E700287335 /* WanManager.swift in Sources */,
 				91E478D423B666EE004DA6A7 /* PanafallButtonViewController.swift in Sources */,
 				91E478C923B666EE004DA6A7 /* DaxViewController.swift in Sources */,
 				91E4788D23B666EE004DA6A7 /* TPCircularBuffer.c in Sources */,
+				9FFE511930E074D900185B35 /* ButtonPopover.swift in Sources */,
 				91E478A423B666EE004DA6A7 /* RadioPrefsView.swift in Sources */,
 				91E478D023B666EE004DA6A7 /* PanadapterShaders.metal in Sources */,
 				91E4788A23B666EE004DA6A7 /* AudioHelper.swift in Sources */,
@@ -665,7 +672,7 @@
 				91E478BC23B666EE004DA6A7 /* TxView.swift in Sources */,
 				919F57DC24109324001956B0 /* Logger.swift in Sources */,
 				91E478B923B666EE004DA6A7 /* CWView.swift in Sources */,
-				91E478A923B666EE004DA6A7 /* BandButtonViewController.swift in Sources */,
+				91E478A923B666EE004DA6A7 /* BandButtonView.swift in Sources */,
 				91E478A523B666EE004DA6A7 /* NetworkPrefsView.swift in Sources */,
 				91E2430E246D8DD500AECEC1 /* RadioManager.swift in Sources */,
 				91E478BB23B666EE004DA6A7 /* PCWView.swift in Sources */,
@@ -684,7 +691,7 @@
 				91E478D723B666EE004DA6A7 /* AppExtensions.swift in Sources */,
 				91E478CE23B666EE004DA6A7 /* FrequencyLegendView.swift in Sources */,
 				91E478BD23B666EE004DA6A7 /* PhoneView.swift in Sources */,
-				91E478AA23B666EE004DA6A7 /* DisplayViewController.swift in Sources */,
+				91E478AA23B666EE004DA6A7 /* DisplayView.swift in Sources */,
 				91E478A023B666EE004DA6A7 /* XvtrPrefsView.swift in Sources */,
 				91E478B523B666EE004DA6A7 /* WaterfallViewController.swift in Sources */,
 				91E478A323B666EE004DA6A7 /* InfoPrefsView.swift in Sources */,
@@ -698,6 +705,7 @@
 				91E478A123B666EE004DA6A7 /* FiltersPrefsView.swift in Sources */,
 				9FFE511130E0692100185B35 /* LogViewerView.swift in Sources */,
 				91E478AD23B666EE004DA6A7 /* WaterfallRenderer.swift in Sources */,
+				9FFE511730E074D200185B35 /* RadioValue.swift in Sources */,
 				91E478C823B666EE004DA6A7 /* ControlsViewController.swift in Sources */,
 				91537D8A245CEEDC000BE1C8 /* LogViewerViewController.swift in Sources */,
 				91E4789323B666EE004DA6A7 /* LevelIndicator.swift in Sources */,

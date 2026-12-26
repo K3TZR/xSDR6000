@@ -86,13 +86,13 @@ struct NetworkSettings: Equatable {
 @MainActor @Observable
 final class NetworkPrefsModel {
     private let radio: Radio
-    let ip: PreferenceValue<String>
-    let mask: PreferenceValue<String>
-    let mac: PreferenceValue<String>
-    let enforce: PreferenceValue<Bool>
-    private let staticIP: PreferenceValue<String>
-    private let staticMask: PreferenceValue<String>
-    private let staticGateway: PreferenceValue<String>
+    let ip: RadioValue<String>
+    let mask: RadioValue<String>
+    let mac: RadioValue<String>
+    let enforce: RadioValue<Bool>
+    private let staticIP: RadioValue<String>
+    private let staticMask: RadioValue<String>
+    private let staticGateway: RadioValue<String>
     private var edits: NetworkSettings?
     private(set) var applying = false
 
@@ -109,13 +109,13 @@ final class NetworkPrefsModel {
 
     init(_ radio: Radio) {
         self.radio = radio
-        ip = PreferenceValue(radio, observing: \.ipAddress)
-        mask = PreferenceValue(radio, observing: \.netmask)
-        mac = PreferenceValue(radio, observing: \.macAddress)
-        enforce = PreferenceValue(radio, observing: \.enforcePrivateIpEnabled)
-        staticIP = PreferenceValue(radio, observing: \.staticIp)
-        staticMask = PreferenceValue(radio, observing: \.staticNetmask)
-        staticGateway = PreferenceValue(radio, observing: \.staticGateway)
+        ip = RadioValue(radio, observing: \.ipAddress)
+        mask = RadioValue(radio, observing: \.netmask)
+        mac = RadioValue(radio, observing: \.macAddress)
+        enforce = RadioValue(radio, observing: \.enforcePrivateIpEnabled)
+        staticIP = RadioValue(radio, observing: \.staticIp)
+        staticMask = RadioValue(radio, observing: \.staticNetmask)
+        staticGateway = RadioValue(radio, observing: \.staticGateway)
     }
 
     func apply() {
