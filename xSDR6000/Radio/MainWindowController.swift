@@ -80,6 +80,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     
     override func awakeFromNib() {
         super.awakeFromNib()
+        window?.isRestorable = false
         
         windowFrameAutosaveName = "MainWindow"
         

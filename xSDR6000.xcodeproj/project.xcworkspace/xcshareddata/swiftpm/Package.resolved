@@ -1,14 +1,6 @@
 {
+  "originHash" : "791b03e772cf40bb97bc6e3e062d9aaf067f31b8296995834491aa8280e908d6",
   "pins" : [
-    {
-      "identity" : "cocoaasyncsocket",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/robbiehanson/CocoaAsyncSocket",
-      "state" : {
-        "revision" : "dbdc00669c1ced63b27c3c5f052ee4d28f10150c",
-        "version" : "7.6.5"
-      }
-    },
     {
       "identity" : "jwtdecode.swift",
       "kind" : "remoteSourceControl",
@@ -41,10 +33,10 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/K3TZR/xLib6000.git",
       "state" : {
-        "revision" : "0a13fae6ef15e931df82715872696a4e6ea0c6b1",
-        "version" : "1.7.7"
+        "branch" : "modern",
+        "revision" : "fa9dc903d24153ea1e59549e2c2c9f36a131b50c"
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }

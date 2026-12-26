@@ -381,14 +381,14 @@ extension WaterfallRenderer: StreamHandler {
             memcpy(_binDataBuffer.contents().advanced(by: _writeIndex * MemoryLayout<BinData>.stride + MemoryLayout<Float>.stride), &binBandWidth, MemoryLayout<Float>.size)
             
           
-          let startingBin = (_constants.startingFrequency - firstBinFrequency) / binBandWidth
-          let endingBin = (_constants.endingFrequency - firstBinFrequency) / binBandWidth
-          print("1st Bin Freq  = \(firstBinFrequency)")
-          print("starting Freq = \(_constants.startingFrequency)")
-          print("ending   Freq = \(_constants.endingFrequency)")
-          print("starting Bin  = \(startingBin)")
-          print("ending Bin    = \(endingBin)")
-          print("deltaX        = \(1.0 / (endingBin - startingBin))")
+//          let startingBin = (_constants.startingFrequency - firstBinFrequency) / binBandWidth
+//          let endingBin = (_constants.endingFrequency - firstBinFrequency) / binBandWidth
+//          print("1st Bin Freq  = \(firstBinFrequency)")
+//          print("starting Freq = \(_constants.startingFrequency)")
+//          print("ending   Freq = \(_constants.endingFrequency)")
+//          print("starting Bin  = \(startingBin)")
+//          print("ending Bin    = \(endingBin)")
+//          print("deltaX        = \(1.0 / (endingBin - startingBin))")
           
             _writeIndex = (_writeIndex + 1) % kBufferLines
         }

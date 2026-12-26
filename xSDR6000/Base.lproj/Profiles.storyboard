@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="m6I-bt-iCW">
+<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="m6I-bt-iCW">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="21507"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25408"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -51,23 +51,23 @@
                                 </connections>
                             </segmentedControl>
                             <stackView distribution="fill" orientation="horizontal" alignment="top" spacing="7" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" fixedFrame="YES" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="6pF-pm-fdc" userLabel="Buttons Stack View">
-                                <rect key="frame" x="20" y="50" width="241" height="20"/>
+                                <rect key="frame" x="20" y="46" width="241" height="24"/>
                                 <subviews>
                                     <button identifier="load" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="39K-Zc-tnT">
-                                        <rect key="frame" x="-7" y="-7" width="69" height="32"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="55" id="0QQ-TX-ozY"/>
-                                        </constraints>
+                                        <rect key="frame" x="0.0" y="0.0" width="55" height="24"/>
                                         <buttonCell key="cell" type="push" title="Load" bezelStyle="rounded" alignment="center" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Bk9-sV-L93">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="system"/>
                                         </buttonCell>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="55" id="0QQ-TX-ozY"/>
+                                        </constraints>
                                         <connections>
                                             <action selector="buttons:" target="oA6-Fg-JZN" id="hrx-g9-Nvq"/>
                                         </connections>
                                     </button>
                                     <button identifier="create" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="JpR-Em-3Ph">
-                                        <rect key="frame" x="55" y="-7" width="69" height="32"/>
+                                        <rect key="frame" x="62" y="0.0" width="55" height="24"/>
                                         <buttonCell key="cell" type="push" title="Create" bezelStyle="rounded" alignment="center" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="MXy-1I-Pg9">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="system"/>
@@ -77,7 +77,7 @@
                                         </connections>
                                     </button>
                                     <button identifier="reset" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="aCm-XK-KYI">
-                                        <rect key="frame" x="117" y="-7" width="69" height="32"/>
+                                        <rect key="frame" x="124" y="0.0" width="55" height="24"/>
                                         <buttonCell key="cell" type="push" title="Reset" bezelStyle="rounded" alignment="center" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2Ah-Y9-8hL">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="system"/>
@@ -87,7 +87,7 @@
                                         </connections>
                                     </button>
                                     <button identifier="delete" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="1ab-NB-ROC">
-                                        <rect key="frame" x="179" y="-7" width="69" height="32"/>
+                                        <rect key="frame" x="186" y="0.0" width="55" height="24"/>
                                         <buttonCell key="cell" type="push" title="Delete" bezelStyle="rounded" alignment="center" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="ufN-yO-caW">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="system"/>
@@ -116,10 +116,10 @@
                                 </customSpacing>
                             </stackView>
                             <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="22" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" fixedFrame="YES" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jxy-OZ-0ce" userLabel="Name Stack View">
-                                <rect key="frame" x="20" y="20" width="240" height="21"/>
+                                <rect key="frame" x="20" y="17" width="240" height="24"/>
                                 <subviews>
-                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="MeU-OD-1fx">
-                                        <rect key="frame" x="0.0" y="0.0" width="240" height="21"/>
+                                    <textField focusRingType="none" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="MeU-OD-1fx">
+                                        <rect key="frame" x="0.0" y="0.0" width="240" height="24"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="240" id="Wzw-D2-BMn"/>
                                         </constraints>
@@ -154,7 +154,7 @@
                                             <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
                                             <tableColumns>
-                                                <tableColumn width="228" minWidth="40" maxWidth="1000" id="cbK-PF-gGt">
+                                                <tableColumn width="199" minWidth="40" maxWidth="1000" id="cbK-PF-gGt">
                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border">
                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                         <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
@@ -167,11 +167,11 @@
                                                     <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                                     <prototypeCellViews>
                                                         <tableCellView id="zxT-6r-AJZ">
-                                                            <rect key="frame" x="1" y="1" width="237" height="17"/>
+                                                            <rect key="frame" x="1" y="1" width="208" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
-                                                                <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="480-xO-Z7j">
-                                                                    <rect key="frame" x="0.0" y="0.0" width="237" height="17"/>
+                                                                <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="480-xO-Z7j">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="208" height="17"/>
                                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                                     <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="ocW-8U-ZFg">
                                                                         <font key="font" metaFont="system"/>

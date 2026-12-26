@@ -521,10 +521,8 @@
                                         </connections>
                                     </button>
                                 </toolbarItem>
-                                <toolbarItem implicitItemIdentifier="9C8BEA12-CA67-4BE7-93CC-4AE3236599CC" explicitItemIdentifier="VoltageTemp" label="Voltage/Temp" paletteLabel="Voltage/Temp" tag="-1" id="xxh-2I-BDg" customClass="ParameterMonitor" customModule="xSDR6000" customModuleProvider="target">
+                                <toolbarItem implicitItemIdentifier="9C8BEA12-CA67-4BE7-93CC-4AE3236599CC" explicitItemIdentifier="VoltageTemp" label="Voltage/Temp" paletteLabel="Voltage/Temp" tag="-1" sizingBehavior="auto" id="xxh-2I-BDg" customClass="ParameterMonitor" customModule="xSDR6000" customModuleProvider="target">
                                     <nil key="toolTip"/>
-                                    <size key="minSize" width="45" height="7"/>
-                                    <size key="maxSize" width="104" height="38"/>
                                     <customView key="view" id="3lT-V6-Fqw" userLabel="Voltag/Temp">
                                         <rect key="frame" x="0.0" y="14" width="104" height="19"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -547,6 +545,8 @@
                                             </textField>
                                         </subviews>
                                         <constraints>
+                                            <constraint firstAttribute="width" constant="104" id="h7T-az-W4N"/>
+                                            <constraint firstAttribute="height" constant="19" id="d2F-vM-8Qg"/>
                                             <constraint firstAttribute="trailing" secondItem="ss6-7M-DK0" secondAttribute="trailing" constant="52" id="3ci-y2-nqa"/>
                                             <constraint firstItem="ss6-7M-DK0" firstAttribute="leading" secondItem="3lT-V6-Fqw" secondAttribute="leading" id="IiP-E9-6bR"/>
                                             <constraint firstItem="8dx-Bg-ocC" firstAttribute="leading" secondItem="3lT-V6-Fqw" secondAttribute="leading" constant="52" id="JEd-Kl-DN4"/>

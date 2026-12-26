@@ -9,6 +9,13 @@
 import Cocoa
 import SwiftyUserDefaults
 
+final class PreferencesWindowController: NSWindowController {
+    override func windowDidLoad() {
+        super.windowDidLoad()
+        window?.isRestorable = false
+    }
+}
+
 // ----------------------------------------------------------------------------
 // MARK: - Overrides
 
