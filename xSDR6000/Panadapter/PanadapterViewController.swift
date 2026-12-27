@@ -210,15 +210,15 @@ final class PanadapterViewController: NSViewController, NSGestureRecognizerDeleg
         
         DispatchQueue.main.async {
             // sort the Flags from left to right
-            for flagVc in self._flags.values.sorted(by: {$0.slice!.frequency < $1.slice!.frequency}) {
+            for flagVc in self._flags.values.sorted(by: {$0.slice.frequency < $1.slice.frequency}) {
                 
                 // calculate the frequency's position
                 if let range = self._frequencyLegendView?.zoomRange, range.bandwidth > 1 {
                     let start = range.center - range.bandwidth / 2
                     let span = CGFloat(2 * (range.bandwidth / 2))
-                    current.freqPosition = CGFloat(flagVc.slice!.frequency - start) * self.view.bounds.width / span
+                    current.freqPosition = CGFloat(flagVc.slice.frequency - start) * self.view.bounds.width / span
                 } else {
-                    current.freqPosition = CGFloat(flagVc.slice!.frequency - self._params.start) / self._hzPerUnit
+                    current.freqPosition = CGFloat(flagVc.slice.frequency - self._params.start) / self._hzPerUnit
                 }
                 
                 let flagWidth = flagVc.smallFlagDisplayed ? FlagViewController.kSmallFlagWidth : FlagViewController.kLargeFlagWidth
@@ -239,7 +239,7 @@ final class PanadapterViewController: NSViewController, NSGestureRecognizerDeleg
                 flagVc.flagXPositionConstraint?.isActive = true
                 
                 // enable/disable the Split button on the Flag (a Split can't create another Split)
-                flagVc.isaSplit = self.splitCheck(flagVc.slice!.id)
+                flagVc.isaSplit = self.splitCheck(flagVc.slice.id)
                 // make the current State the previous one
                 previous = current
             }
@@ -637,7 +637,7 @@ extension PanadapterViewController {
             self._flags[slice.id] = flagVc
             
             // determine the Flag x-position
-            let freqPosition = CGFloat(flagVc.slice!.frequency - self._params.start) / self._hzPerUnit
+            let freqPosition = CGFloat(flagVc.slice.frequency - self._params.start) / self._hzPerUnit
             let flagPosition = freqPosition - FlagViewController.kLargeFlagWidth - FlagViewController.kFlagOffset
             
             // add the Flag to the view hierarchy
@@ -657,15 +657,12 @@ extension PanadapterViewController {
         // get the Flag view controller
         let flagVc = _flags[slice.id]
         
-        // remove all of the Flag's observations
-        flagVc?.removeObservations()
-        
-        // remove it from the list of Flags
+        // Remove it from the list of flags.
         _flags[slice.id] = nil
         
         DispatchQueue.main.async {
             // remove the Flag from the view hierarchy
-            flagVc?.controlsVc?.view.removeFromSuperview()
+            flagVc?.removeObservations()
             flagVc?.view.removeFromSuperview()
         }
     }

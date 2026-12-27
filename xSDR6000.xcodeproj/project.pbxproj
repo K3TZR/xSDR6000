@@ -66,13 +66,13 @@
 		91E478BB23B666EE004DA6A7 /* PCWView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4784B23B666EE004DA6A7 /* PCWView.swift */; };
 		91E478BC23B666EE004DA6A7 /* TxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4784C23B666EE004DA6A7 /* TxView.swift */; };
 		91E478BD23B666EE004DA6A7 /* PhoneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4784D23B666EE004DA6A7 /* PhoneView.swift */; };
-		91E478C523B666EE004DA6A7 /* DspViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4785E23B666EE004DA6A7 /* DspViewController.swift */; };
+		91E478C523B666EE004DA6A7 /* FlagDspView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4785E23B666EE004DA6A7 /* FlagDspView.swift */; };
 		91E478C623B666EE004DA6A7 /* FlagViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4785F23B666EE004DA6A7 /* FlagViewController.swift */; };
-		91E478C723B666EE004DA6A7 /* AudioViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786023B666EE004DA6A7 /* AudioViewController.swift */; };
-		91E478C823B666EE004DA6A7 /* ControlsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786123B666EE004DA6A7 /* ControlsViewController.swift */; };
-		91E478C923B666EE004DA6A7 /* DaxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786223B666EE004DA6A7 /* DaxViewController.swift */; };
-		91E478CA23B666EE004DA6A7 /* ModeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786323B666EE004DA6A7 /* ModeViewController.swift */; };
-		91E478CB23B666EE004DA6A7 /* XritViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786423B666EE004DA6A7 /* XritViewController.swift */; };
+		91E478C723B666EE004DA6A7 /* FlagAudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786023B666EE004DA6A7 /* FlagAudioView.swift */; };
+		91E478C823B666EE004DA6A7 /* RxControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786123B666EE004DA6A7 /* RxControls.swift */; };
+		91E478C923B666EE004DA6A7 /* FlagDaxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786223B666EE004DA6A7 /* FlagDaxView.swift */; };
+		91E478CA23B666EE004DA6A7 /* FlagModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786323B666EE004DA6A7 /* FlagModeView.swift */; };
+		91E478CB23B666EE004DA6A7 /* FlagXritView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786423B666EE004DA6A7 /* FlagXritView.swift */; };
 		91E478CC23B666EE004DA6A7 /* DbLegendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786523B666EE004DA6A7 /* DbLegendView.swift */; };
 		91E478CD23B666EE004DA6A7 /* PanadapterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786623B666EE004DA6A7 /* PanadapterViewController.swift */; };
 		91E478CE23B666EE004DA6A7 /* FrequencyLegendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786723B666EE004DA6A7 /* FrequencyLegendView.swift */; };
@@ -92,7 +92,6 @@
 		91E4792F23B69A2A004DA6A7 /* Panafall.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91E4792223B69A2A004DA6A7 /* Panafall.storyboard */; };
 		91E4793123B69A2A004DA6A7 /* RadioPicker.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91E4792623B69A2A004DA6A7 /* RadioPicker.storyboard */; };
 		91E4793223B69A2A004DA6A7 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91E4792823B69A2A004DA6A7 /* Main.storyboard */; };
-		91E4793323B69A2A004DA6A7 /* Flag.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91E4792A23B69A2A004DA6A7 /* Flag.storyboard */; };
 		9FFE511130E0692100185B35 /* LogViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511030E0692100185B35 /* LogViewerView.swift */; };
 		9FFE511330E06F4100185B35 /* PreferencesSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511230E06F4100185B35 /* PreferencesSupport.swift */; };
 		9FFE511530E072F500185B35 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511430E072F500185B35 /* PreferencesView.swift */; };
@@ -177,13 +176,13 @@
 		91E4784B23B666EE004DA6A7 /* PCWView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PCWView.swift; sourceTree = "<group>"; };
 		91E4784C23B666EE004DA6A7 /* TxView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TxView.swift; sourceTree = "<group>"; };
 		91E4784D23B666EE004DA6A7 /* PhoneView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PhoneView.swift; sourceTree = "<group>"; };
-		91E4785E23B666EE004DA6A7 /* DspViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DspViewController.swift; sourceTree = "<group>"; };
+		91E4785E23B666EE004DA6A7 /* FlagDspView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FlagDspView.swift; sourceTree = "<group>"; };
 		91E4785F23B666EE004DA6A7 /* FlagViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FlagViewController.swift; sourceTree = "<group>"; };
-		91E4786023B666EE004DA6A7 /* AudioViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AudioViewController.swift; sourceTree = "<group>"; };
-		91E4786123B666EE004DA6A7 /* ControlsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ControlsViewController.swift; sourceTree = "<group>"; };
-		91E4786223B666EE004DA6A7 /* DaxViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DaxViewController.swift; sourceTree = "<group>"; };
-		91E4786323B666EE004DA6A7 /* ModeViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ModeViewController.swift; sourceTree = "<group>"; };
-		91E4786423B666EE004DA6A7 /* XritViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XritViewController.swift; sourceTree = "<group>"; };
+		91E4786023B666EE004DA6A7 /* FlagAudioView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FlagAudioView.swift; sourceTree = "<group>"; };
+		91E4786123B666EE004DA6A7 /* RxControls.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RxControls.swift; sourceTree = "<group>"; };
+		91E4786223B666EE004DA6A7 /* FlagDaxView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FlagDaxView.swift; sourceTree = "<group>"; };
+		91E4786323B666EE004DA6A7 /* FlagModeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FlagModeView.swift; sourceTree = "<group>"; };
+		91E4786423B666EE004DA6A7 /* FlagXritView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FlagXritView.swift; sourceTree = "<group>"; };
 		91E4786523B666EE004DA6A7 /* DbLegendView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DbLegendView.swift; sourceTree = "<group>"; };
 		91E4786623B666EE004DA6A7 /* PanadapterViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PanadapterViewController.swift; sourceTree = "<group>"; };
 		91E4786723B666EE004DA6A7 /* FrequencyLegendView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FrequencyLegendView.swift; sourceTree = "<group>"; };
@@ -203,7 +202,6 @@
 		91E4792323B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Panafall.storyboard; sourceTree = "<group>"; };
 		91E4792723B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = RadioPicker.storyboard; sourceTree = "<group>"; };
 		91E4792923B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Main.storyboard; sourceTree = "<group>"; };
-		91E4792B23B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Flag.storyboard; sourceTree = "<group>"; };
 		9FFE511030E0692100185B35 /* LogViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewerView.swift; sourceTree = "<group>"; };
 		9FFE511230E06F4100185B35 /* PreferencesSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesSupport.swift; sourceTree = "<group>"; };
 		9FFE511430E072F500185B35 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
@@ -432,13 +430,13 @@
 		91E4785D23B666EE004DA6A7 /* Flag */ = {
 			isa = PBXGroup;
 			children = (
-				91E4785E23B666EE004DA6A7 /* DspViewController.swift */,
+				91E4785E23B666EE004DA6A7 /* FlagDspView.swift */,
 				91E4785F23B666EE004DA6A7 /* FlagViewController.swift */,
-				91E4786023B666EE004DA6A7 /* AudioViewController.swift */,
-				91E4786123B666EE004DA6A7 /* ControlsViewController.swift */,
-				91E4786223B666EE004DA6A7 /* DaxViewController.swift */,
-				91E4786323B666EE004DA6A7 /* ModeViewController.swift */,
-				91E4786423B666EE004DA6A7 /* XritViewController.swift */,
+				91E4786023B666EE004DA6A7 /* FlagAudioView.swift */,
+				91E4786123B666EE004DA6A7 /* RxControls.swift */,
+				91E4786223B666EE004DA6A7 /* FlagDaxView.swift */,
+				91E4786323B666EE004DA6A7 /* FlagModeView.swift */,
+				91E4786423B666EE004DA6A7 /* FlagXritView.swift */,
 			);
 			path = Flag;
 			sourceTree = "<group>";
@@ -509,7 +507,6 @@
 				91E4792223B69A2A004DA6A7 /* Panafall.storyboard */,
 				91E4792623B69A2A004DA6A7 /* RadioPicker.storyboard */,
 				91E4792823B69A2A004DA6A7 /* Main.storyboard */,
-				91E4792A23B69A2A004DA6A7 /* Flag.storyboard */,
 			);
 			path = Base.lproj;
 			sourceTree = "<group>";
@@ -590,7 +587,6 @@
 			files = (
 				91E4793223B69A2A004DA6A7 /* Main.storyboard in Resources */,
 				91E4793123B69A2A004DA6A7 /* RadioPicker.storyboard in Resources */,
-				91E4793323B69A2A004DA6A7 /* Flag.storyboard in Resources */,
 				91E4789723B666EE004DA6A7 /* Filters.plist in Resources */,
 				91E478B223B666EE004DA6A7 /* Basic.tex in Resources */,
 				91E4789B23B666EE004DA6A7 /* xSDR6000.pdf in Resources */,
@@ -640,7 +636,7 @@
 			files = (
 				91E478B123B666EE004DA6A7 /* TimeLayer.swift in Sources */,
 				9FFE511330E06F4100185B35 /* PreferencesSupport.swift in Sources */,
-				91E478CB23B666EE004DA6A7 /* XritViewController.swift in Sources */,
+				91E478CB23B666EE004DA6A7 /* FlagXritView.swift in Sources */,
 				91E4789423B666EE004DA6A7 /* BarView.swift in Sources */,
 				91E478A723B666EE004DA6A7 /* MainWindowController.swift in Sources */,
 				91E478B623B666EE004DA6A7 /* WaterfallShaders.metal in Sources */,
@@ -657,7 +653,7 @@
 				91E478D123B666EE004DA6A7 /* PanafallButtonView.swift in Sources */,
 				916E98A7246196E700287335 /* WanManager.swift in Sources */,
 				91E478D423B666EE004DA6A7 /* PanafallButtonViewController.swift in Sources */,
-				91E478C923B666EE004DA6A7 /* DaxViewController.swift in Sources */,
+				91E478C923B666EE004DA6A7 /* FlagDaxView.swift in Sources */,
 				91E4788D23B666EE004DA6A7 /* TPCircularBuffer.c in Sources */,
 				9FFE511930E074D900185B35 /* ButtonPopover.swift in Sources */,
 				91E478A423B666EE004DA6A7 /* RadioPrefsView.swift in Sources */,
@@ -674,14 +670,14 @@
 				91E478BB23B666EE004DA6A7 /* PCWView.swift in Sources */,
 				91E4789C23B666EE004DA6A7 /* PCWPrefsView.swift in Sources */,
 				91E478D223B666EE004DA6A7 /* PanafallViewController.swift in Sources */,
-				91E478C723B666EE004DA6A7 /* AudioViewController.swift in Sources */,
+				91E478C723B666EE004DA6A7 /* FlagAudioView.swift in Sources */,
 				91E478CC23B666EE004DA6A7 /* DbLegendView.swift in Sources */,
 				91E4788B23B666EE004DA6A7 /* TPCircularBuffer+AudioBufferList.c in Sources */,
 				91E478A623B666EE004DA6A7 /* TXPrefsView.swift in Sources */,
 				91534CB2244C9A3000F9895F /* RadioPickerView.swift in Sources */,
 				91E478D523B666EE004DA6A7 /* AppDelegate.swift in Sources */,
 				91E4789923B666EE004DA6A7 /* ParameterMonitor.swift in Sources */,
-				91E478C523B666EE004DA6A7 /* DspViewController.swift in Sources */,
+				91E478C523B666EE004DA6A7 /* FlagDspView.swift in Sources */,
 				91E4789E23B666EE004DA6A7 /* RxPrefsView.swift in Sources */,
 				91E4789F23B666EE004DA6A7 /* ColorsPrefsView.swift in Sources */,
 				91E478D723B666EE004DA6A7 /* AppExtensions.swift in Sources */,
@@ -694,7 +690,7 @@
 				91E478BA23B666EE004DA6A7 /* EqView.swift in Sources */,
 				9FFE511530E072F500185B35 /* PreferencesView.swift in Sources */,
 				91E478D623B666EE004DA6A7 /* ProfilesView.swift in Sources */,
-				91E478CA23B666EE004DA6A7 /* ModeViewController.swift in Sources */,
+				91E478CA23B666EE004DA6A7 /* FlagModeView.swift in Sources */,
 				91E4789823B666EE004DA6A7 /* OpusPlayer.swift in Sources */,
 				91E478A223B666EE004DA6A7 /* PreferencesWindowController.swift in Sources */,
 				91E478E123B666EE004DA6A7 /* Auth0ViewController.swift in Sources */,
@@ -702,7 +698,7 @@
 				9FFE511130E0692100185B35 /* LogViewerView.swift in Sources */,
 				91E478AD23B666EE004DA6A7 /* WaterfallRenderer.swift in Sources */,
 				9FFE511730E074D200185B35 /* RadioValue.swift in Sources */,
-				91E478C823B666EE004DA6A7 /* ControlsViewController.swift in Sources */,
+				91E478C823B666EE004DA6A7 /* RxControls.swift in Sources */,
 				91537D8A245CEEDC000BE1C8 /* LogViewerViewController.swift in Sources */,
 				91E4789323B666EE004DA6A7 /* LevelIndicator.swift in Sources */,
 				91E4789D23B666EE004DA6A7 /* GpsPrefsView.swift in Sources */,
@@ -736,14 +732,6 @@
 				91E4792923B69A2A004DA6A7 /* Base */,
 			);
 			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
-		91E4792A23B69A2A004DA6A7 /* Flag.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				91E4792B23B69A2A004DA6A7 /* Base */,
-			);
-			name = Flag.storyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

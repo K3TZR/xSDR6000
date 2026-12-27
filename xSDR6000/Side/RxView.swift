@@ -63,83 +63,7 @@ struct RxView: View {
     }
 }
 
-private struct RxControls: View {
-    @Bindable var model: RxModel
-    let section: String
-
-    var body: some View {
-        switch section {
-        case "AUD":
-            HStack {
-                Toggle("Mute", isOn: model.binding(\.audioMute, \.audioMute))
-                ProfilePicker(title: "AGC", choices: xLib6000.Slice.AgcMode.allCases.map(\.rawValue),
-                              selection: model.binding(\.agcMode, \.agcMode))
-            }
-            RxLevel("Gain", model.binding(\.audioGain, \.audioGain))
-            RxLevel("Pan", model.binding(\.audioPan, \.audioPan))
-            if model.agcMode.lowercased() == "off" {
-                RxLevel("AGC off", model.binding(\.agcOffLevel, \.agcOffLevel))
-            } else {
-                RxLevel("AGC-T", model.binding(\.agcThreshold, \.agcThreshold))
-            }
-        case "DSP":
-            RxLevel("WNB", model.binding(\.wnbLevel, \.wnbLevel), model.binding(\.wnbEnabled, \.wnbEnabled))
-            RxLevel("NB", model.binding(\.nbLevel, \.nbLevel), model.binding(\.nbEnabled, \.nbEnabled))
-            RxLevel("NR", model.binding(\.nrLevel, \.nrLevel), model.binding(\.nrEnabled, \.nrEnabled))
-            if model.mode == "CW" {
-                RxLevel("APF", model.binding(\.apfLevel, \.apfLevel), model.binding(\.apfEnabled, \.apfEnabled))
-            } else if ["USB", "LSB"].contains(model.mode) {
-                RxLevel("ANF", model.binding(\.anfLevel, \.anfLevel), model.binding(\.anfEnabled, \.anfEnabled))
-            }
-        case "MODE":
-            ProfilePicker(title: "Mode", choices: model.modeList, selection: model.binding(\.mode, \.mode))
-            HStack {
-                ForEach(quickModes, id: \.self) { mode in
-                    Button(mode) { model.slice.mode = mode }
-                }
-            }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5)) {
-                ForEach(SliceFilters.filterValues[model.mode] ?? [], id: \.self) { width in
-                    Button(String(width)) {
-                        SliceFilters.setFilterWidth(width, forMode: model.mode, andSlice: model.slice)
-                    }
-                }
-            }
-        case "X/RIT":
-            offset("RIT", model.binding(\.ritOffset, \.ritOffset), model.binding(\.ritEnabled, \.ritEnabled))
-            offset("XIT", model.binding(\.xitOffset, \.xitOffset), model.binding(\.xitEnabled, \.xitEnabled))
-            offset("Step", model.binding(\.step, \.step))
-            offset("Split", $model.splitDistance)
-        default:
-            Picker("DAX", selection: model.binding(\.daxChannel, \.daxChannel)) {
-                Text("Off").tag(0)
-                ForEach(1..<9) { channel in Text("\(channel)").tag(channel) }
-            }
-        }
-    }
-
-    private var quickModes: [String] {
-        let choices = [Defaults.quickMode0, Defaults.quickMode1, Defaults.quickMode2, Defaults.quickMode3]
-        var seen = Set<String>()
-        return choices.map { $0.uppercased() }.filter { model.modeList.contains($0) && seen.insert($0).inserted }
-    }
-
-    private func offset(_ title: LocalizedStringKey, _ value: Binding<Int>, _ enabled: Binding<Bool>? = nil) -> some View {
-        HStack {
-            if let enabled {
-                Toggle(title, isOn: enabled)
-                Button("Zero") { value.wrappedValue = 0 }
-            } else {
-                Text(title)
-            }
-            TextField(title, value: value, format: .number.grouping(.never))
-            Stepper(title, value: value, in: enabled == nil ? -50000...50000 : -1000...1000, step: 10)
-                .labelsHidden()
-        }
-    }
-}
-
-private struct RxLevel: View {
+struct RxLevel: View {
     let title: LocalizedStringKey
     @Binding var level: Int
     let enabled: Binding<Bool>?
@@ -166,7 +90,7 @@ private struct RxLevel: View {
     }
 }
 
-private struct SignalLabel: View {
+struct SignalLabel: View {
     let reading: MeterReading
 
     var body: some View {
@@ -186,7 +110,11 @@ final class RxModel {
     private let radio: Radio
     @ObservationIgnored private var observations = [NSKeyValueObservation]()
     let split: ReceiverSplit
-    var splitDistance = Defaults.splitDistance { didSet { Defaults.splitDistance = splitDistance } }
+    var splitDistance = Defaults.splitDistance {
+        didSet {
+            if Defaults.splitDistance != splitDistance { Defaults.splitDistance = splitDistance }
+        }
+    }
     private(set) var frequency: Int = 0
     private(set) var filterLow: Int = 0
     private(set) var filterHigh: Int = 0
@@ -266,13 +194,14 @@ final class RxModel {
 
     private func observe<Value>(_ key: KeyPath<Receiver, Value>,
                                 _ local: ReferenceWritableKeyPath<RxModel, Value>) {
-        observations.append(slice.observe(key) { [weak self] _, _ in
-            DispatchQueue.main.async {
-                guard let self else { return }
-                self[keyPath: local] = self.slice[keyPath: key]
-            }
+        let refresh: @MainActor @Sendable () -> Void = { [weak self] in
+            guard let self else { return }
+            self[keyPath: local] = self.slice[keyPath: key]
+        }
+        observations.append(slice.observe(key) { _, _ in
+            DispatchQueue.main.async(execute: refresh)
         })
-        self[keyPath: local] = self.slice[keyPath: key]
+        refresh()
     }
 
     func binding<Value>(_ local: KeyPath<RxModel, Value>,
