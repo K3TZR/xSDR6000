@@ -33,22 +33,14 @@ final class PanadapterViewController: NSViewController, NSGestureRecognizerDeleg
     
     // gesture recognizer related
     private var _leftDoubleClick        : NSClickGestureRecognizer!
-    private var _rightSingleClick       : NSClickGestureRecognizer!
-    private var _dragLeftButton         : NSPanGestureRecognizer!
-    private var _dragLeftButtonPanadapter         : NSPanGestureRecognizer!
-    private var _panRightButton         : NSPanGestureRecognizer!
-    private var _newCursor              : NSCursor?
-    private var _dbLegendSpacings       = [String]()                  // Db spacing choices
-    private var _dragable               = PanafallViewController.Dragable()
+
 
     private var _baseObservations       = [NSKeyValueObservation]()
     private var _defaultsObservations   = [DefaultsDisposable]()
     private var _tnfObservations        = [NSKeyValueObservation]()
 
     private let kLeftButton             = 0x01                        // button masks
-    private let kRightButton            = 0x02
-    private let kDbLegendWidth          : CGFloat = 40                // width of Db legend
-    private let kFrequencyLegendHeight  : CGFloat = 20                // height of the Frequency legend
+
     private let kFilter                 = CIFilter(name: "CIDifferenceBlendMode")
     
     // swiftlint:enable colon
@@ -79,34 +71,30 @@ final class PanadapterViewController: NSViewController, NSGestureRecognizerDeleg
             _panadapterRenderer.setConstants(size: view.frame.size)
             _panadapterRenderer.setup(device: device)
             
-            // get the list of possible Db level spacings
-            _dbLegendSpacings = Defaults.dbLegendSpacings
-            
             // Left-Button, Double-Click - make new slice or activate existing slice
             _leftDoubleClick = NSClickGestureRecognizer(target: self, action: #selector(leftDoubleClick(_:)))
             _leftDoubleClick.buttonMask = kLeftButton
             _leftDoubleClick.numberOfClicksRequired = 2
             _leftDoubleClick.delegate = self
-            _dbLegendView.addGestureRecognizer(_leftDoubleClick)
-            
-            // Right-Button, Single-Click - change dbm scale
-            _rightSingleClick = NSClickGestureRecognizer(target: self, action: #selector(rightSingleClick(_:)))
-            _rightSingleClick.buttonMask = kRightButton
-            _rightSingleClick.numberOfClicksRequired = 1
-            _rightSingleClick.delegate = self
-            _dbLegendView.addGestureRecognizer(_rightSingleClick)
-            
-            // Left-Button, Drag - change bandwidth
-            _dragLeftButton = NSPanGestureRecognizer(target: self, action: #selector(dragLeftButton(_:)))
-            _dragLeftButton.buttonMask = kLeftButton
-            _dragLeftButton.delegate = self
-            _frequencyLegendView.addGestureRecognizer(_dragLeftButton)
-            
-            // Left-Button, Drag, Panadapter - move slice / center
-            _dragLeftButtonPanadapter = NSPanGestureRecognizer(target: self, action: #selector(dragLeftButton(_:)))
-            _dragLeftButtonPanadapter.buttonMask = kLeftButton
-            _dragLeftButtonPanadapter.delegate = self
-            view.addGestureRecognizer(_dragLeftButton)
+            view.addGestureRecognizer(_leftDoubleClick)
+
+            _frequencyLegendView.zoomDidChange = { [weak self] in self?.positionFlags() }
+            _frequencyLegendView.selectTarget = { [weak self] frequency in
+                var target = PanafallViewController.Dragable()
+                if let slice = self?.hitTestSlice(at: frequency) {
+                    target.type = .slice
+                    target.object = slice
+                    target.cursor = .crosshair
+                } else if let tnf = self?.hitTestTnf(at: frequency) {
+                    target.type = .tnf
+                    target.object = tnf
+                    target.cursor = .crosshair
+                } else {
+                    target.type = .spectrum
+                    target.cursor = .resizeLeftRight
+                }
+                return target
+            }
 
             // pass a reference to the Panadapter
             _frequencyLegendView.configure(panadapter: _params.panadapter)
@@ -166,155 +154,18 @@ final class PanadapterViewController: NSViewController, NSGestureRecognizerDeleg
         _frequencyLegendView.redraw()
     }
     
-    func updateDbmLevel(dragable: PanafallViewController.Dragable) {
-        _dbLegendView.updateDbmLevel(dragable: dragable)
+    func applyWaterfallDrag(_ drag: PanafallViewController.Dragable) {
+        _frequencyLegendView.applyDrag(drag)
     }
 
-    func updateBandwidth(dragable: PanafallViewController.Dragable) {
-        _frequencyLegendView.updateBandwidth(dragable: dragable)
-    }
-
-    func updateSlice(dragable: PanafallViewController.Dragable) {
-        _frequencyLegendView.updateSlice(dragable: dragable)
-    }
-
-    func updateCenter(dragable: PanafallViewController.Dragable) {
-        _frequencyLegendView.updateCenter(dragable: dragable)
-    }
-
-    func updateTnf(dragable: PanafallViewController.Dragable) {
-        _frequencyLegendView.updateTnf(dragable: dragable)
-    }
-
-    /// Respond to Drag gesture (left mouse down)
-    /// - Parameter gr:         the Pan Gesture Recognizer
-    ///
-    @objc func dragLeftButton(_ gestureRecognizer: NSPanGestureRecognizer) {
-        
-        // ----------------------------------------------------------------------------
-        // nested function to update layers
-        func update(_ dragable: PanafallViewController.Dragable) {            
-            // call the appropriate function on the appropriate layer
-            switch dragable.type {
-
-            case .dbm:          updateDbmLevel(dragable: dragable)
-            case .frequency:    updateBandwidth(dragable: dragable)
-            case .slice:        updateSlice(dragable: dragable)
-            case .spectrum:     updateCenter(dragable: dragable)
-            case .tnf:          updateTnf(dragable: dragable)
-            case .none:         break
-            }
-        }
-        // ----------------------------------------------------------------------------
-        
-        // get the current position
-        _dragable.current = gestureRecognizer.location(in: view)
-        
-        // save the starting position
-        if gestureRecognizer.state == .began {
-            _dragable.original = _dragable.current
-            
-            // calculate start's percent of width & it's frequency
-            _dragable.percent = _dragable.current.x / view.frame.width
-            _dragable.frequency = (_dragable.percent * CGFloat(_params.bandwidth)) + CGFloat(_params.start)
-            
-            _dragable.object = nil
-            
-            // what type of drag?
-            if _dragable.original.y < kFrequencyLegendHeight {
-                
-                // in frequency legend, bandwidth drag
-                _dragable.type = .frequency
-                _dragable.cursor = NSCursor.resizeLeftRight
-                
-            } else if _dragable.original.x < view.frame.width - kDbLegendWidth {
-                
-                // in spectrum, check for presence of Slice or Tnf
-                let dragSlice = hitTestSlice(at: _dragable.frequency)
-                let dragTnf = hitTestTnf(at: _dragable.frequency)
-                if dragSlice != nil {
-                    // in Slice - drag Slice / resize Slice Filter
-                    _dragable.type = .slice
-                    _dragable.object = dragSlice
-                    _dragable.cursor = NSCursor.crosshair
-                    
-                } else if dragTnf != nil {
-                    // in Tnf - drag Tnf / resize Tnf width
-                    _dragable.type = .tnf
-                    _dragable.object = dragTnf
-                    _dragable.cursor = NSCursor.crosshair
-                    
-                } else {
-                    // spectrum drag
-                    _dragable.type = .spectrum
-                    _dragable.cursor = NSCursor.resizeLeftRight
-                }
-            } else {
-                // in db legend - db legend drag
-                _dragable.type = .dbm
-                _dragable.cursor = NSCursor.resizeUpDown
-            }
-        }
-        // what portion of the drag are we in?
-        switch gestureRecognizer.state {
-        
-        case .began:
-            // set the cursor
-            _dragable.cursor.push()
-            
-            // save the starting coordinate
-            _dragable.previous = _dragable.current
-            
-        case .changed:
-            // update the appropriate layer
-            update(_dragable)
-            
-            // save the current (intermediate) location as the previous
-            _dragable.previous = _dragable.current
-            
-        case .ended:
-            // update the appropriate layer
-            update(_dragable)
-            
-            // restore the previous cursor
-            NSCursor.pop()
-            
-        default:
-            // ignore other states
-            break
-        }
-    }
-    
-    /// Prevent the Right Click recognizer from responding when the mouse is not over the Legend
-    /// - Parameters:
-    ///   - gr:           the Gesture Recognizer
-    ///   - event:        the Event
-    /// - Returns:        True = allow, false = ignore
-    ///
+    // The SwiftUI legend owns drags and context menus inside its strip.
     func gestureRecognizer(_ gestureRecognizer: NSGestureRecognizer, shouldAttemptToRecognizeWith event: NSEvent) -> Bool {
-        // is it a right click?
-        if gestureRecognizer.action == #selector(rightSingleClick(_:)) {
-            
-            // Right-Click, process it here if over the legend, otherwise push it up the responder chain
-            return view.convert(event.locationInWindow, from: nil).x >= view.frame.width - kDbLegendWidth
-            
-        } else {
-            
-            // NOT Right-Click, process it here
-            return true
+        if gestureRecognizer === _leftDoubleClick {
+            return _dbLegendView.frame.contains(view.convert(event.locationInWindow, from: nil))
         }
+        return !_dbLegendView.containsLegend(event)
     }
-    
-    /// Respond to Right-Click gesture
-    ///     NOTE: will only receive events in db legend (see gestureRecognizer method above)
-    ///
-    /// - Parameter gr:         the Click Gesture Recognizer
-    ///
-    @objc func rightSingleClick(_ gestureRecognizer: NSClickGestureRecognizer) {
-        // update the Db Legend spacings
-        _dbLegendView.updateLegendSpacing(gestureRecognizer: gestureRecognizer, in: view)
-    }
-    
+
     /// Respond to Click-Left gesture
     /// - Parameter gr:         the Click Gesture Recognizer
     ///
@@ -362,7 +213,13 @@ final class PanadapterViewController: NSViewController, NSGestureRecognizerDeleg
             for flagVc in self._flags.values.sorted(by: {$0.slice!.frequency < $1.slice!.frequency}) {
                 
                 // calculate the frequency's position
-                current.freqPosition = CGFloat(flagVc.slice!.frequency - self._params.start) / self._hzPerUnit
+                if let range = self._frequencyLegendView?.zoomRange, range.bandwidth > 1 {
+                    let start = range.center - range.bandwidth / 2
+                    let span = CGFloat(2 * (range.bandwidth / 2))
+                    current.freqPosition = CGFloat(flagVc.slice!.frequency - start) * self.view.bounds.width / span
+                } else {
+                    current.freqPosition = CGFloat(flagVc.slice!.frequency - self._params.start) / self._hzPerUnit
+                }
                 
                 let flagWidth = flagVc.smallFlagDisplayed ? FlagViewController.kSmallFlagWidth : FlagViewController.kLargeFlagWidth
                 

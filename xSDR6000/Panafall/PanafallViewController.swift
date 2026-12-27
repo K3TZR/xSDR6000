@@ -25,7 +25,6 @@ final class PanafallViewController: NSSplitViewController, NSGestureRecognizerDe
     // MARK: - Private properties
 
     enum DragType {
-        case dbm        // +/- Panadapter dbm upper/lower level
         case frequency  // +/- Panadapter bandwidth
         case slice      // +/- Slice frequency/width
         case spectrum   // +/- Panadapter center frequency
@@ -39,6 +38,7 @@ final class PanafallViewController: NSSplitViewController, NSGestureRecognizerDe
         var previous    = NSPoint(x: 0.0, y: 0.0)
         var current     = NSPoint(x: 0.0, y: 0.0)
         var percent     : CGFloat = 0.0
+        var initialBandwidth = 0
         var frequency   : CGFloat = 0.0
         var cursor      : NSCursor!
         var object      : Any?
@@ -56,7 +56,6 @@ final class PanafallViewController: NSSplitViewController, NSGestureRecognizerDe
     private var _dragable                     = Dragable()
     private var _rightSingleClickPanadapter   : NSClickGestureRecognizer!
     private var _rightSingleClickWaterfall    : NSClickGestureRecognizer!
-    private var _dragLeftButtonPanadapter     : NSPanGestureRecognizer!
     private var _dragLeftButtonWaterfall      : NSPanGestureRecognizer!
     private var _panBandwidth                 : NSPanGestureRecognizer!
     private var _panRightButton               : NSPanGestureRecognizer!
@@ -94,6 +93,7 @@ final class PanafallViewController: NSSplitViewController, NSGestureRecognizerDe
         _rightSingleClickPanadapter = NSClickGestureRecognizer(target: self, action: #selector(rightSingleClick(_:)))
         _rightSingleClickPanadapter.buttonMask = kRightButton
         _rightSingleClickPanadapter.numberOfClicksRequired = 1
+        _rightSingleClickPanadapter.delegate = _panadapterViewController
         _panadapterViewController?.view.addGestureRecognizer(_rightSingleClickPanadapter)
         
         // Right-Button, Single-Click, Waterfall - presents context menu
@@ -101,12 +101,6 @@ final class PanafallViewController: NSSplitViewController, NSGestureRecognizerDe
         _rightSingleClickWaterfall.buttonMask = kRightButton
         _rightSingleClickWaterfall.numberOfClicksRequired = 1
         _waterfallViewController?.view.addGestureRecognizer(_rightSingleClickWaterfall)
-
-        // Left-Button, Drag, Panadapter - move slice / center
-//        _dragLeftButtonPanadapter = NSPanGestureRecognizer(target: self, action: #selector(dragLeftButton(_:)))
-//        _dragLeftButtonPanadapter.buttonMask = kLeftButton
-//        _dragLeftButtonPanadapter.delegate = self
-//        _panadapterViewController?.view.addGestureRecognizer(_dragLeftButtonPanadapter)
 
         // Left-Button, Drag, Waterfall - move slice / center
         _dragLeftButtonWaterfall = NSPanGestureRecognizer(target: self, action: #selector(dragLeftButton(_:)))
@@ -176,28 +170,14 @@ final class PanafallViewController: NSSplitViewController, NSGestureRecognizerDe
     ///
     @objc func dragLeftButton(_ gestureRecognizer: NSPanGestureRecognizer) {
         
-        // ----------------------------------------------------------------------------
-        // nested function to update layers
-        func update(_ dragable: Dragable) {            
-            // call the appropriate function on the appropriate layer
-            switch dragable.type {
 
-            case .dbm:          _panadapterViewController?.updateDbmLevel(dragable: dragable)
-            case .frequency:    _panadapterViewController?.updateBandwidth(dragable: dragable)
-            case .slice:        _panadapterViewController?.updateSlice(dragable: dragable)
-            case .spectrum:     _panadapterViewController?.updateCenter(dragable: dragable)
-            case .tnf:          _panadapterViewController?.updateTnf(dragable: dragable)
-            case .none:         break
-            }
-        }
-        // ----------------------------------------------------------------------------
-        
         // get the current position
         _dragable.current = gestureRecognizer.location(in: view)
         
         // save the starting position
         if gestureRecognizer.state == .began {
             _dragable.original = _dragable.current
+            _dragable.initialBandwidth = _params.bandwidth
             
             // calculate start's percent of width & it's frequency
             _dragable.percent = _dragable.current.x / view.frame.width
@@ -235,14 +215,8 @@ final class PanafallViewController: NSSplitViewController, NSGestureRecognizerDe
                     _dragable.cursor = NSCursor.resizeLeftRight
                 }
             } else {
-                // in db legend - db legend drag
-                if gestureRecognizer === _dragLeftButtonPanadapter {
-                    _dragable.type = .dbm
-                    _dragable.cursor = NSCursor.resizeUpDown
-                } else {
-                    _dragable.type = .none
-                    gestureRecognizer.state = .ended
-                }
+                _dragable.type = .none
+                gestureRecognizer.state = .ended
             }
         }
         // what portion of the drag are we in?
@@ -257,14 +231,14 @@ final class PanafallViewController: NSSplitViewController, NSGestureRecognizerDe
             
         case .changed:
             // update the appropriate layer
-            update(_dragable)
+            _panadapterViewController?.applyWaterfallDrag(_dragable)
             
             // save the current (intermediate) location as the previous
             _dragable.previous = _dragable.current
             
         case .ended:
             // update the appropriate layer
-            update(_dragable)
+            _panadapterViewController?.applyWaterfallDrag(_dragable)
             
             // restore the previous cursor
             NSCursor.pop()
