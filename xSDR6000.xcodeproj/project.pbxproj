@@ -102,6 +102,10 @@
 		9FFE512130E15CEB00185B35 /* MetalSpectrumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512030E15CEB00185B35 /* MetalSpectrumView.swift */; };
 		9FFE512330E15E5D00185B35 /* FlagOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512230E15E5D00185B35 /* FlagOverlay.swift */; };
 		9FFE512530E15F9200185B35 /* SpectrumInteractions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512430E15F9200185B35 /* SpectrumInteractions.swift */; };
+		9FFE512730E1610B00185B35 /* WaterfallGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512630E1610B00185B35 /* WaterfallGradient.swift */; };
+		9FFE512930E1610B00185B35 /* WaterfallModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512830E1610B00185B35 /* WaterfallModel.swift */; };
+		9FFE512B30E1619E00185B35 /* WaterfallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512A30E1619E00185B35 /* WaterfallView.swift */; };
+		9FFE512D30E1619F00185B35 /* MetalWaterfallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512C30E1619F00185B35 /* MetalWaterfallView.swift */; };
 		ADF574EFEAFF488FB0628B03 /* RxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB49189643E94156B45E064C /* RxView.swift */; };
 		FDF876A926DF44BC83FBE7EC /* ProfilePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C036E4E09B44376AAEEB1DA /* ProfilePicker.swift */; };
 /* End PBXBuildFile section */
@@ -216,7 +220,11 @@
 		9FFE511E30E15CEA00185B35 /* PanadapterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanadapterView.swift; sourceTree = "<group>"; };
 		9FFE512030E15CEB00185B35 /* MetalSpectrumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalSpectrumView.swift; sourceTree = "<group>"; };
 		9FFE512230E15E5D00185B35 /* FlagOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlagOverlay.swift; sourceTree = "<group>"; };
-		9FFE512430E15F9200185B35 /* SpectrumInteractions.swift */ = {isa = PBXFileReference; path = SpectrumInteractions.swift; sourceTree = "<group>"; };
+		9FFE512430E15F9200185B35 /* SpectrumInteractions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpectrumInteractions.swift; sourceTree = "<group>"; };
+		9FFE512630E1610B00185B35 /* WaterfallGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterfallGradient.swift; sourceTree = "<group>"; };
+		9FFE512830E1610B00185B35 /* WaterfallModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterfallModel.swift; sourceTree = "<group>"; };
+		9FFE512A30E1619E00185B35 /* WaterfallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterfallView.swift; sourceTree = "<group>"; };
+		9FFE512C30E1619F00185B35 /* MetalWaterfallView.swift */ = {isa = PBXFileReference; path = MetalWaterfallView.swift; sourceTree = "<group>"; };
 		CB49189643E94156B45E064C /* RxView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RxView.swift; sourceTree = "<group>"; };
 		E0B703737AEF4EE69F19325A /* LevelMeter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LevelMeter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -390,6 +398,10 @@
 				91E4783C23B666EE004DA6A7 /* Gradients */,
 				91E4784423B666EE004DA6A7 /* WaterfallViewController.swift */,
 				91E4784523B666EE004DA6A7 /* WaterfallShaders.metal */,
+				9FFE512630E1610B00185B35 /* WaterfallGradient.swift */,
+				9FFE512830E1610B00185B35 /* WaterfallModel.swift */,
+				9FFE512A30E1619E00185B35 /* WaterfallView.swift */,
+				9FFE512C30E1619F00185B35 /* MetalWaterfallView.swift */,
 			);
 			path = Waterfall;
 			sourceTree = "<group>";
@@ -656,6 +668,7 @@
 				91E478A723B666EE004DA6A7 /* MainWindowController.swift in Sources */,
 				91E478B623B666EE004DA6A7 /* WaterfallShaders.metal in Sources */,
 				91E478AC23B666EE004DA6A7 /* DaxIqView.swift in Sources */,
+				9FFE512D30E1619F00185B35 /* MetalWaterfallView.swift in Sources */,
 				9FFE512530E15F9200185B35 /* SpectrumInteractions.swift in Sources */,
 				91E478D323B666EE004DA6A7 /* PanafallsViewController.swift in Sources */,
 				91E478D923B666EE004DA6A7 /* Keychain.swift in Sources */,
@@ -699,6 +712,7 @@
 				91E4789F23B666EE004DA6A7 /* ColorsPrefsView.swift in Sources */,
 				91E478D723B666EE004DA6A7 /* AppExtensions.swift in Sources */,
 				91E478CE23B666EE004DA6A7 /* FrequencyLegendView.swift in Sources */,
+				9FFE512730E1610B00185B35 /* WaterfallGradient.swift in Sources */,
 				91E478BD23B666EE004DA6A7 /* PhoneView.swift in Sources */,
 				91E478AA23B666EE004DA6A7 /* DisplayView.swift in Sources */,
 				91E478A023B666EE004DA6A7 /* XvtrPrefsView.swift in Sources */,
@@ -717,10 +731,12 @@
 				91E478AD23B666EE004DA6A7 /* WaterfallRenderer.swift in Sources */,
 				9FFE511730E074D200185B35 /* RadioValue.swift in Sources */,
 				91E478C823B666EE004DA6A7 /* RxControls.swift in Sources */,
+				9FFE512B30E1619E00185B35 /* WaterfallView.swift in Sources */,
 				91537D8A245CEEDC000BE1C8 /* LogViewerViewController.swift in Sources */,
 				9FFE511F30E15CEA00185B35 /* PanadapterView.swift in Sources */,
 				9FFE511D30E15BF500185B35 /* PanadapterModel.swift in Sources */,
 				91E4789323B666EE004DA6A7 /* LevelIndicator.swift in Sources */,
+				9FFE512930E1610B00185B35 /* WaterfallModel.swift in Sources */,
 				91E4789D23B666EE004DA6A7 /* GpsPrefsView.swift in Sources */,
 				91E478E423B666EE004DA6A7 /* HelpView.swift in Sources */,
 				915B9A5B24BF9F2900BEC75B /* MiniViewController.swift in Sources */,

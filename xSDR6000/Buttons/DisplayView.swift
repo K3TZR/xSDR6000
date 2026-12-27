@@ -20,8 +20,8 @@ struct DisplayView: View {
             slider("Line Duration", model.duration.slider.tracking(activity))
             Toggle("Auto Black", isOn: model.autoBlack.binding.tracking(activity))
             Picker("Gradient", selection: model.gradient.binding.tracking(activity)) {
-                ForEach(WaterfallViewController.gradientNames.indices, id: \.self) { index in
-                    Text(WaterfallViewController.gradientNames[index]).tag(index)
+                ForEach(WaterfallGradient.allCases) { gradient in
+                    Text(verbatim: gradient.name).tag(gradient.rawValue)
                 }
             }
         }

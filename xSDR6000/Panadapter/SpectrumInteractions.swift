@@ -16,7 +16,8 @@ struct SpectrumDrag {
 
         @MainActor var cursor: NSCursor {
             switch self {
-            case .slice, .tnf: .crosshair
+            case .slice(let slice): slice.locked ? .crosshair : .closedHand
+            case .tnf: .crosshair
             case .frequency, .spectrum: .resizeLeftRight
             }
         }
@@ -164,13 +165,40 @@ struct SpectrumInteractions: View {
     var body: some View {
         GeometryReader { geometry in
             let size = geometry.size
-            SpectrumMenuSurface(model: model, width: size.width)
+            SpectrumMenuSurface(model: model, width: size.width) { location in
+                guard drag == nil else { return }
+                updateCursor(at: location, size: size)
+            }
                 .gesture(dragGesture(size: size))
         }
         .onChange(of: dragging) { _, active in
             if !active { finishDrag() }
         }
-        .onDisappear { finishDrag() }
+        .onDisappear {
+            finishDrag()
+            clearHand()
+        }
+    }
+
+    private func dragStart(at location: CGPoint, size: CGSize) -> SpectrumDrag? {
+        // Both panes use positive vertical deltas for upward filter adjustments.
+        let origin = CGPoint(x: location.x, y: size.height - location.y)
+        if isWaterfall, origin.y >= FrequencyLegendView.stripHeight,
+           origin.x >= size.width - DbLegendView.stripWidth { return nil }
+        return SpectrumDrag(origin: origin, width: size.width, model: model)
+    }
+
+    private func updateCursor(at location: CGPoint?, size: CGSize) {
+        if let location, CGRect(origin: .zero, size: size).contains(location),
+           case .slice(let slice) = dragStart(at: location, size: size)?.target, !slice.locked {
+            NSCursor.openHand.set()
+        } else {
+            clearHand()
+        }
+    }
+
+    private func clearHand() {
+        if NSCursor.current == .openHand { NSCursor.arrow.set() }
     }
 
     private func dragGesture(size: CGSize) -> some Gesture {
@@ -180,16 +208,14 @@ struct SpectrumInteractions: View {
             .onEnded {
                 updateDrag($0, size: size)
                 finishDrag()
+                updateCursor(at: $0.location, size: size)
             }
     }
 
     private func updateDrag(_ value: DragGesture.Value, size: CGSize) {
-        // Both panes use positive vertical deltas for upward filter adjustments.
-        let origin = CGPoint(x: value.startLocation.x, y: size.height - value.startLocation.y)
         if drag == nil {
-            if isWaterfall, origin.y >= FrequencyLegendView.stripHeight,
-               origin.x >= size.width - DbLegendView.stripWidth { return }
-            guard let start = SpectrumDrag(origin: origin, width: size.width, model: model) else { return }
+            guard let start = dragStart(at: value.startLocation, size: size) else { return }
+            clearHand()
             start.target.cursor.push()
             drag = start
         }
@@ -213,13 +239,20 @@ struct SpectrumInteractions: View {
 private struct SpectrumMenuSurface: View {
     let model: PanadapterModel
     let width: CGFloat
+    let hover: (CGPoint?) -> Void
     @State private var pointerX: CGFloat?
 
     var body: some View {
         Color.clear
             .contentShape(Rectangle())
             .onContinuousHover { phase in
-                if case .active(let location) = phase { pointerX = location.x }
+                switch phase {
+                case .active(let location):
+                    pointerX = location.x
+                    hover(location)
+                case .ended:
+                    hover(nil)
+                }
             }
             .contextMenu {
                 if let pointerX, let frequency = model.range.frequency(at: pointerX, width: width) {

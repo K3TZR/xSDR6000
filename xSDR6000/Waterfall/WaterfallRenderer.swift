@@ -146,12 +146,7 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     ///   - size:         its new size
     ///
     public func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
-        
-        DispatchQueue.main.async { [unowned self] in
-            self._isDrawing.wait()
-            self._constants.numberOfScreenLines = UInt16(self._metalView.frame.size.height)
-            self._isDrawing.signal()
-        }
+        // draw(in:) samples the current height in points without resetting history.
     }
     /// Draw lines colored by the Gradient texture
     ///
@@ -159,13 +154,21 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     ///
     public func draw(in view: MTKView) {
         
-        // create a Command Buffer & Encoder
-        guard let buffer = _commandQueue.makeCommandBuffer() else { fatalError("Unable to create a Command Queue") }
-        guard let desc = view.currentRenderPassDescriptor else { fatalError("Unable to create a Render Pass Descriptor") }
+        // The shader divides by (line count - 1). SwiftUI may temporarily
+        // propose an empty or single-row view during layout or teardown.
+        let height = view.bounds.height
+        guard height.isFinite, height >= 2, view.bounds.width > 0 else { return }
+        _isDrawing.wait()
+        var constants = _constants
+        _isDrawing.signal()
+        guard constants.numberOfBufferLines > 1 else { return }
+        constants.numberOfScreenLines = UInt16(min(height, CGFloat(constants.numberOfBufferLines)))
+
+        guard let buffer = _commandQueue.makeCommandBuffer(),
+              let desc = view.currentRenderPassDescriptor,
+              let drawable = view.currentDrawable else { return }
         desc.colorAttachments[0].loadAction = .clear
-//        desc.colorAttachments[0].storeAction = .dontCare  // causes an issue in M1 Macs
-        guard let encoder = buffer.makeRenderCommandEncoder(descriptor: desc) else { fatalError("Unable to create a Command Encoder") }
-        
+        guard let encoder = buffer.makeRenderCommandEncoder(descriptor: desc) else { return }
         encoder.pushDebugGroup("Draw")
         
         // set the pipeline state
@@ -175,19 +178,19 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         encoder.setVertexBuffer(_intensityBuffer, offset: 0, index: 0)
         encoder.setVertexBuffer(_binDataBuffer, offset: 0, index: 1)
         encoder.setVertexBuffer(_lineIndexBuffer, offset: 0, index: 2)
-        encoder.setVertexBytes(&_constants, length: MemoryLayout<Constants>.size, index: 3)
+        encoder.setVertexBytes(&constants, length: MemoryLayout<Constants>.size, index: 3)
         
         // bind the Gradient texture & sampler
         encoder.setFragmentTexture(_gradientTexture, index: 0)
         encoder.setFragmentSamplerState(_gradientSamplerState, index: 0)
         
-        var bottom = Int(_constants.topLineIndex) - Int(_constants.numberOfScreenLines - 1)
-        if bottom < 0 { bottom = Int(_constants.numberOfBufferLines) + bottom }
+        var bottom = Int(constants.topLineIndex) - Int(constants.numberOfScreenLines - 1)
+        if bottom < 0 { bottom = Int(constants.numberOfBufferLines) + bottom }
         
         // Draw as many lines as fit on the screen
-        for i in (0..<Int(_constants.numberOfScreenLines)) {
+        for i in (0..<Int(constants.numberOfScreenLines)) {
             // find the offset of the line in the buffer
-            let offset = (bottom + i) % Int(_constants.numberOfBufferLines)
+            let offset = (bottom + i) % Int(constants.numberOfBufferLines)
             
             // set the buffer offsets
             encoder.setVertexBufferOffset(offset * MemoryLayout<Intensity>.stride * kMaxIntensities, index: 0)
@@ -201,7 +204,7 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         encoder.endEncoding()
         
         // present the drawable to the screen
-        buffer.present(view.currentDrawable!)
+        buffer.present(drawable)
         
         // finalize rendering & push the command buffer to the GPU
         buffer.commit()
@@ -211,19 +214,13 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     // MARK: - Internal methods
     
     func setConstants() {
-        DispatchQueue.main.async { [unowned self] in
-            self._isDrawing.wait()
-            
-            self._constants.numberOfBufferLines = UInt16(self.kBufferLines)
-            self._constants.numberOfScreenLines = UInt16(self._metalView.frame.size.height)
-            self._constants.topLineIndex        = UInt16(0)
-            self._constants.startingFrequency   = Float(self._params.start)
-            self._constants.endingFrequency     = Float(self._params.end)
-            
-            self._writeIndex = 0
-            
-            self._isDrawing.signal()
-        }
+        _isDrawing.wait()
+        defer { _isDrawing.signal() }
+        _constants.numberOfBufferLines = UInt16(kBufferLines)
+        _constants.topLineIndex = 0
+        _constants.startingFrequency = Float(_params.start)
+        _constants.endingFrequency = Float(_params.end)
+        _writeIndex = 0
     }
     /// Setup persistent objects & state
     ///

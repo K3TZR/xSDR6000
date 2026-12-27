@@ -224,7 +224,6 @@
                     </splitView>
                     <connections>
                         <outlet property="_panadapterSplitViewItem" destination="zQO-dI-T06" id="cn8-0E-ldy"/>
-                        <outlet property="_waterfallSplitViewItem" destination="AEi-w2-Wai" id="9Lg-aO-Qj0"/>
                         <outlet property="splitView" destination="eSL-4j-ZUz" id="gOi-si-VQa"/>
                         <segue destination="ywe-lT-40r" kind="relationship" relationship="splitItems" id="34K-Ns-SGG"/>
                         <segue destination="3e5-8Z-HZ9" kind="relationship" relationship="splitItems" id="Kxe-hF-FPU"/>
@@ -254,31 +253,7 @@
                     <customView key="view" id="0fV-ab-jgZ" userLabel="Container">
                         <rect key="frame" x="0.0" y="0.0" width="450" height="150"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <subviews>
-                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="5ci-ge-Lcj" userLabel="Waterfall" customClass="MTKView">
-                                <rect key="frame" x="0.0" y="0.0" width="450" height="150"/>
-                            </customView>
-                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="7Uh-48-nOz" userLabel="Time Legend">
-                                <rect key="frame" x="410" y="0.0" width="40" height="150"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="40" id="DvT-Bl-iGL"/>
-                                </constraints>
-                            </customView>
-                        </subviews>
-                        <constraints>
-                            <constraint firstItem="7Uh-48-nOz" firstAttribute="top" secondItem="0fV-ab-jgZ" secondAttribute="top" id="OCc-Ie-Rxs"/>
-                            <constraint firstAttribute="trailing" secondItem="5ci-ge-Lcj" secondAttribute="trailing" id="PWM-zh-57G"/>
-                            <constraint firstAttribute="trailing" secondItem="7Uh-48-nOz" secondAttribute="trailing" id="bEe-Zs-npq"/>
-                            <constraint firstItem="5ci-ge-Lcj" firstAttribute="leading" secondItem="0fV-ab-jgZ" secondAttribute="leading" id="gPZ-Po-5uM"/>
-                            <constraint firstAttribute="bottom" secondItem="5ci-ge-Lcj" secondAttribute="bottom" id="mQ3-C5-B3b"/>
-                            <constraint firstItem="5ci-ge-Lcj" firstAttribute="top" secondItem="0fV-ab-jgZ" secondAttribute="top" id="ugd-00-bUF"/>
-                            <constraint firstAttribute="bottom" secondItem="7Uh-48-nOz" secondAttribute="bottom" id="x2K-Cx-h89"/>
-                        </constraints>
                     </customView>
-                    <connections>
-                        <outlet property="_timeView" destination="7Uh-48-nOz" id="qDI-S1-LzK"/>
-                        <outlet property="_waterfallView" destination="5ci-ge-Lcj" id="bMk-y8-1rd"/>
-                    </connections>
                 </viewController>
                 <customObject id="SdX-9Q-Jea" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>

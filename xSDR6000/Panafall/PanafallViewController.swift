@@ -11,7 +11,6 @@ import xLib6000
 
 final class PanafallViewController: NSSplitViewController {
     @IBOutlet private weak var _panadapterSplitViewItem: NSSplitViewItem!
-    @IBOutlet private weak var _waterfallSplitViewItem: NSSplitViewItem!
 
     private var model: PanadapterModel? {
         (_panadapterSplitViewItem.viewController as? PanadapterViewController)?.model
@@ -21,6 +20,13 @@ final class PanafallViewController: NSSplitViewController {
 
     func configure(params: Params) {
         autosaveName = "Panadapter \(params.panadapter.id.hex)"
+        let children = splitViewItems.map(\.viewController)
+        guard let panadapter = children.compactMap({ $0 as? PanadapterViewController }).first else { return }
+        panadapter.configure(params: params)
+        if let model = panadapter.model {
+            let waterfall = children.compactMap { $0 as? WaterfallViewController }.first
+            waterfall?.configure(params: params, panadapter: model)
+        }
     }
 
     override func viewDidLoad() {
@@ -28,17 +34,6 @@ final class PanafallViewController: NSSplitViewController {
         splitView.delegate = self
         splitViewItems.forEach { $0.minimumThickness = 20 }
         splitView.autosaveName = autosaveName
-
-        // Use the same SwiftUI gestures above the existing waterfall renderer.
-        guard let model else { return }
-        let waterfall = _waterfallSplitViewItem.viewController.view
-        let interactions = SpectrumInteractions(model: model, isWaterfall: true)
-            .modifier(SpectrumDoubleClick(model: model, isWaterfall: true))
-        let host = NSHostingView(rootView: interactions)
-        host.sizingOptions = []
-        host.frame = waterfall.bounds
-        host.autoresizingMask = [.width, .height]
-        waterfall.addSubview(host)
     }
 
     override func splitView(_ splitView: NSSplitView, canCollapseSubview subview: NSView) -> Bool {

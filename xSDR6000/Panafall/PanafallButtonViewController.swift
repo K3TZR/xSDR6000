@@ -41,21 +41,9 @@ final class PanafallButtonViewController: NSViewController {
     ///   - sender: the sender
     ///
     override func prepare(for segue: NSStoryboardSegue, sender: Any?) {
-        
-        if segue.identifier == kPanafallEmbedIdentifier {
-            // save a reference to the Panafall view controller
-            if let panafallViewController = segue.destinationController as? PanafallViewController {
-                panafallViewController.configure(params: _params)
-
-                // save a reference to the panadapterViewController & waterfallViewController
-                if let panadapterViewController = panafallViewController.splitViewItems[0].viewController as? PanadapterViewController {
-                    panadapterViewController.configure(params: _params)
-                }
-                if let waterfallViewController = panafallViewController.splitViewItems[1].viewController as? WaterfallViewController {
-                    waterfallViewController.configure(params: _params)
-                }
-            }
-        }
+        guard segue.identifier == kPanafallEmbedIdentifier,
+              let panafall = segue.destinationController as? PanafallViewController else { return }
+        panafall.configure(params: _params)
     }
     
     // ----------------------------------------------------------------------------
