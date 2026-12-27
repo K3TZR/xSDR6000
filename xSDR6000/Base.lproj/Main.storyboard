@@ -6,19 +6,6 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--xSDR6000 Help-->
-        <scene sceneID="Tyz-zX-qCE">
-            <objects>
-                <viewController title="xSDR6000 Help" showSeguePresentationStyle="single" id="vtv-T3-87a" customClass="HelpViewController" customModule="xSDR6000" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" id="wen-gs-TpI" customClass="PDFView">
-                        <rect key="frame" x="0.0" y="0.0" width="450" height="300"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                    </view>
-                </viewController>
-                <customObject id="qFp-QP-0Vu" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="764" y="-224"/>
-        </scene>
         <!--xMini-->
         <scene sceneID="KPf-3o-fQ2">
             <objects>
@@ -243,8 +230,7 @@
                                     <items>
                                         <menuItem title="xSDR6000 Help" keyEquivalent="?" id="FKE-Sm-Kum">
                                             <connections>
-                                                <action selector="showHelp:" target="Ady-hI-5gd" id="oby-fm-8ks"/>
-                                                <segue destination="vtv-T3-87a" kind="show" id="GRh-VZ-KTo"/>
+                                                <action selector="showHelpManual:" target="Voe-Tx-rLC" id="oby-fm-8ks"/>
                                             </connections>
                                         </menuItem>
                                     </items>

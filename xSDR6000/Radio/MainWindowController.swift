@@ -6,7 +6,7 @@
 //  Copyright © 2017 Douglas Adams. All rights reserved.
 //
 
-import Cocoa
+import SwiftUI
 import xLib6000
 import SwiftyUserDefaults
 
@@ -40,7 +40,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     @IBOutlet private weak var _lineoutGainSlider   : NSSlider!
     @IBOutlet private weak var _headphoneGainSlider : NSSlider!
     
-    private var _radioPickerViewController      : RadioPickerViewController?
+    private weak var _radioPickerViewController: NSHostingController<RadioPickerView>?
     
     private var _pingResponse                   = false
     private var _api                            = Api.sharedInstance
@@ -56,7 +56,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     private var _xMiniWindows                   = [NSWindow]()
 
     var smartLinkEnabled: Bool { Defaults.smartLinkEnabled }
-    var smartLinkIsLoggedIn = false
+    @objc dynamic var smartLinkIsLoggedIn = false
 
     private enum WindowState {
         case open
@@ -97,7 +97,9 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         
         addNotifications()
         
-        findDefault()
+        if Defaults.defaultRadio != nil {
+            findDefault()
+        }
     }
     
     func windowShouldClose(_ sender: NSWindow) -> Bool {
@@ -398,13 +400,15 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     /// Open the Radio Picker as a sheet
     ///
     private func openRadioPicker() {
-        let radioPickerStoryboard = NSStoryboard(name: "RadioPicker", bundle: nil)
-        _radioPickerViewController = radioPickerStoryboard.instantiateController(withIdentifier: "RadioPicker") as? RadioPickerViewController
-        _radioPickerViewController!.delegate = self
-        
-        DispatchQueue.main.async { [unowned self] in
-            // show the RadioPicker sheet
-            self.window!.contentViewController!.presentAsSheet(self._radioPickerViewController!)
+        DispatchQueue.main.async { [weak self] in
+            guard let self, _radioPickerViewController == nil,
+                  let presenter = window?.contentViewController else { return }
+            let picker = RadioPickerView(model: RadioPickerModel(delegate: self)) { [weak self] in
+                self?.closeRadioPicker()
+            }
+            let controller = NSHostingController(rootView: picker)
+            _radioPickerViewController = controller
+            presenter.presentAsSheet(controller)
         }
     }
     
@@ -743,7 +747,7 @@ extension MainWindowController {
     }
     
     private func closeRadioPicker() {
-        if _radioPickerViewController != nil { _radioPickerViewController?.dismiss( self ) }
+        _radioPickerViewController?.dismiss(self)
         _radioPickerViewController = nil
     }
     
@@ -996,29 +1000,10 @@ extension MainWindowController: MiniViewDelegate, RadioPickerDelegate, WanManage
         if status == false { msg += "\(results.forwardUdpPortWorking), \(results.upnpTcpPortWorking), \(results.upnpUdpPortWorking), \(results.natSupportsHolePunch)" }
         _log("SmartLink Test completed \(msg)", .info, #function, #file, #line)
         
-        DispatchQueue.main.async { [unowned self] in
-            
-            // set the indicator
-            self._radioPickerViewController?.testIndicator.boolState = status
-            
-            // Alert the user on failure
-            if status == false {
-                
-                let alert = NSAlert()
-                alert.alertStyle = .critical
-                let acc = NSTextField(frame: CGRect(x: 0, y: 0, width: 233, height: 125))
-                acc.stringValue = results.string()
-                acc.isEditable = false
-                acc.drawsBackground = true
-                alert.accessoryView = acc
-                alert.messageText = "SmartLink Test Failure"
-                alert.informativeText = "Check your SmartLink settings"
-                
-                alert.beginSheetModal(for: self.window!, completionHandler: { (response) in
-                    
-                    if response == NSApplication.ModalResponse.alertFirstButtonReturn { return }
-                })
-            }
+        DispatchQueue.main.async { [weak self] in
+            self?._radioPickerViewController?.rootView.model.finishTest(
+                serial: results.radioSerial, success: status, results: results
+            )
         }
     }
     

@@ -74,7 +74,7 @@ public final class RadioManager: NSObject {
             if showPicker { _delegate.showRadioPicker() }
             
         } else {
-            _wanManager!.presentAuth0Sheet()
+            _wanManager!.presentAuth0Sheet(showPickerOnDismiss: showPicker || Defaults.defaultRadio != nil)
         }
     }
     

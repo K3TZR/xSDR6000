@@ -44,6 +44,7 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
     private weak var _delegate          : WanManagerDelegate!
     
     private var _auth0ViewController    : Auth0ViewController?
+    private var showPickerOnDismiss = false
     private let _log                    = Logger.sharedInstance.logMessage
     private var _previousIdToken        : IdToken? = nil
     private var _imageRequestId         : UUID?
@@ -94,7 +95,8 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
     
     /// Open the Auth0 Sheet
     ///
-    public func presentAuth0Sheet() {
+    public func presentAuth0Sheet(showPickerOnDismiss: Bool) {
+        self.showPickerOnDismiss = showPickerOnDismiss
         if let window = NSApplication.shared.mainWindow {
             let auth0Storyboard = NSStoryboard(name: "RadioPicker", bundle: nil)
             _auth0ViewController = auth0Storyboard.instantiateController(withIdentifier: "Auth0Login") as? Auth0ViewController
@@ -290,7 +292,7 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
         _auth0ViewController = nil
         _log("WanManager, Auth0 view unloaded", .error, #function, #file, #line)
         
-        _delegate.showRadioPicker()
+        if showPickerOnDismiss { _delegate.showRadioPicker() }
     }
     
     // ----------------------------------------------------------------------------

@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		2160FA349B224710B4C66201 /* LevelMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B703737AEF4EE69F19325A /* LevelMeter.swift */; };
 		910BF87C25C39467000BE180 /* BandSegments.plist in Resources */ = {isa = PBXBuildFile; fileRef = 910BF87B25C39467000BE180 /* BandSegments.plist */; };
-		91534CB2244C9A3000F9895F /* RadioPickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91534CB1244C9A3000F9895F /* RadioPickerViewController.swift */; };
+		91534CB2244C9A3000F9895F /* RadioPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91534CB1244C9A3000F9895F /* RadioPickerView.swift */; };
 		91537D8A245CEEDC000BE1C8 /* LogViewerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91537D89245CEEDC000BE1C8 /* LogViewerViewController.swift */; };
 		915B9A5B24BF9F2900BEC75B /* MiniViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 915B9A5A24BF9F2900BEC75B /* MiniViewController.swift */; };
 		9164EE5523DDDA6500086338 /* xLib6000 in Frameworks */ = {isa = PBXBuildFile; productRef = 9164EE5423DDDA6500086338 /* xLib6000 */; };
@@ -87,7 +87,7 @@
 		91E478D723B666EE004DA6A7 /* AppExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787223B666EE004DA6A7 /* AppExtensions.swift */; };
 		91E478D923B666EE004DA6A7 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787723B666EE004DA6A7 /* Keychain.swift */; };
 		91E478E123B666EE004DA6A7 /* Auth0ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788223B666EE004DA6A7 /* Auth0ViewController.swift */; };
-		91E478E423B666EE004DA6A7 /* HelpViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788623B666EE004DA6A7 /* HelpViewController.swift */; };
+		91E478E423B666EE004DA6A7 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788623B666EE004DA6A7 /* HelpView.swift */; };
 		91E4790323B667BE004DA6A7 /* SwiftyUserDefaults in Frameworks */ = {isa = PBXBuildFile; productRef = 91E4790223B667BE004DA6A7 /* SwiftyUserDefaults */; };
 		91E4792F23B69A2A004DA6A7 /* Panafall.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91E4792223B69A2A004DA6A7 /* Panafall.storyboard */; };
 		91E4793123B69A2A004DA6A7 /* RadioPicker.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91E4792623B69A2A004DA6A7 /* RadioPicker.storyboard */; };
@@ -118,7 +118,7 @@
 /* Begin PBXFileReference section */
 		3C036E4E09B44376AAEEB1DA /* ProfilePicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProfilePicker.swift; sourceTree = "<group>"; };
 		910BF87B25C39467000BE180 /* BandSegments.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = BandSegments.plist; sourceTree = "<group>"; };
-		91534CB1244C9A3000F9895F /* RadioPickerViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RadioPickerViewController.swift; sourceTree = "<group>"; };
+		91534CB1244C9A3000F9895F /* RadioPickerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RadioPickerView.swift; sourceTree = "<group>"; };
 		91537D89245CEEDC000BE1C8 /* LogViewerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewerViewController.swift; sourceTree = "<group>"; };
 		915B9A5A24BF9F2900BEC75B /* MiniViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniViewController.swift; sourceTree = "<group>"; };
 		916E98A6246196E700287335 /* WanManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WanManager.swift; sourceTree = "<group>"; };
@@ -199,7 +199,7 @@
 		91E4787423B666EE004DA6A7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		91E4787723B666EE004DA6A7 /* Keychain.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		91E4788223B666EE004DA6A7 /* Auth0ViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Auth0ViewController.swift; sourceTree = "<group>"; };
-		91E4788623B666EE004DA6A7 /* HelpViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HelpViewController.swift; sourceTree = "<group>"; };
+		91E4788623B666EE004DA6A7 /* HelpView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
 		91E4792323B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Panafall.storyboard; sourceTree = "<group>"; };
 		91E4792723B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = RadioPicker.storyboard; sourceTree = "<group>"; };
 		91E4792923B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Main.storyboard; sourceTree = "<group>"; };
@@ -482,7 +482,7 @@
 		91E4788123B666EE004DA6A7 /* RadioPicker */ = {
 			isa = PBXGroup;
 			children = (
-				91534CB1244C9A3000F9895F /* RadioPickerViewController.swift */,
+				91534CB1244C9A3000F9895F /* RadioPickerView.swift */,
 				91E4788223B666EE004DA6A7 /* Auth0ViewController.swift */,
 			);
 			path = RadioPicker;
@@ -491,7 +491,7 @@
 		91E4788523B666EE004DA6A7 /* Help */ = {
 			isa = PBXGroup;
 			children = (
-				91E4788623B666EE004DA6A7 /* HelpViewController.swift */,
+				91E4788623B666EE004DA6A7 /* HelpView.swift */,
 			);
 			path = Help;
 			sourceTree = "<group>";
@@ -678,7 +678,7 @@
 				91E478CC23B666EE004DA6A7 /* DbLegendView.swift in Sources */,
 				91E4788B23B666EE004DA6A7 /* TPCircularBuffer+AudioBufferList.c in Sources */,
 				91E478A623B666EE004DA6A7 /* TXPrefsView.swift in Sources */,
-				91534CB2244C9A3000F9895F /* RadioPickerViewController.swift in Sources */,
+				91534CB2244C9A3000F9895F /* RadioPickerView.swift in Sources */,
 				91E478D523B666EE004DA6A7 /* AppDelegate.swift in Sources */,
 				91E4789923B666EE004DA6A7 /* ParameterMonitor.swift in Sources */,
 				91E478C523B666EE004DA6A7 /* DspViewController.swift in Sources */,
@@ -706,7 +706,7 @@
 				91537D8A245CEEDC000BE1C8 /* LogViewerViewController.swift in Sources */,
 				91E4789323B666EE004DA6A7 /* LevelIndicator.swift in Sources */,
 				91E4789D23B666EE004DA6A7 /* GpsPrefsView.swift in Sources */,
-				91E478E423B666EE004DA6A7 /* HelpViewController.swift in Sources */,
+				91E478E423B666EE004DA6A7 /* HelpView.swift in Sources */,
 				915B9A5B24BF9F2900BEC75B /* MiniViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

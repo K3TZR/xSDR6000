@@ -17,6 +17,19 @@ import Cocoa
 
   private var profilesWindowController: ProfilesWindowController?
 
+  private var helpWindowController: HelpWindowController?
+
+  @IBAction func showHelpManual(_ sender: Any?) {
+    if helpWindowController == nil {
+      let controller = HelpWindowController()
+      controller.onClose = { [weak self] in self?.helpWindowController = nil }
+      helpWindowController = controller
+    }
+    helpWindowController?.showWindow(sender)
+    helpWindowController?.window?.deminiaturize(sender)
+    helpWindowController?.window?.makeKeyAndOrderFront(sender)
+  }
+
   @IBAction func showProfiles(_ sender: Any?) {
     if profilesWindowController == nil {
       let controller = ProfilesWindowController()
