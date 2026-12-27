@@ -6,7 +6,7 @@
 //  Copyright © 2015 Douglas Adams. All rights reserved.
 //
 
-import Cocoa
+import SwiftUI
 import MetalKit
 import SwiftyUserDefaults
 import xLib6000
@@ -15,655 +15,73 @@ import xLib6000
 // MARK: - Panadapter View Controller class implementation
 // --------------------------------------------------------------------------------
 
-final class PanadapterViewController: NSViewController, NSGestureRecognizerDelegate {
+final class PanadapterViewController: NSViewController {
     
-    // swiftlint:disable colon
-    // ----------------------------------------------------------------------------
-    // MARK: - Private properties
-    
-    @IBOutlet private weak var _frequencyLegendView : FrequencyLegendView!
-    @IBOutlet private weak var _dbLegendView        : DbLegendView!
-    @IBOutlet private weak var _panadapterView      : MTKView!
-    
-    private var _params                 : Params!
-    private var _hzPerUnit              : CGFloat { CGFloat(_params.end - _params.start) / _params.panadapter.xPixels }
-    
-    private var _flags                  = [SliceId:FlagViewController]()
-    private var _panadapterRenderer     : PanadapterRenderer!
-    
-    // gesture recognizer related
-    private var _leftDoubleClick        : NSClickGestureRecognizer!
+    private(set) var model: PanadapterModel!
+    private var flagOverlay: FlagOverlayHost?
+    private var host: PanadapterHostingView?
 
-
-    private var _baseObservations       = [NSKeyValueObservation]()
-    private var _defaultsObservations   = [DefaultsDisposable]()
-    private var _tnfObservations        = [NSKeyValueObservation]()
-
-    private let kLeftButton             = 0x01                        // button masks
-
-    private let kFilter                 = CIFilter(name: "CIDifferenceBlendMode")
-    
-    // swiftlint:enable colon
-    // ----------------------------------------------------------------------------
-    // MARK: - Overridden methods
-    
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        // configure the Metal view
-        _panadapterView.isPaused = (Defaults.panadapterEnabled == false)
-        _panadapterView.enableSetNeedsDisplay = false
-        
-        // determine how the various views are blended on screen
-        _panadapterView.compositingFilter = kFilter
-        _dbLegendView.compositingFilter = kFilter
-        _frequencyLegendView.compositingFilter = kFilter
-        
-        // create the Renderer
-        _panadapterRenderer = PanadapterRenderer(view: _panadapterView, clearColor: Defaults.spectrumBackground)
-        
-        // tell the Panadapter to tell the Radio the current dimensions
-        _params.panadapter.xPixels = view.frame.width
-        _params.panadapter.yPixels = view.frame.height
-        
-        // setup
-        if let device = makeDevice(view: _panadapterView) {
-            _panadapterRenderer.setConstants(size: view.frame.size)
-            _panadapterRenderer.setup(device: device)
-            
-            // Left-Button, Double-Click - make new slice or activate existing slice
-            _leftDoubleClick = NSClickGestureRecognizer(target: self, action: #selector(leftDoubleClick(_:)))
-            _leftDoubleClick.buttonMask = kLeftButton
-            _leftDoubleClick.numberOfClicksRequired = 2
-            _leftDoubleClick.delegate = self
-            view.addGestureRecognizer(_leftDoubleClick)
-
-            _frequencyLegendView.zoomDidChange = { [weak self] in self?.positionFlags() }
-            _frequencyLegendView.selectTarget = { [weak self] frequency in
-                var target = PanafallViewController.Dragable()
-                if let slice = self?.hitTestSlice(at: frequency) {
-                    target.type = .slice
-                    target.object = slice
-                    target.cursor = .crosshair
-                } else if let tnf = self?.hitTestTnf(at: frequency) {
-                    target.type = .tnf
-                    target.object = tnf
-                    target.cursor = .crosshair
-                } else {
-                    target.type = .spectrum
-                    target.cursor = .resizeLeftRight
-                }
-                return target
-            }
-
-            // pass a reference to the Panadapter
-            _frequencyLegendView.configure(panadapter: _params.panadapter)
-            _dbLegendView.configure(panadapter: _params.panadapter)
-            
-            setupObservations()
-            
-            _params.panadapter.fillLevel = Defaults.spectrumFillLevel
-            
-            // make the Renderer the Stream Handler
-            _params.panadapter.delegate = _panadapterRenderer
-            
-        } else {
+        guard let model else { return }
+        guard let device = MTLCreateSystemDefaultDevice() else {
             let alert = NSAlert()
             alert.alertStyle = .critical
             alert.messageText = "This Mac does not support Metal graphics."
-            alert.informativeText = """
-                                    Metal is required for the Panadapter & Waterfall displays.
-                                    """
-            alert.addButton(withTitle: "Ok")
+            alert.informativeText = "Metal is required for the Panadapter & Waterfall displays."
             alert.runModal()
             NSApp.terminate(self)
+            return
         }
-    }
-    
-    // ----------------------------------------------------------------------------
-    // MARK: - Internal methods
-    
-    func configure(params: Params) {
-        _params = params
-    }
-    
-    /// start observations & Notification
-    ///
-    private func setupObservations() {
-        // add notification subscriptions
-        addNotifications()
-        
-        // begin observations (defaults, panadapter & radio)
-        createBaseObservations(&_baseObservations)
-    }
-    
-    func redrawFrequencyLegend() {
-        _frequencyLegendView.redraw()
-        positionFlags()
-    }
-    
-    func redrawDbLegend() {
-        _dbLegendView.redraw()
-    }
-    
-    func redrawTnfs() {
-        _frequencyLegendView.redraw()
-    }
-    
-    func redrawSlices() {
-        _frequencyLegendView.redraw()
-    }
-    
-    func applyWaterfallDrag(_ drag: PanafallViewController.Dragable) {
-        _frequencyLegendView.applyDrag(drag)
-    }
 
-    // The SwiftUI legend owns drags and context menus inside its strip.
-    func gestureRecognizer(_ gestureRecognizer: NSGestureRecognizer, shouldAttemptToRecognizeWith event: NSEvent) -> Bool {
-        if gestureRecognizer === _leftDoubleClick {
-            return _dbLegendView.frame.contains(view.convert(event.locationInWindow, from: nil))
-        }
-        return !_dbLegendView.containsLegend(event)
-    }
+        let content = PanadapterView(model: model, device: device)
+        let host = PanadapterHostingView(rootView: content)
+        host.sizingOptions = []
+        host.frame = view.bounds
+        host.autoresizingMask = [.width, .height]
+        view.addSubview(host)
+        self.host = host
 
-    /// Respond to Click-Left gesture
-    /// - Parameter gr:         the Click Gesture Recognizer
-    ///
-    @objc func leftDoubleClick(_ gestureRecognizer: NSClickGestureRecognizer) {
-        // get the coordinates and convert to this View
-        let mouseLocation = gestureRecognizer.location(in: view)
-        
-        // calculate the frequency
-        let clickFrequency = (mouseLocation.x * _hzPerUnit) + CGFloat(_params.start)
-        
-        // is there a Slice at the clickFrequency?
-        
-        // is there a Slice at the indicated freq?
-        if let slice = hitTestSlice(at: clickFrequency, thisPanOnly: true) {
-            // YES, make it active
-            activateSlice(slice)
-            
-            // is there a slice on this pan?
-        } else if let slice = Api.sharedInstance.radio!.findActiveSlice(on: _params.panadapter.id) {
-            
-            // YES, move it to the nearest step value
-            let delta = Int(clickFrequency) % slice.step
-            if delta >= slice.step / 2 {
-                // move it to the step value above the click
-                slice.frequency = Int(clickFrequency) + (slice.step - delta)
-                
-            } else {
-                
-                // move it to the step value below the click
-                slice.frequency = Int(clickFrequency) - delta
-            }
-        }
-        // redraw
-        redrawSlices()
-    }
-    
-    /// Position Slice flags
-    ///
-    func positionFlags() {
-        var current  : (isOnLeft: Bool, freqPosition: CGFloat) = (true, 0.0)
-        var previous : (isOnLeft: Bool, freqPosition: CGFloat) = (true, 0.0)
-        
-        DispatchQueue.main.async {
-            // sort the Flags from left to right
-            for flagVc in self._flags.values.sorted(by: {$0.slice.frequency < $1.slice.frequency}) {
-                
-                // calculate the frequency's position
-                if let range = self._frequencyLegendView?.zoomRange, range.bandwidth > 1 {
-                    let start = range.center - range.bandwidth / 2
-                    let span = CGFloat(2 * (range.bandwidth / 2))
-                    current.freqPosition = CGFloat(flagVc.slice.frequency - start) * self.view.bounds.width / span
-                } else {
-                    current.freqPosition = CGFloat(flagVc.slice.frequency - self._params.start) / self._hzPerUnit
-                }
-                
-                let flagWidth = flagVc.smallFlagDisplayed ? FlagViewController.kSmallFlagWidth : FlagViewController.kLargeFlagWidth
-                
-                // is there room for the Flag on the left?
-                if previous.isOnLeft {
-                    current.isOnLeft = current.freqPosition - previous.freqPosition > flagWidth + FlagViewController.kFlagOffset
-                } else {
-                    current.isOnLeft = current.freqPosition - previous.freqPosition > 2 * (flagWidth + FlagViewController.kFlagOffset) + FlagViewController.kFlagMinimumSeparation
-                }
-                flagVc.isOnLeft = current.isOnLeft
-                
-                // Flag position based on room for it
-                let flagPosition = (current.isOnLeft ? current.freqPosition - flagWidth - FlagViewController.kFlagOffset : current.freqPosition + FlagViewController.kFlagOffset)
-                
-                flagVc.flagXPositionConstraint?.isActive = false
-                flagVc.flagXPositionConstraint?.constant = flagPosition
-                flagVc.flagXPositionConstraint?.isActive = true
-                
-                // enable/disable the Split button on the Flag (a Split can't create another Split)
-                flagVc.isaSplit = self.splitCheck(flagVc.slice.id)
-                // make the current State the previous one
-                previous = current
-            }
-        }
-    }
-    
-    /// Determine if the Slice is part of a Split
-    /// - Parameter sliceId:    the Id of the Slice
-    /// - Returns:              true / false
-    ///
-    func splitCheck(_ sliceId: SliceId) -> Bool {
-        for flag in _flags where flag.value.splitId == sliceId {
-            return true
-        }
-        return false
-    }
-    
-    // ----------------------------------------------------------------------------
-    // MARK: - Private methods
-    
-    /// Obtain the default Metal Device
-    ///
-    /// - Parameter view:         an MTKView
-    /// - Returns:                a MTLDevice
-    ///
-    private func makeDevice(view: MTKView) -> MTLDevice? {
-        if let device = MTLCreateSystemDefaultDevice() {
-            view.device = device
-            return device
-        }
-        return nil
-    }
-    
-    /// Find the Slice at a frequency (if any)
-    ///
-    /// - Parameter freq:       the target frequency
-    /// - Returns:              a slice or nil
-    ///
-    private func hitTestSlice(at freq: CGFloat, thisPanOnly: Bool = true) -> xLib6000.Slice? {
-        var hitSlice: xLib6000.Slice?
-        
-        // calculate a minimum width for hit testing
-        //    let effectiveWidth = Int( CGFloat(_p.bandwidth) * 0.01)
-        
-        for (_, slice) in _params.radio.slices {
-            
-            // only Slices on this Panadapter?
-            if thisPanOnly && slice.panadapterId != _params.panadapter.id {
-                
-                // YES, skip this Slice
-                continue
-            }
-            //      let testWidth = max(effectiveWidth, (slice.filterHigh - slice.filterLow))
-            let testWidth = slice.filterHigh - slice.filterLow
-            // is the Slice within the testWidth?
-            switch slice.mode {
-            case "USB", "DIGU":               // upper-side only
-                if Int(freq) >= slice.frequency && Int(freq) <= slice.frequency + testWidth { hitSlice = slice }
-            //        Swift.print("USB: \(Int(freq)) >= \(slice.frequency)  &&  <= \(slice.frequency + testWidth), \(hitSlice == nil ? "NO" : "YES")")
-            
-            case "LSB", "DIGL":                // lower-side only
-                if Int(freq) >= slice.frequency - testWidth && Int(freq) <= slice.frequency { hitSlice = slice }
-            //        Swift.print("LSB: \(Int(freq)) >= \(slice.frequency - testWidth)  &&  <= \(slice.frequency), \(hitSlice == nil ? "NO" : "YES")")
-            
-            case "AM", "SAM", "FM", "NFM":     // both sides
-                if Int(freq) >= slice.frequency - (testWidth/2) && Int(freq) <= slice.frequency + (testWidth/2) { hitSlice = slice }
-            //        Swift.print("AM: \(Int(freq)) >= \(slice.frequency - (testWidth/2))  &&  <= \(slice.frequency + (testWidth/2)), \(hitSlice == nil ? "NO" : "YES")")
-            
-            default:                          // both sides
-                if Int(freq) >= slice.frequency - (testWidth/2) && Int(freq) <= slice.frequency + (testWidth/2) { hitSlice = slice }
-            //        Swift.print("DEFAULT: \(Int(freq)) >= \(slice.frequency - (testWidth/2))  &&  <= \(slice.frequency + (testWidth/2)), \(hitSlice == nil ? "NO" : "YES")")
-            }
-            if hitSlice != nil { break }
-        }
-        return hitSlice
-    }
-    
-    /// Make a Slice active
-    ///
-    /// - Parameter freq:       the target frequency
-    ///
-    private func activateSlice(_ slice: xLib6000.Slice) {
-        // make all other Slices (if any) inactive
-        _params.radio.slices.forEach { $0.value.active = false }
-        
-        // make the specified Slice active
-        slice.active = true
-    }
-    
-    /// Find the Tnf at or near a frequency (if any)
-    ///
-    /// - Parameter freq:       the target frequency
-    /// - Returns:              a tnf or nil
-    ///
-    private func hitTestTnf(at freq: CGFloat) -> Tnf? {
-        var tnf: Tnf?
-        
-        // calculate a minimum width for hit testing
-        let effectiveWidth = Hz( CGFloat(_params.bandwidth) * 0.01)
-        
-        _params.radio.tnfs.forEach {
-            let halfWidth = max(effectiveWidth, $0.value.width/2)
-            if $0.value.frequency - halfWidth <= UInt(freq) && $0.value.frequency + halfWidth >= UInt(freq) {
-                tnf = $0.value
-            }
-        }
-        return tnf
-    }
-}
-
-extension PanadapterViewController {
-    
-    // ----------------------------------------------------------------------------
-    // MARK: - Observation methods
-        
-    /// Add observations of various properties used by the Panadapter
-    ///
-    private func createBaseObservations(_ observations: inout [NSKeyValueObservation]) {
-        observations = [
-            
-            _params.panadapter.observe(\.bandwidth, options: [.initial, .new]) { [weak self] (_, _) in
-                self?.redrawLegends() },
-            _params.panadapter.observe(\.center, options: [.initial, .new]) { [weak self] (_, _) in
-                self?.redrawLegends() },
-            _params.radio.observe(\.tnfsEnabled, options: [.initial, .new]) { [weak self] (_, _) in
-                self?.redrawLegends() },
-            _params.panadapter.observe(\.fillLevel, options: [.initial, .new]) { [weak self] (_, _) in
-                self?.fillLevel() }
-        ]
-        _defaultsObservations = [
-            
-            Defaults.observe(\.dbLegend, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.marker, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.dbLegendSpacing, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.frequencyLegend, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.sliceActive, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.markersEnabled, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.markerSegment, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.markerEdge, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.sliceFilter, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.sliceInactive, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.tnfActive, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.tnfInactive, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.gridLine, options: [.initial, .new]) { [weak self] _ in
-                self?.redrawLegends() },
-            Defaults.observe(\.spectrum, options: [.initial, .new]) { [weak self] _ in
-                self?.defaultsObserver() },
-            Defaults.observe(\.spectrumBackground, options: [.initial, .new]) { [weak self] _ in
-                self?.defaultsObserver() }
-        ]
-    }
-    
-    /// Add observations of Tnf's used by the Panadapter
-    ///
-    private func addTnfObservations(_ observations: inout [NSKeyValueObservation], tnf: Tnf ) {
-        observations.append( tnf.observe(\.frequency, options: [.initial, .new]) { [weak self] (_, _) in
-                                self?.redrawFrequencyLegend() })
-        observations.append( tnf.observe(\.depth, options: [.initial, .new]) { [weak self] (_, _) in
-                                self?.redrawFrequencyLegend() })
-        observations.append( tnf.observe(\.width, options: [.initial, .new]) { [weak self] (_, _) in
-                                self?.redrawFrequencyLegend() })
-        observations.append( tnf.observe(\.permanent, options: [.initial, .new]) { [weak self] (_, _) in
-                                self?.redrawFrequencyLegend() })
-    }
-    
-    /// Invalidate observations (optionally remove)
-    ///
-    /// - Parameters:
-    ///   - observations:                 an array of NSKeyValueObservation
-    ///   - remove:                       remove all enabled
-    ///
-    func invalidateObservations(_ observations: inout [NSKeyValueObservation], remove: Bool = true) {
-        // invalidate each observation
-        observations.forEach { $0.invalidate() }
-        
-        // if specified, remove the tokens
-        if remove { observations.removeAll() }
-    }
-    
-    /// Respond to Defaults observations
-    ///
-    /// - Parameters:
-    ///   - object:                       the object holding the properties
-    ///   - change:                       the change
-    ///
-    private func defaultsObserver() {
-        DispatchQueue.main.async { [unowned self] in
-            self._panadapterRenderer.updateColor(spectrumColor: Defaults.spectrum, fillLevel: self._params.panadapter.fillLevel, fillColor: Defaults.spectrum)
-            
-            // Panadapter background color
-            self._panadapterRenderer.clearColor(Defaults.spectrumBackground)
-        }
-    }
-    
-    /// Respond to Panadapter fillLevel observations
-    ///
-    private func fillLevel() {
-        DispatchQueue.main.async { [unowned self] in
-            self._panadapterRenderer.updateColor(spectrumColor: Defaults.spectrum, fillLevel: self._params.panadapter.fillLevel, fillColor: Defaults.spectrum)
-            
-            // Panadapter background color
-            self._panadapterRenderer.clearColor(Defaults.spectrumBackground)
-        }
-    }
-    
-    /// Respond to observations requiring a redraw of the entire Panadapter
-    ///
-    /// - Parameters:
-    ///   - object:                       the object holding the properties
-    ///   - change:                       the change
-    ///
-    private func redrawLegends() {
-        _frequencyLegendView.redraw()
-        _dbLegendView.redraw()
-    }
-    
-    // ----------------------------------------------------------------------------
-    // MARK: - Notification Methods
-    
-    /// Add subsciptions to Notifications
-    ///     (as of 10.11, subscriptions are automatically removed on deinit when using the Selector-based approach)
-    ///
-    private func addNotifications() {
-        
         NCtr.makeObserver(self, with: #selector(frameDidChange(_:)), of: NSView.frameDidChangeNotification.rawValue, object: view)
-        //    NC.makeObserver(self, with: #selector(radioWillBeRemoved(_:)), of: .radioWillBeRemoved)
-        // only receive removal Notifications sent by this view's Panadapter
-        NCtr.makeObserver(self, with: #selector(panadapterWillBeRemoved(_:)), of: .panadapterWillBeRemoved, object: _params.panadapter)
-        NCtr.makeObserver(self, with: #selector(tnfHasBeenAdded(_:)), of: .tnfHasBeenAdded)
-        NCtr.makeObserver(self, with: #selector(tnfWillBeRemoved(_:)), of: .tnfWillBeRemoved)
-        NCtr.makeObserver(self, with: #selector(sliceHasBeenAdded(_:)), of: .sliceHasBeenAdded)
+        model.panadapter.xPixels = view.bounds.width
+        model.panadapter.yPixels = view.bounds.height
+        model.panadapter.fillLevel = Defaults.spectrumFillLevel
+        model.start { [weak self] in self?.removePanadapter() }
     }
-    
-    /// Process frameDidChange Notification
-    ///
-    /// - Parameter note:       a Notification instance
-    ///
+
+    override func viewDidAppear() {
+        super.viewDidAppear()
+        guard flagOverlay == nil, let parentView = parent?.view, let model else { return }
+        // The controls may extend past the spectrum into the waterfall.
+        let overlay = FlagOverlayHost(rootView: FlagOverlay(model: model))
+        overlay.sizingOptions = []
+        overlay.frame = parentView.bounds
+        overlay.autoresizingMask = [.width, .height]
+        parentView.addSubview(overlay, positioned: .above, relativeTo: nil)
+        flagOverlay = overlay
+    }
+
+    override func viewDidDisappear() {
+        super.viewDidDisappear()
+        flagOverlay?.removeFromSuperview()
+        flagOverlay = nil
+    }
+
+    func configure(params: Params) {
+        model = PanadapterModel(params: params)
+    }
+
+    private func removePanadapter() {
+        NCtr.default.removeObserver(self)
+        model.panadapter.delegate = nil
+        host?.removeFromSuperview()
+        host = nil
+        flagOverlay?.removeFromSuperview()
+        flagOverlay = nil
+    }
+
     @objc private func frameDidChange(_ note: Notification) {
-        // tell the Panadapter to tell the Radio the current dimensions
-        _params.panadapter.xPixels = view.frame.width
-        _params.panadapter.yPixels = view.frame.height
-        
-//        print("----->>>>> width = \(view.frame.width), height = \(view.frame.height)")
-      
-        // update the Constant values with the new size
-        _panadapterRenderer.setConstants(size: view.frame.size)
-        
-        positionFlags()
-    }
-
-    /// Process .panadapterWillBeRemoved Notification
-    ///
-    /// - Parameter note:       a Notification instance
-    ///
-    @objc private func panadapterWillBeRemoved(_ note: Notification) {
-        // does the Notification contain a Panadapter object?
-        if let panadapter = note.object as? Panadapter {
-            
-            _panadapterView.isPaused = true
-            
-            // stop processing this Panadapter's stream
-            panadapter.delegate = nil
-            _frequencyLegendView = nil
-            _dbLegendView = nil
-            _panadapterView = nil
-            
-            // YES, log the event
-            _params.log("Panadapter will be removed: id = \(panadapter.id.hex)", .info, #function, #file, #line)
-            
-            // invalidate Base property observations
-            invalidateObservations(&_baseObservations)
-        }
-    }
-    
-    /// Process .sliceHasBeenAdded Notification
-    ///
-    /// - Parameter note:       a Notification instance
-    ///
-    @objc private func sliceHasBeenAdded(_ note: Notification) {
-        // does the Notification contain a Slice object?
-        if let slice = note.object as? xLib6000.Slice {
-            
-            // YES, is the slice on this Panadapter?
-            if slice.panadapterId == _params.panadapter.id {
-                
-                // YES, log the event
-                _params.log("Slice added: id = \(slice.id), Panadapter id = \(_params.panadapter.id.hex), Frequency = \(slice.frequency.hzToMhz)", .info, #function, #file, #line)
-                
-                // observe removal of this Slice
-                NCtr.makeObserver(self, with: #selector(sliceWillBeRemoved(_:)), of: .sliceWillBeRemoved, object: slice)
-                
-                DispatchQueue.main.async { [self] in
-                // add a Flag for this Slice
-                    sliceFlag(slice: slice, pan: _params.panadapter, viewController: self)
-
-                    activateSlice(slice)
-                
-                    _frequencyLegendView.redraw()
-                
-                    positionFlags()
-                }
-            }
-        }
-    }
-    
-    /// Process .sliceWillBeRemoved Notification
-    ///
-    /// - Parameter note:       a Notification instance
-    ///
-    @objc private func sliceWillBeRemoved(_ note: Notification) {
-        // does the Notification contain a Slice object?
-        if let slice = note.object as? xLib6000.Slice {
-            
-            // YES, is the slice on this Panadapter?
-            if slice.panadapterId == _params.panadapter.id {
-                
-                // YES, log the event
-                _params.log("Slice will be removed: id = \(slice.id), pan = \(_params.panadapter.id.hex), freq = \(slice.frequency)", .info, #function, #file, #line)
-                
-                // remove the Flag & Observations of this Slice
-                removeFlag(for: slice)
-                
-                // force a redraw
-                _frequencyLegendView.redraw()
-            }
-        }
-    }
-    
-    /// Process .tnfHasBeenAdded Notification
-    ///
-    /// - Parameter note:       a Notification instance
-    ///
-    @objc private func tnfHasBeenAdded(_ note: Notification) {
-        // does the Notification contain a Tnf object?
-        if let tnf = note.object as? Tnf {
-            
-            // YES, log the event
-            _params.log("Tnf added: Object id = \(tnf.id), frequency - \(tnf.frequency.hzToMhz)", .info, #function, #file, #line)
-            
-            // add observations for this Tnf
-            addTnfObservations(&_tnfObservations, tnf: tnf)
-            
-            // force a redraw
-            _frequencyLegendView.redraw()
-        }
-    }
-    
-    /// Process .tnfWillBeRemoved Notification
-    ///
-    /// - Parameter note:       a Notification instance
-    ///
-    @objc private func tnfWillBeRemoved(_ note: Notification) {
-        // does the Notification contain a Tnf object?
-        if let tnfToRemove = note.object as? Tnf {
-            
-            // YES, log the event
-            _params.log("Tnf will be removed: id = \(tnfToRemove.id)", .info, #function, #file, #line)
-            
-            // invalidate & remove all of the Tnf observations
-            invalidateObservations(&_tnfObservations)
-            
-            // put back all except the one being removed
-            _params.radio.tnfs.forEach { if $0.value != tnfToRemove { addTnfObservations(&_tnfObservations, tnf: $0.value) } }
-            
-            // force a redraw
-            _frequencyLegendView.redraw()
-        }
-    }
-    
-    /// Add a Flag to a Slice
-    ///
-    /// - Parameters:
-    ///   - slice:                    a Slice
-    ///   - pan:                      the Panadapter containing the Slice
-    ///   - viewController:           the parent ViewController
-    ///
-    func sliceFlag(slice: xLib6000.Slice, pan: Panadapter, viewController: NSViewController) {
-        DispatchQueue.main.async {
-            // create a Flag with the Panadapter view controller as its parent
-            let flagVc = FlagViewController.createFlag(for: slice, and: pan, on: viewController)
-            
-            // add it to the list of Flags
-            self._flags[slice.id] = flagVc
-            
-            // determine the Flag x-position
-            let freqPosition = CGFloat(flagVc.slice.frequency - self._params.start) / self._hzPerUnit
-            let flagPosition = freqPosition - FlagViewController.kLargeFlagWidth - FlagViewController.kFlagOffset
-            
-            // add the Flag to the view hierarchy
-            FlagViewController.addFlag(flagVc,
-                                       to: viewController.parent!.view,
-                                       flagPosition: flagPosition,
-                                       flagHeight: FlagViewController.kLargeFlagHeight,
-                                       flagWidth: FlagViewController.kLargeFlagWidth)
-        }
-    }
-    
-    /// Remove the Flag on the specified Slice
-    ///
-    /// - Parameter id:             a Slice Id
-    ///
-    private func removeFlag(for slice: xLib6000.Slice) {        
-        // get the Flag view controller
-        let flagVc = _flags[slice.id]
-        
-        // Remove it from the list of flags.
-        _flags[slice.id] = nil
-        
-        DispatchQueue.main.async {
-            // remove the Flag from the view hierarchy
-            flagVc?.removeObservations()
-            flagVc?.view.removeFromSuperview()
-        }
+        model.panadapter.xPixels = view.frame.width
+        model.panadapter.yPixels = view.frame.height
     }
 }

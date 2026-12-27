@@ -255,6 +255,10 @@ final class ReceiverSplit {
     }
 
     func removed(_ other: xLib6000.Slice) {
-        if splitID == other.id { splitID = nil }
+        removed(id: other.id)
+    }
+
+    func removed(id: ObjectId) {
+        if splitID == id { splitID = nil }
     }
 }

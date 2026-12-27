@@ -11,13 +11,15 @@ import SwiftUI
 import SwiftyUserDefaults
 import xLib6000
 
-public final class FrequencyLegendView: NSView {
-    
+struct FrequencyLegendView: View {
+    static let stripHeight: CGFloat = 20
+    let model: PanadapterModel
+
     typealias BandwidthParamTuple = (high: Int, low: Int, spacing: Int, format: String)
-    
+
     // swiftlint:disable colon
     static let alpha : CGFloat = 0.3
-    
+
     static let green    = NSColor(srgbRed: 0.0, green: 1.0, blue: 0.0, alpha: alpha)
     static let yellow   = NSColor(srgbRed: 1.0, green: 0.5, blue: 0.0, alpha: alpha)
     static let blue     = NSColor(srgbRed: 0.0, green: 0.0, blue: 1.0, alpha: alpha)
@@ -29,11 +31,9 @@ public final class FrequencyLegendView: NSView {
 
     // ----------------------------------------------------------------------------
     // MARK: - Internal properties
-    
-    weak var radio                            = Api.sharedInstance.radio
-    private weak var _panadapter              : Panadapter?
-    private lazy var _segments                = Band.sharedInstance.segments
-    
+
+    private let _segments = Band.sharedInstance.segments
+
     private let kBandwidthParams: [BandwidthParamTuple] =                     // spacing & format vs Bandwidth
         [   //      Bandwidth               Legend
             //  high         low      spacing   format
@@ -52,107 +52,25 @@ public final class FrequencyLegendView: NSView {
             (    5_000, 0, 400, "%0.4f")                  //  0.005 -> 0 Mhz
         ]
     private let _segmentColors                = [green, yellow, blue, red, gray, brown, purple, xxx]
-    
-    private var hostingView: NSHostingView<FrequencyLegend>?
-    private var refreshPending = false
-    private(set) var zoomRange: ZoomRange?
-    private var pendingZoom: ZoomRange?
-    private var zoomTask: Task<Void, Never>?
-    private var settleTask: Task<Void, Never>?
-    var zoomDidChange: (() -> Void)?
-    var selectTarget: ((CGFloat) -> PanafallViewController.Dragable)?
 
-    func configure(panadapter: Panadapter?) {
-        zoomTask?.cancel()
-        settleTask?.cancel()
-        zoomTask = nil
-        pendingZoom = nil
-        zoomRange = nil
-        _panadapter = panadapter
-        refreshLegend()
+    var body: some View {
+        // Snapshot non-observable radio values before Canvas draws.
+        let _ = model.frequencyRevision
+        let _ = model.appearanceRevision
+        return legend()
     }
 
-    func applyDrag(_ drag: PanafallViewController.Dragable) {
-        guard let pan = _panadapter else { return }
-        FrequencyTuning(pan: pan, width: bounds.width).apply(drag)
-        redraw()
-    }
-
-    // Keep a single range for all overlays while the radio echoes earlier commands.
-    private func updateZoom(_ drag: PanafallViewController.Dragable) {
-        guard let pan = _panadapter, bounds.width > 0 else { return }
-        settleTask?.cancel()
-        let range = ZoomRange(drag: drag, width: bounds.width, pan: pan)
-        zoomRange = range
-        pendingZoom = range
-        redraw()
-        zoomDidChange?()
-
-        // Send the first position immediately, then only the newest position per interval.
-        guard zoomTask == nil else { return }
-        sendPendingZoom()
-        zoomTask = Task { [weak self] in
-            while !Task.isCancelled {
-                do { try await Task.sleep(for: .milliseconds(33)) } catch { return }
-                guard let self else { return }
-                guard self.pendingZoom != nil else {
-                    self.zoomTask = nil
-                    return
-                }
-                self.sendPendingZoom()
-            }
-        }
-    }
-
-    private func sendPendingZoom() {
-        guard let pan = _panadapter, let pendingZoom else { return }
-        self.pendingZoom = nil
-        pendingZoom.send(to: pan)
-    }
-
-    private func finishZoom() {
-        zoomTask?.cancel()
-        zoomTask = nil
-        sendPendingZoom()
-        settleTask?.cancel()
-        settleTask = Task { [weak self] in
-            // Allow in-flight status messages to settle before following the radio again.
-            do { try await Task.sleep(for: .milliseconds(150)) } catch { return }
-            self?.zoomRange = nil
-            self?.redraw()
-            self?.zoomDidChange?()
-        }
-    }
-
-    func redraw() {
-        DispatchQueue.main.async { [weak self] in
-            // Coalesce the center and bandwidth observations into one redraw.
-            guard let self, !self.refreshPending else { return }
-            self.refreshPending = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(8)) { [weak self] in
-                self?.refreshPending = false
-                self?.refreshLegend()
-            }
-        }
-    }
-
-    // Snapshot the radio data so Canvas never reads mutable radio objects during drawing.
-    private func refreshLegend() {
-        guard let pan = _panadapter, let radio else {
-            hostingView?.removeFromSuperview()
-            hostingView = nil
-            return
-        }
-
-        let center = zoomRange?.center ?? pan.center
-        let bandwidth = zoomRange?.bandwidth ?? pan.bandwidth
-        let start = center - bandwidth / 2
-        let end = center + bandwidth / 2
+    private func legend() -> some View {
+        let bandwidth = model.range.bandwidth
+        let start = model.range.start
+        let end = model.range.end
         let ticks = kBandwidthParams.first { $0.low <= bandwidth && bandwidth < $0.high } ?? kBandwidthParams[0]
-        let slices = radio.slices.values.filter { $0.panadapterId == pan.id }.map {
-            FrequencyLegend.SliceMark(frequency: $0.frequency, low: $0.filterLow, high: $0.filterHigh, active: $0.active)
+        let slices = model.flags.values.map { flag in
+            let slice = flag.receiver.slice
+            return FrequencyLegend.SliceMark(frequency: slice.frequency, low: slice.filterLow,
+                                             high: slice.filterHigh, active: slice.active)
         }
-        let notches = radio.tnfs.values.filter { $0.frequency >= start && $0.frequency <= end }.map {
+        let notches = model.notches.values.filter { $0.frequency >= start && $0.frequency <= end }.map {
             FrequencyLegend.Notch(frequency: $0.frequency, width: $0.width, depth: Int($0.depth), permanent: $0.permanent)
         }
         var bands: [FrequencyLegend.BandMark] = []
@@ -164,100 +82,9 @@ public final class FrequencyLegendView: NSView {
             }
         }
 
-        let legend = FrequencyLegend(start: start, end: end, bandwidth: bandwidth, spacing: ticks.spacing, format: ticks.format,
+        return FrequencyLegend(start: start, end: end, bandwidth: bandwidth, spacing: ticks.spacing, format: ticks.format,
                                      slices: slices, notches: notches, bands: bands,
-                                     selectTarget: selectTarget,
-                                     applyDrag: { [weak self] drag in
-                                         if drag.type == .frequency {
-                                             self?.updateZoom(drag)
-                                         } else {
-                                             self?.applyDrag(drag)
-                                         }
-                                     },
-                                     finishZoom: { [weak self] in self?.finishZoom() },
-                                     notchColor: Color(nsColor: (radio.tnfsEnabled ? Defaults.tnfActive : Defaults.tnfInactive).withAlphaComponent(1)))
-        if let hostingView {
-            hostingView.rootView = legend
-        } else {
-            let host = NSHostingView(rootView: legend)
-            host.frame = bounds
-            host.autoresizingMask = [.width, .height]
-            addSubview(host)
-            hostingView = host
-        }
-    }
-}
-
-
-struct ZoomRange {
-    let center: Int
-    let bandwidth: Int
-
-    init(drag: PanafallViewController.Dragable, width: CGFloat, pan: Panadapter) {
-        let travel = (drag.current.x - drag.original.x) / width
-        let requested = CGFloat(drag.initialBandwidth) * exp(-travel)
-        let lower = max(1, pan.minBw)
-        let upper = pan.maxBw >= lower ? pan.maxBw : Int(Int32.max)
-        bandwidth = Int(min(CGFloat(upper), max(CGFloat(lower), requested)).rounded())
-        center = Int((drag.frequency + (0.5 - drag.percent) * CGFloat(bandwidth)).rounded())
-    }
-
-    func send(to pan: Panadapter) {
-        pan.center = center
-        pan.bandwidth = bandwidth
-    }
-}
-
-@MainActor
-private struct FrequencyTuning {
-    let pan: Panadapter
-    let width: CGFloat
-
-    func apply(_ drag: PanafallViewController.Dragable) {
-        let bandwidth = pan.bandwidth
-        guard width > 0, bandwidth > 1, drag.current != drag.previous else { return }
-        let start = pan.center - bandwidth / 2
-        let end = pan.center + bandwidth / 2
-        let hzPerPoint = CGFloat(end - start) / width
-        let dx = drag.current.x - drag.previous.x
-        let dy = drag.current.y - drag.previous.y
-        let filterDelta = Int(dy * CGFloat(bandwidth) * 0.001)
-
-        switch drag.type {
-        case .frequency:
-            ZoomRange(drag: drag, width: width, pan: pan).send(to: pan)
-        case .spectrum:
-            pan.center -= Int(dx * hzPerPoint)
-        case .tnf:
-            guard let tnf = drag.object as? Tnf else { return }
-            if abs(dx) > abs(dy) {
-                tnf.frequency = Int(drag.current.x * hzPerPoint) + start
-            } else {
-                tnf.width += filterDelta
-            }
-        case .slice:
-            guard let slice = drag.object as? xLib6000.Slice else { return }
-            if abs(dx) > abs(dy) {
-                let increment = Int(dx * hzPerPoint)
-                slice.frequency += increment
-                let center = (2 * slice.frequency + slice.filterHigh + slice.filterLow) / 2
-                let margin = Int(PanafallViewController.kEdgeTolerance * CGFloat(bandwidth))
-                let nearEdge = increment > 0 ? center > end - margin : center + increment < start + margin
-                if nearEdge { pan.center += increment }
-            } else {
-                switch slice.mode {
-                case "USB", "DIGU":
-                    slice.filterHigh += filterDelta
-                case "LSB", "DIGL":
-                    slice.filterLow -= filterDelta
-                default:
-                    slice.filterHigh += filterDelta
-                    slice.filterLow -= filterDelta
-                }
-            }
-        case .none:
-            break
-        }
+                                     notchColor: Color(nsColor: (model.radio.tnfsEnabled ? Defaults.tnfActive : Defaults.tnfInactive).withAlphaComponent(1)))
     }
 }
 
@@ -283,11 +110,6 @@ private struct FrequencyLegend: View {
     let slices: [SliceMark]
     let notches: [Notch]
     let bands: [BandMark]
-    let selectTarget: ((CGFloat) -> PanafallViewController.Dragable)?
-    let applyDrag: (PanafallViewController.Dragable) -> Void
-    let finishZoom: () -> Void
-    @State private var drag: PanafallViewController.Dragable?
-    @GestureState private var dragging = false
     let notchColor: Color
     private let labelColor = Color(nsColor: Defaults.frequencyLegend)
     private let gridColor = Color(nsColor: Defaults.gridLine)
@@ -307,67 +129,7 @@ private struct FrequencyLegend: View {
             drawBands(&context, height: size.height, scale: scale)
         }
         .clipped()
-        .overlay {
-            GeometryReader { geometry in
-                Color.clear
-                    .contentShape(Rectangle())
-                    .gesture(dragGesture(size: geometry.size))
-            }
-        }
-        .onChange(of: dragging) { _, active in
-            if !active { finishDrag() }
-        }
-        .onDisappear { finishDrag() }
-    }
-
-    private func dragGesture(size: CGSize) -> some Gesture {
-        DragGesture(minimumDistance: 3)
-            .updating($dragging) { _, active, _ in active = true }
-            .onChanged { value in
-                updateDrag(value, size: size)
-            }
-            .onEnded { value in
-                updateDrag(value, size: size)
-                finishDrag()
-            }
-    }
-
-    private func updateDrag(_ value: DragGesture.Value, size: CGSize) {
-        guard size.width > 0, end > start else { return }
-        // The waterfall and tuning calculations use AppKit's bottom-left origin.
-        let origin = CGPoint(x: value.startLocation.x, y: size.height - value.startLocation.y)
-        if drag == nil {
-            let percent = origin.x / size.width
-            let frequency = CGFloat(start) + percent * CGFloat(bandwidth)
-            var initial = PanafallViewController.Dragable()
-            if origin.y < 20 {
-                initial.type = .frequency
-                initial.cursor = .resizeLeftRight
-            } else if let target = selectTarget?(frequency) {
-                initial = target
-            } else {
-                return
-            }
-            initial.original = origin
-            initial.current = origin
-            initial.percent = percent
-            initial.frequency = frequency
-            initial.initialBandwidth = bandwidth
-            initial.cursor?.push()
-            drag = initial
-        }
-        guard var current = drag else { return }
-        current.previous = current.current
-        current.current = CGPoint(x: value.location.x, y: size.height - value.location.y)
-        guard current.current != current.previous else { return }
-        drag = current
-        applyDrag(current)
-    }
-
-    private func finishDrag() {
-        if drag?.type == .frequency { finishZoom() }
-        if drag?.cursor != nil { NSCursor.pop() }
-        drag = nil
+        .allowsHitTesting(false)
     }
 
     private func drawSlices(_ context: inout GraphicsContext, height: CGFloat, scale: CGFloat) {
@@ -415,8 +177,8 @@ private struct FrequencyLegend: View {
     }
 
     private func drawScale(_ context: inout GraphicsContext, size: CGSize, scale: CGFloat) {
-        let top = size.height - 20
-        context.fill(Path(CGRect(x: 0, y: top, width: size.width, height: 20)), with: .color(.black))
+        let top = size.height - FrequencyLegendView.stripHeight
+        context.fill(Path(CGRect(x: 0, y: top, width: size.width, height: FrequencyLegendView.stripHeight)), with: .color(.black))
         var border = Path()
         border.move(to: CGPoint(x: 0, y: top))
         border.addLine(to: CGPoint(x: size.width, y: top))

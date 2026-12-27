@@ -2,44 +2,20 @@ import SwiftUI
 import SwiftyUserDefaults
 import xLib6000
 
-// The panadapter and Mini window own placement. SwiftUI owns the flag and its panels.
+// Mini windows retain their own host and follow the active slice.
 final class FlagViewController: NSViewController {
-    static let kFlagOffset: CGFloat = 7.5
-    static let kFlagMinimumSeparation: CGFloat = 10
     static let kLargeFlagWidth: CGFloat = 275
     static let kLargeFlagHeight: CGFloat = 90
     static let kSmallFlagWidth: CGFloat = 123
     static let kSmallFlagHeight: CGFloat = 46
 
-    private(set) var slice: xLib6000.Slice
-    private weak var owner: NSViewController?
-    private var observations = [NSKeyValueObservation]()
-    private var defaultsObservation: DefaultsDisposable?
-    private var model: RxModel?
+    private weak var owner: MiniViewController?
     private let state = FlagState()
-    private let signal = MeterReading(-127)
     private var heightConstraint: NSLayoutConstraint?
-    private var widthConstraint: NSLayoutConstraint?
-    var flagXPositionConstraint: NSLayoutConstraint?
-    var smallFlagDisplayed: Bool { state.small }
-    var isOnLeft = true
-    var splitId: ObjectId? { model?.split.splitID }
-    var isaSplit: Bool {
-        get { state.isSplit }
-        set { state.isSplit = newValue }
-    }
 
-    private init(slice: xLib6000.Slice, owner: NSViewController) {
-        self.slice = slice
-        self.owner = owner
-        super.init(nibName: nil, bundle: nil)
-    }
-
-    @available(*, unavailable)
-    required init?(coder: NSCoder) { nil }
-
-    static func createFlag(for slice: xLib6000.Slice, and pan: Panadapter, on owner: NSViewController) -> FlagViewController {
-        let controller = FlagViewController(slice: slice, owner: owner)
+    static func createFlag(for slice: xLib6000.Slice, and pan: Panadapter, on owner: MiniViewController) -> FlagViewController {
+        let controller = FlagViewController(nibName: nil, bundle: nil)
+        controller.owner = owner
         controller.updateFlag(slice: slice, panadapter: pan)
         return controller
     }
@@ -48,13 +24,13 @@ final class FlagViewController: NSViewController {
                         flagHeight: CGFloat, flagWidth: CGFloat) {
         let view = flag.view
         parent.addSubview(view)
-        let width = view.widthAnchor.constraint(equalToConstant: flagWidth)
         let height = view.heightAnchor.constraint(equalToConstant: flagHeight)
-        let leading = view.leadingAnchor.constraint(equalTo: parent.leadingAnchor, constant: flagPosition)
-        flag.widthConstraint = width
         flag.heightConstraint = height
-        flag.flagXPositionConstraint = leading
-        NSLayoutConstraint.activate([width, height, leading, view.topAnchor.constraint(equalTo: parent.topAnchor)])
+        NSLayoutConstraint.activate([
+            view.widthAnchor.constraint(equalToConstant: flagWidth), height,
+            view.leadingAnchor.constraint(equalTo: parent.leadingAnchor, constant: flagPosition),
+            view.topAnchor.constraint(equalTo: parent.topAnchor)
+        ])
     }
 
     override func loadView() {
@@ -62,61 +38,46 @@ final class FlagViewController: NSViewController {
         view.translatesAutoresizingMaskIntoConstraints = false
     }
 
-    private func resize() {
-        let height = state.small ? Self.kSmallFlagHeight : Self.kLargeFlagHeight * (state.section == nil ? 1 : 2)
-        heightConstraint?.constant = height
-        widthConstraint?.constant = state.small ? Self.kSmallFlagWidth : Self.kLargeFlagWidth
-        (owner as? MiniViewController)?.setMiniHeight(height)
-        (owner as? PanadapterViewController)?.positionFlags()
-    }
-
     func updateFlag(slice: xLib6000.Slice, panadapter: Panadapter) {
         guard let radio = Api.sharedInstance.radio else { return }
         removeObservations()
-        self.slice = slice
-        signal.value = -127
-        let receiver = RxModel(slice: slice, radio: radio, split: ReceiverSplit())
-        model = receiver
-        let content = SliceFlag(model: receiver, state: state, signal: signal,
-                                canCollapse: owner is PanadapterViewController,
-                                resize: { [weak self] in self?.resize() })
+        let flag = SliceFlagModel(slice: slice, radio: radio, state: state)
+        let content = SliceFlag(flag: flag, canCollapse: false, isSplit: false)
+            .onChange(of: state.height) { [weak self] _, height in
+                self?.heightConstraint?.constant = height
+                self?.owner?.setMiniHeight(height)
+            }
         let host = NSHostingView(rootView: content)
         host.sizingOptions = []
-        host.translatesAutoresizingMaskIntoConstraints = false
+        host.frame = view.bounds
+        host.autoresizingMask = [.width, .height]
         view.addSubview(host)
-        NSLayoutConstraint.activate([
-            host.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            host.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            host.topAnchor.constraint(equalTo: view.topAnchor),
-            host.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-        ])
+    }
 
-        let pan = owner as? PanadapterViewController
-        observations = [
-            slice.observe(\.active, options: [.old, .new]) { slice, change in
-                if change.oldValue == false, change.newValue == true {
-                    NCtr.post(.sliceBecameActive, object: slice)
-                }
-            },
-            slice.observe(\.filterHigh) { [weak pan] _, _ in
-                DispatchQueue.main.async { pan?.redrawFrequencyLegend() }
-            },
-            slice.observe(\.filterLow) { [weak pan] _, _ in
-                DispatchQueue.main.async { pan?.redrawFrequencyLegend() }
-            },
-            slice.observe(\.frequency) { [weak pan] _, _ in
-                DispatchQueue.main.async {
-                    pan?.redrawFrequencyLegend()
-                    pan?.positionFlags()
-                }
-            },
-            panadapter.observe(\.center) { [weak pan] _, _ in
-                DispatchQueue.main.async { pan?.positionFlags() }
-            },
-            panadapter.observe(\.bandwidth) { [weak pan] _, _ in
-                DispatchQueue.main.async { pan?.positionFlags() }
+    func removeObservations() {
+        if isViewLoaded { view.subviews.forEach { $0.removeFromSuperview() } }
+    }
+}
+
+// Each slice owns its receiver bindings and meter independently of layout changes.
+@MainActor
+final class SliceFlagModel: NSObject {
+    let receiver: RxModel
+    let signal = MeterReading(-127)
+    let state: FlagState
+    private var activeObservation: NSKeyValueObservation?
+    private var defaultsObservation: DefaultsDisposable?
+
+    init(slice: xLib6000.Slice, radio: Radio, state: FlagState? = nil) {
+        let receiver = RxModel(slice: slice, radio: radio, split: ReceiverSplit())
+        self.receiver = receiver
+        self.state = state ?? FlagState()
+        super.init()
+        activeObservation = slice.observe(\.active, options: [.old, .new]) { slice, change in
+            if change.oldValue == false, change.newValue == true {
+                NCtr.post(.sliceBecameActive, object: slice)
             }
-        ]
+        }
         defaultsObservation = Defaults.observe(\.splitDistance, options: [.new]) { [weak receiver] _ in
             DispatchQueue.main.async { receiver?.splitDistance = Defaults.splitDistance }
         }
@@ -124,44 +85,44 @@ final class FlagViewController: NSViewController {
         NCtr.makeObserver(self, with: #selector(sliceRemoved), of: .sliceWillBeRemoved)
     }
 
-    func removeObservations() {
-        observations.removeAll()
-        defaultsObservation = nil
-        NCtr.default.removeObserver(self)
-        if isViewLoaded { view.subviews.forEach { $0.removeFromSuperview() } }
-        model = nil
+    @objc private nonisolated func sliceRemoved(_ note: Notification) {
+        guard let id = (note.object as? xLib6000.Slice)?.id else { return }
+        DispatchQueue.main.async { [weak self] in self?.receiver.split.removed(id: id) }
     }
 
-    @objc private func sliceRemoved(_ note: Notification) {
-        guard let removed = note.object as? xLib6000.Slice else { return }
-        DispatchQueue.main.async { [weak self] in self?.model?.split.removed(removed) }
-    }
-
-    @objc private func meterChanged(_ note: Notification) {
+    @objc private nonisolated func meterChanged(_ note: Notification) {
         guard let meter = note.object as? Meter, meter.name == Meter.ShortName.signalPassband.rawValue,
               let id = meter.group.objectId else { return }
         let value = Double(meter.value)
         guard value.isFinite else { return }
         DispatchQueue.main.async { [weak self] in
-            guard let self, self.slice.id == id else { return }
+            guard let self, self.receiver.slice.id == id else { return }
             self.signal.value = value > -73 ? (value + 73) * 0.6 - 73 : value
         }
     }
 }
 
 @MainActor @Observable
-private final class FlagState {
+final class FlagState {
     var small = false
-    var isSplit = false
     var section: String?
+
+    var width: CGFloat {
+        small ? FlagViewController.kSmallFlagWidth : FlagViewController.kLargeFlagWidth
+    }
+
+    var height: CGFloat {
+        small ? FlagViewController.kSmallFlagHeight : FlagViewController.kLargeFlagHeight * (section == nil ? 1 : 2)
+    }
 }
 
-private struct SliceFlag: View {
-    let model: RxModel
-    let state: FlagState
-    let signal: MeterReading
+struct SliceFlag: View {
+    let flag: SliceFlagModel
     let canCollapse: Bool
-    let resize: () -> Void
+    let isSplit: Bool
+    private var model: RxModel { flag.receiver }
+    private var state: FlagState { flag.state }
+    private var signal: MeterReading { flag.signal }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -173,14 +134,13 @@ private struct SliceFlag: View {
                     HStack(spacing: 8) {
                         Button("SPLIT") { model.toggleSplit() }
                             .foregroundStyle(model.split.splitID == nil ? Color.secondary : .red)
-                            .disabled(state.isSplit || model.split.requestingSplit)
+                            .disabled(isSplit || model.split.requestingSplit)
                         Button("TX") {
                             NSApp.sendAction(#selector(MainWindowController.toggleXmit(_:)), to: nil, from: nil)
                         }
                         .foregroundStyle(model.txEnabled ? Color.red : .secondary)
                         Button(model.letter) {
                             state.small.toggle()
-                            resize()
                         }
                         .font(.system(size: 15, weight: .bold))
                         .foregroundStyle(.yellow)
@@ -204,7 +164,6 @@ private struct SliceFlag: View {
                     ForEach(["AUD", "DSP", "MODE", "X/RIT", "DAX"], id: \.self) { section in
                         Button {
                             state.section = state.section == section ? nil : section
-                            resize()
                         } label: {
                             Text(verbatim: section == "MODE" ? model.mode : section)
                                 .frame(maxWidth: .infinity, minHeight: 17)
@@ -236,7 +195,6 @@ private struct SliceFlag: View {
         .toggleStyle(.button)
         .controlSize(.mini)
         .environment(\.colorScheme, .dark)
-        .onChange(of: model.split.splitID) { _, _ in resize() }
     }
 }
 

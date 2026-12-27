@@ -242,37 +242,7 @@
                     <customView key="view" identifier="Panadapter Container view" id="RX6-ul-e3s" userLabel="Container">
                         <rect key="frame" x="0.0" y="0.0" width="450" height="150"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <subviews>
-                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="y2v-1L-v1p" userLabel="Panadapter" customClass="MTKView">
-                                <rect key="frame" x="0.0" y="20" width="450" height="130"/>
-                            </customView>
-                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="aqb-JC-LgJ" userLabel="Frequency Legend" customClass="FrequencyLegendView" customModule="xSDR6000" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="0.0" width="450" height="150"/>
-                            </customView>
-                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="OIy-Mo-UmM" userLabel="Db Legend" customClass="DbLegendView" customModule="xSDR6000" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="20" width="450" height="130"/>
-                            </customView>
-                        </subviews>
-                        <constraints>
-                            <constraint firstItem="y2v-1L-v1p" firstAttribute="top" secondItem="RX6-ul-e3s" secondAttribute="top" id="6np-ym-wkg"/>
-                            <constraint firstAttribute="bottom" secondItem="OIy-Mo-UmM" secondAttribute="bottom" constant="20" id="ClU-lP-2a2"/>
-                            <constraint firstItem="aqb-JC-LgJ" firstAttribute="top" secondItem="RX6-ul-e3s" secondAttribute="top" id="iQF-RZ-UNe"/>
-                            <constraint firstItem="OIy-Mo-UmM" firstAttribute="leading" secondItem="RX6-ul-e3s" secondAttribute="leading" id="lOu-q7-gWe"/>
-                            <constraint firstAttribute="trailing" secondItem="aqb-JC-LgJ" secondAttribute="trailing" id="on6-wD-YuG"/>
-                            <constraint firstItem="aqb-JC-LgJ" firstAttribute="leading" secondItem="RX6-ul-e3s" secondAttribute="leading" id="oyZ-2C-Jo5"/>
-                            <constraint firstItem="OIy-Mo-UmM" firstAttribute="top" secondItem="RX6-ul-e3s" secondAttribute="top" id="qGR-bQ-SUn"/>
-                            <constraint firstAttribute="trailing" secondItem="OIy-Mo-UmM" secondAttribute="trailing" id="sNI-Bx-8i5"/>
-                            <constraint firstItem="y2v-1L-v1p" firstAttribute="leading" secondItem="RX6-ul-e3s" secondAttribute="leading" id="vFY-xh-7wY"/>
-                            <constraint firstAttribute="bottom" secondItem="y2v-1L-v1p" secondAttribute="bottom" constant="20" id="wjJ-DQ-SB7"/>
-                            <constraint firstAttribute="trailing" secondItem="y2v-1L-v1p" secondAttribute="trailing" id="wo2-q1-e6z"/>
-                            <constraint firstAttribute="bottom" secondItem="aqb-JC-LgJ" secondAttribute="bottom" id="yWS-TQ-L6s"/>
-                        </constraints>
                     </customView>
-                    <connections>
-                        <outlet property="_dbLegendView" destination="OIy-Mo-UmM" id="W2C-QZ-bg3"/>
-                        <outlet property="_frequencyLegendView" destination="aqb-JC-LgJ" id="P4j-PO-eHn"/>
-                        <outlet property="_panadapterView" destination="y2v-1L-v1p" id="6Uv-tz-kt7"/>
-                    </connections>
                 </viewController>
             </objects>
             <point key="canvasLocation" x="648" y="1155"/>

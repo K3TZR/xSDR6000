@@ -11,79 +11,21 @@ import SwiftUI
 import SwiftyUserDefaults
 import xLib6000
 
-public final class DbLegendView: NSView {
-    private weak var panadapter: Panadapter?
-    private var hostingView: LegendHostingView?
+struct DbLegendView: View {
     static let stripWidth: CGFloat = 40
+    let model: PanadapterModel
 
-    func configure(panadapter: Panadapter?) {
-        self.panadapter = panadapter
-        refreshLegend()
-    }
-
-    // The frequency canvas underneath handles the rest of the spectrum.
-    public override func hitTest(_ point: NSPoint) -> NSView? {
-        guard point.x >= frame.maxX - Self.stripWidth else { return nil }
-        return super.hitTest(point)
-    }
-
-    func containsLegend(_ event: NSEvent) -> Bool {
-        let point = convert(event.locationInWindow, from: nil)
-        return bounds.contains(point) && point.x >= bounds.maxX - Self.stripWidth
-    }
-
-    override public func resetCursorRects() {
-        super.resetCursorRects()
-        addCursorRect(bounds.divided(atDistance: Self.stripWidth, from: .maxXEdge).slice, cursor: .resizeUpDown)
-    }
-
-    func redraw() {
-        DispatchQueue.main.async { [weak self] in
-            self?.refreshLegend()
-        }
-    }
-
-    private func refreshLegend() {
-        guard let panadapter else {
-            hostingView?.removeFromSuperview()
-            hostingView = nil
-            return
-        }
-
-        let legend = DbLegend(
-            minimum: panadapter.minDbm,
-            maximum: panadapter.maxDbm,
+    var body: some View {
+        let _ = model.appearanceRevision
+        DbLegend(
+            minimum: model.minimumDbm,
+            maximum: model.maximumDbm,
             spacing: CGFloat(Defaults.dbLegendSpacing),
             labelColor: Color(nsColor: Defaults.dbLegend),
             gridColor: Color(nsColor: Defaults.gridLine),
             spacings: Defaults.dbLegendSpacings,
-            adjustLevel: { [weak self, weak panadapter] upper, delta in
-                guard let panadapter else { return }
-                if upper {
-                    panadapter.maxDbm += delta
-                } else {
-                    panadapter.minDbm += delta
-                }
-                self?.redraw()
-            }
+            adjustLevel: model.adjustLevel
         )
-        if let hostingView {
-            hostingView.rootView = legend
-        } else {
-            let host = LegendHostingView(rootView: legend)
-            host.frame = bounds
-            host.autoresizingMask = [.width, .height]
-            addSubview(host)
-            hostingView = host
-        }
-    }
-}
-
-// Let AppKit handle the spectrum underneath the full-width grid.
-private final class LegendHostingView: NSHostingView<DbLegend> {
-    override func hitTest(_ point: NSPoint) -> NSView? {
-        guard point.x >= frame.maxX - DbLegendView.stripWidth else { return nil }
-        return super.hitTest(point)
     }
 }
 
@@ -120,6 +62,7 @@ private struct DbLegend: View {
             }
             context.stroke(grid, with: .color(gridColor), lineWidth: 0.4)
         }
+        .allowsHitTesting(false)
         .overlay(alignment: .trailing) {
             GeometryReader { geometry in
                 Color.clear

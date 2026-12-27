@@ -231,9 +231,12 @@ extension PanadapterRenderer: MTKViewDelegate {
         
         self._isDrawing.wait()
         
+        // A SwiftUI layout transition can temporarily leave the view without a drawable.
+        defer { self._isDrawing.signal() }
         // obtain a Command buffer & a Render Pass descriptor
         guard let cmdBuffer = self._commandQueue.makeCommandBuffer(),
-              let descriptor = view.currentRenderPassDescriptor else { return }
+              let descriptor = view.currentRenderPassDescriptor,
+              let drawable = view.currentDrawable else { return }
         
         descriptor.colorAttachments[0].loadAction = .clear
 //        descriptor.colorAttachments[0].storeAction = .dontCare   // causes an issue in M1 Macs
@@ -274,12 +277,10 @@ extension PanadapterRenderer: MTKViewDelegate {
         encoder.endEncoding()
         
         // present the drawable to the screen
-        cmdBuffer.present(_metalView.currentDrawable!)
+        cmdBuffer.present(drawable)
         
         // push the command buffer to the GPU
         cmdBuffer.commit()
-        
-        self._isDrawing.signal()
     }
 }
 

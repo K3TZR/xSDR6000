@@ -97,6 +97,11 @@
 		9FFE511530E072F500185B35 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511430E072F500185B35 /* PreferencesView.swift */; };
 		9FFE511730E074D200185B35 /* RadioValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511630E074D200185B35 /* RadioValue.swift */; };
 		9FFE511930E074D900185B35 /* ButtonPopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511830E074D900185B35 /* ButtonPopover.swift */; };
+		9FFE511D30E15BF500185B35 /* PanadapterModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511C30E15BF500185B35 /* PanadapterModel.swift */; };
+		9FFE511F30E15CEA00185B35 /* PanadapterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511E30E15CEA00185B35 /* PanadapterView.swift */; };
+		9FFE512130E15CEB00185B35 /* MetalSpectrumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512030E15CEB00185B35 /* MetalSpectrumView.swift */; };
+		9FFE512330E15E5D00185B35 /* FlagOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512230E15E5D00185B35 /* FlagOverlay.swift */; };
+		9FFE512530E15F9200185B35 /* SpectrumInteractions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512430E15F9200185B35 /* SpectrumInteractions.swift */; };
 		ADF574EFEAFF488FB0628B03 /* RxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB49189643E94156B45E064C /* RxView.swift */; };
 		FDF876A926DF44BC83FBE7EC /* ProfilePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C036E4E09B44376AAEEB1DA /* ProfilePicker.swift */; };
 /* End PBXBuildFile section */
@@ -207,6 +212,11 @@
 		9FFE511430E072F500185B35 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
 		9FFE511630E074D200185B35 /* RadioValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioValue.swift; sourceTree = "<group>"; };
 		9FFE511830E074D900185B35 /* ButtonPopover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonPopover.swift; sourceTree = "<group>"; };
+		9FFE511C30E15BF500185B35 /* PanadapterModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanadapterModel.swift; sourceTree = "<group>"; };
+		9FFE511E30E15CEA00185B35 /* PanadapterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanadapterView.swift; sourceTree = "<group>"; };
+		9FFE512030E15CEB00185B35 /* MetalSpectrumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalSpectrumView.swift; sourceTree = "<group>"; };
+		9FFE512230E15E5D00185B35 /* FlagOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlagOverlay.swift; sourceTree = "<group>"; };
+		9FFE512430E15F9200185B35 /* SpectrumInteractions.swift */ = {isa = PBXFileReference; path = SpectrumInteractions.swift; sourceTree = "<group>"; };
 		CB49189643E94156B45E064C /* RxView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RxView.swift; sourceTree = "<group>"; };
 		E0B703737AEF4EE69F19325A /* LevelMeter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LevelMeter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -423,6 +433,10 @@
 				91E4786723B666EE004DA6A7 /* FrequencyLegendView.swift */,
 				91E4786823B666EE004DA6A7 /* PanadapterRenderer.swift */,
 				91E4786923B666EE004DA6A7 /* PanadapterShaders.metal */,
+				9FFE511C30E15BF500185B35 /* PanadapterModel.swift */,
+				9FFE511E30E15CEA00185B35 /* PanadapterView.swift */,
+				9FFE512030E15CEB00185B35 /* MetalSpectrumView.swift */,
+				9FFE512430E15F9200185B35 /* SpectrumInteractions.swift */,
 			);
 			path = Panadapter;
 			sourceTree = "<group>";
@@ -437,6 +451,7 @@
 				91E4786223B666EE004DA6A7 /* FlagDaxView.swift */,
 				91E4786323B666EE004DA6A7 /* FlagModeView.swift */,
 				91E4786423B666EE004DA6A7 /* FlagXritView.swift */,
+				9FFE512230E15E5D00185B35 /* FlagOverlay.swift */,
 			);
 			path = Flag;
 			sourceTree = "<group>";
@@ -641,6 +656,7 @@
 				91E478A723B666EE004DA6A7 /* MainWindowController.swift in Sources */,
 				91E478B623B666EE004DA6A7 /* WaterfallShaders.metal in Sources */,
 				91E478AC23B666EE004DA6A7 /* DaxIqView.swift in Sources */,
+				9FFE512530E15F9200185B35 /* SpectrumInteractions.swift in Sources */,
 				91E478D323B666EE004DA6A7 /* PanafallsViewController.swift in Sources */,
 				91E478D923B666EE004DA6A7 /* Keychain.swift in Sources */,
 				91E478CF23B666EE004DA6A7 /* PanadapterRenderer.swift in Sources */,
@@ -674,6 +690,7 @@
 				91E478CC23B666EE004DA6A7 /* DbLegendView.swift in Sources */,
 				91E4788B23B666EE004DA6A7 /* TPCircularBuffer+AudioBufferList.c in Sources */,
 				91E478A623B666EE004DA6A7 /* TXPrefsView.swift in Sources */,
+				9FFE512330E15E5D00185B35 /* FlagOverlay.swift in Sources */,
 				91534CB2244C9A3000F9895F /* RadioPickerView.swift in Sources */,
 				91E478D523B666EE004DA6A7 /* AppDelegate.swift in Sources */,
 				91E4789923B666EE004DA6A7 /* ParameterMonitor.swift in Sources */,
@@ -685,6 +702,7 @@
 				91E478BD23B666EE004DA6A7 /* PhoneView.swift in Sources */,
 				91E478AA23B666EE004DA6A7 /* DisplayView.swift in Sources */,
 				91E478A023B666EE004DA6A7 /* XvtrPrefsView.swift in Sources */,
+				9FFE512130E15CEB00185B35 /* MetalSpectrumView.swift in Sources */,
 				91E478B523B666EE004DA6A7 /* WaterfallViewController.swift in Sources */,
 				91E478A323B666EE004DA6A7 /* InfoPrefsView.swift in Sources */,
 				91E478BA23B666EE004DA6A7 /* EqView.swift in Sources */,
@@ -700,6 +718,8 @@
 				9FFE511730E074D200185B35 /* RadioValue.swift in Sources */,
 				91E478C823B666EE004DA6A7 /* RxControls.swift in Sources */,
 				91537D8A245CEEDC000BE1C8 /* LogViewerViewController.swift in Sources */,
+				9FFE511F30E15CEA00185B35 /* PanadapterView.swift in Sources */,
+				9FFE511D30E15BF500185B35 /* PanadapterModel.swift in Sources */,
 				91E4789323B666EE004DA6A7 /* LevelIndicator.swift in Sources */,
 				91E4789D23B666EE004DA6A7 /* GpsPrefsView.swift in Sources */,
 				91E478E423B666EE004DA6A7 /* HelpView.swift in Sources */,
