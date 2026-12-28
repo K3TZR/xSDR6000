@@ -12,6 +12,26 @@ struct Preference<Value> {
     }
 }
 
+extension UserDefaults {
+    /// Reads and writes property-list preferences using their declared types and fallbacks.
+    subscript<Value>(_ preference: Preference<Value>) -> Value {
+        get { object(forKey: preference.key) as? Value ?? preference.defaultValue }
+        set { set(newValue, forKey: preference.key) }
+    }
+
+    /// Clearing a saved radio or account removes the key from the persistent domain.
+    subscript(_ preference: Preference<String?>) -> String? {
+        get { string(forKey: preference.key) ?? preference.defaultValue }
+        set {
+            if let newValue {
+                set(newValue, forKey: preference.key)
+            } else {
+                removeObject(forKey: preference.key)
+            }
+        }
+    }
+}
+
 enum AppPreferences {
     static let cwxViewOpen = Preference("cwxViewOpen", false)
     static let clientId = Preference<String?>("clientId", nil)

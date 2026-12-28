@@ -1,5 +1,4 @@
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 @MainActor @Observable
@@ -7,7 +6,7 @@ final class SmartLinkModel: RadioPickerDelegate, WanManagerDelegate {
     @ObservationIgnored weak var session: RadioSessionModel?
     @ObservationIgnored weak var picker: RadioPickerModel?
 
-    private(set) var smartLinkEnabled = Defaults.smartLinkEnabled
+    private(set) var smartLinkEnabled = UserDefaults.standard[AppPreferences.smartLinkEnabled]
     private(set) var smartLinkIsLoggedIn = false
     private(set) var smartLinkUser: String?
     private(set) var smartLinkCall: String?
@@ -15,7 +14,7 @@ final class SmartLinkModel: RadioPickerDelegate, WanManagerDelegate {
 
     func setEnabled(_ enabled: Bool) {
         smartLinkEnabled = enabled
-        Defaults.smartLinkEnabled = enabled
+        UserDefaults.standard[AppPreferences.smartLinkEnabled] = enabled
         if enabled { smartLinkLogin() } else { smartLinkLogout() }
     }
 
@@ -54,13 +53,13 @@ final class SmartLinkModel: RadioPickerDelegate, WanManagerDelegate {
     }
 
     nonisolated var userEmail: String? {
-        get { Defaults.userEmail }
-        set { Defaults.userEmail = newValue }
+        get { UserDefaults.standard[AppPreferences.userEmail] }
+        set { UserDefaults.standard[AppPreferences.userEmail] = newValue }
     }
 
     nonisolated var smartLinkWasLoggedIn: Bool {
-        get { Defaults.smartLinkWasLoggedIn }
-        set { Defaults.smartLinkWasLoggedIn = newValue }
+        get { UserDefaults.standard[AppPreferences.smartLinkWasLoggedIn] }
+        set { UserDefaults.standard[AppPreferences.smartLinkWasLoggedIn] = newValue }
     }
 
     nonisolated func setLoggedIn(_ loggedIn: Bool) {

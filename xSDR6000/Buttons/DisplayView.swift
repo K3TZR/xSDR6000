@@ -74,7 +74,7 @@ final class DisplayModel {
     var fillBinding: Binding<Double> {
         Binding(get: { Double(self.fill.value) }, set: { value in
             self.fill.slider.wrappedValue = value
-            Defaults.spectrumFillLevel = Int(value.rounded())
+            UserDefaults.standard[AppPreferences.spectrumFillLevel] = Int(value.rounded())
         })
     }
 }

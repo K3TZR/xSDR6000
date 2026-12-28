@@ -1,6 +1,5 @@
 import Foundation
 import Observation
-import SwiftyUserDefaults
 import xLib6000
 
 @MainActor
@@ -42,7 +41,7 @@ final class RadioSessionModel: NSObject {
         NCtr.makeObserver(self, with: #selector(added), of: .radioHasBeenAdded)
         NCtr.makeObserver(self, with: #selector(removing), of: .radioWillBeRemoved)
         NCtr.makeObserver(self, with: #selector(ping), of: .tcpPingResponse)
-        if Defaults.defaultRadio != nil { findDefault() }
+        if UserDefaults.standard[AppPreferences.defaultRadio] != nil { findDefault() }
     }
 
     func toggleConnection() {
@@ -63,7 +62,7 @@ final class RadioSessionModel: NSObject {
 
     private func findDefault() {
         pending?.cancel()
-        guard let selection = Defaults.defaultRadio else { showPicker(); return }
+        guard let selection = UserDefaults.standard[AppPreferences.defaultRadio] else { showPicker(); return }
         pending = Task { [weak self] in
             for attempt in 0...4 {
                 guard !Task.isCancelled else { return }
@@ -188,7 +187,7 @@ final class RadioSessionModel: NSObject {
         guard let radio = note.object as? Radio else { return }
         // xLib clears its radio immediately after this notification returns.
         let id = ObjectIdentifier(radio)
-        if Api.sharedInstance.radio === radio, Defaults.macAudioActive {
+        if Api.sharedInstance.radio === radio, UserDefaults.standard[AppPreferences.macAudioActive] {
             AudioCoordinator.stopStream(on: radio)
         }
         radio.removeAllObjects()

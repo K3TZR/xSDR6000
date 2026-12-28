@@ -1,5 +1,4 @@
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 struct RadioToolbar: CustomizableToolbarContent {
@@ -157,8 +156,12 @@ final class RadioToolbarModel {
     var isConnected: Bool { controls != nil }
     var connectionTitle: String { isConnected ? "Disconnect" : "Connect" }
 
-    var sideViewOpen = Defaults.sideViewOpen { didSet { Defaults.sideViewOpen = sideViewOpen } }
-    var macAudioActive = Defaults.macAudioActive { didSet { Defaults.macAudioActive = macAudioActive } }
+    var sideViewOpen = UserDefaults.standard[AppPreferences.sideViewOpen] {
+        didSet { UserDefaults.standard[AppPreferences.sideViewOpen] = sideViewOpen }
+    }
+    var macAudioActive = UserDefaults.standard[AppPreferences.macAudioActive] {
+        didSet { UserDefaults.standard[AppPreferences.macAudioActive] = macAudioActive }
+    }
 
     func connect(_ radio: Radio) {
         guard controls?.radio !== radio else { return }
@@ -172,7 +175,7 @@ final class RadioToolbarModel {
 
     func setTnfsEnabled(_ enabled: Bool) {
         guard let controls else { return }
-        Defaults.tnfsEnabled = enabled
+        UserDefaults.standard[AppPreferences.tnfsEnabled] = enabled
         controls.tnfsEnabled.binding.wrappedValue = enabled
     }
 }

@@ -7,7 +7,6 @@
 //
 
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 // MARK: - RadioPicker delegate protocol
@@ -210,7 +209,7 @@ final class RadioPickerModel: NSObject {
     private weak var delegate: RadioPickerDelegate?
     @ObservationIgnored private var timeout: Task<Void, Never>?
     private(set) var rows: [Row] = []
-    private(set) var defaultID = Defaults.defaultRadio
+    private(set) var defaultID = UserDefaults.standard[AppPreferences.defaultRadio]
     var enabled: Bool { delegate?.smartLinkEnabled == true }
     var loggedIn: Bool { delegate?.smartLinkIsLoggedIn == true }
     var user: String? { enabled ? delegate?.smartLinkUser : nil }
@@ -264,7 +263,7 @@ final class RadioPickerModel: NSObject {
 
     func setDefault(_ id: String?) {
         guard id == nil || rows.contains(where: { $0.id == id }) else { return }
-        Defaults.defaultRadio = id
+        UserDefaults.standard[AppPreferences.defaultRadio] = id
         defaultID = id
     }
 

@@ -56,7 +56,7 @@ struct MetalSpectrumView: NSViewRepresentable {
             // Radio bins and shader constants use the full container size in points.
             renderer.setConstants(size: size)
         }
-        view.isPaused = !Defaults.panadapterEnabled
+        view.isPaused = !UserDefaults.standard[AppPreferences.panadapterEnabled]
     }
 
     static func dismantleNSView(_ view: MTKView, coordinator: Coordinator) {

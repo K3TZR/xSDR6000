@@ -8,7 +8,6 @@
 
 import Cocoa
 import xLib6000
-import SwiftyUserDefaults
 
 public final class RadioManager: NSObject {
     
@@ -45,9 +44,9 @@ public final class RadioManager: NSObject {
         _ = Discovery.sharedInstance
         
 
-        if Defaults.smartLinkEnabled {
+        if UserDefaults.standard[AppPreferences.smartLinkEnabled] {
             // only log in if we were logged in previously
-            if Defaults.smartLinkWasLoggedIn {
+            if UserDefaults.standard[AppPreferences.smartLinkWasLoggedIn] {
                 smartLinkLogin(showPicker: false)
             }
         }
@@ -69,13 +68,13 @@ public final class RadioManager: NSObject {
         _wanManager = manager
         
         // attempt a SmartLink login using existing credentials
-        if manager.smartLinkLogin(Defaults.userEmail) {
-            Defaults.smartLinkWasLoggedIn = true
+        if manager.smartLinkLogin(UserDefaults.standard[AppPreferences.userEmail]) {
+            UserDefaults.standard[AppPreferences.smartLinkWasLoggedIn] = true
             _delegate.setLoggedIn(true)
             if showPicker { _delegate.showRadioPicker() }
             
         } else {
-            _delegate.showLogin(.init(showPickerOnDismiss: showPicker || Defaults.defaultRadio != nil) { [weak manager] id, refresh in
+            _delegate.showLogin(.init(showPickerOnDismiss: showPicker || UserDefaults.standard[AppPreferences.defaultRadio] != nil) { [weak manager] id, refresh in
                 manager?.setTokens(idToken: id, refreshToken: refresh)
             })
         }
@@ -83,12 +82,12 @@ public final class RadioManager: NSObject {
     
     func smartLinkLogout() {
         // remember the current state
-        Defaults.smartLinkWasLoggedIn = false
+        UserDefaults.standard[AppPreferences.smartLinkWasLoggedIn] = false
         
-        //    if let email = Defaults.userEmail {
+        //    if let email = UserDefaults.standard[AppPreferences.userEmail] {
         //      // remove the Keychain entry
         //      Keychain.delete( AppDelegate.kAppName + ".oauth-token", account: email)
-        //      Defaults.userEmail = nil
+        //      UserDefaults.standard[AppPreferences.userEmail] = nil
         //    }
         Discovery.sharedInstance.removeSmartLinkRadios()
         
@@ -130,7 +129,7 @@ public final class RadioManager: NSObject {
     // MARK: - Private methods
     
     private func scheduleSupportingApps() {
-        Defaults.supportingApps.forEach({
+        UserDefaults.standard[AppPreferences.supportingApps].forEach({
             
             // if the app is enabled
             if $0[SupportingAppKeys.kEnabled] as? Bool ?? false {
@@ -166,11 +165,10 @@ public final class RadioManager: NSObject {
     /// - Returns:                a UUID
     ///
     private func clientId() -> String {
-        if Defaults.clientId == nil {
-            // none stored, create a new UUID
-            Defaults.clientId = UUID().uuidString
-        }
-        return Defaults.clientId!
+        if let id = UserDefaults.standard[AppPreferences.clientId] { return id }
+        let id = UUID().uuidString
+        UserDefaults.standard[AppPreferences.clientId] = id
+        return id
     }
     
     // ----------------------------------------------------------------------------

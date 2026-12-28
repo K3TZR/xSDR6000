@@ -1,5 +1,4 @@
 import SwiftUI
-import SwiftyUserDefaults
 import UniformTypeIdentifiers
 
 enum SupportingAppKeys {
@@ -108,8 +107,8 @@ private struct SupportingApp: Identifiable {
 
 @MainActor @Observable
 private final class InfoPrefsModel {
-    var apps = Defaults.supportingApps.map { SupportingApp($0) } {
-        didSet { Defaults.supportingApps = apps.map(\.dictionary) }
+    var apps = UserDefaults.standard[AppPreferences.supportingApps].map { SupportingApp($0) } {
+        didSet { UserDefaults.standard[AppPreferences.supportingApps] = apps.map(\.dictionary) }
     }
 
     func binding<Value>(_ app: SupportingApp, _ key: WritableKeyPath<SupportingApp, Value>) -> Binding<Value> {

@@ -44,7 +44,7 @@ final class WaterfallModel: NSObject {
         band = params.panadapter.band
         gradient = WaterfallGradient(index: params.waterfall.gradientIndex)
         background = Defaults.spectrumBackground
-        enabled = Defaults.waterfallEnabled
+        enabled = UserDefaults.standard[AppPreferences.waterfallEnabled]
         super.init()
     }
 
@@ -83,7 +83,7 @@ final class WaterfallModel: NSObject {
         case .background:
             background = Defaults.spectrumBackground
         case .enabled:
-            enabled = Defaults.waterfallEnabled
+            enabled = UserDefaults.standard[AppPreferences.waterfallEnabled]
         }
     }
 }

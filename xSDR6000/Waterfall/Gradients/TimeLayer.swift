@@ -7,7 +7,6 @@
 //
 
 import Cocoa
-import SwiftyUserDefaults
 import xLib6000
 
 public final class TimeLayer: CALayer, CALayerDelegate {
@@ -26,7 +25,7 @@ public final class TimeLayer: CALayer, CALayerDelegate {
     
     private weak var _waterfall               : Waterfall? { return radio!.waterfalls[panadapter!.waterfallId] }
     
-    private var _spacings                     = Defaults.timeLegendSpacings
+    private var _spacings                     = UserDefaults.standard[AppPreferences.timeLegendSpacings]
     
     // swiftlint:enable colon
     // ----------------------------------------------------------------------------
@@ -57,7 +56,7 @@ public final class TimeLayer: CALayer, CALayerDelegate {
     @objc private func legendSpacing(_ sender: NSMenuItem) {
         
         // set the Db Legend spacing
-        Defaults.timeLegendSpacing = String(sender.tag, radix: 10)
+        UserDefaults.standard[AppPreferences.timeLegendSpacing] = String(sender.tag, radix: 10)
         
         // redraw the db legend
         redraw()

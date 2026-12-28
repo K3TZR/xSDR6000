@@ -22,7 +22,7 @@ struct DbLegendView: View {
             maximum: model.maximumDbm,
             labelColor: Color(nsColor: Defaults.dbLegend),
             gridColor: Color(nsColor: Defaults.gridLine),
-            spacings: Defaults.dbLegendSpacings,
+            spacings: UserDefaults.standard[AppPreferences.dbLegendSpacings],
             adjustLevel: model.adjustLevel
         )
     }

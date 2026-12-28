@@ -1,5 +1,4 @@
 import SwiftUI
-import SwiftyUserDefaults
 
 @MainActor @Observable
 final class RadioPresentation {
@@ -36,7 +35,7 @@ final class RadioPresentation {
     private var choiceID: UUID?
 
     func showStartup() {
-        if Defaults.showStartupMessage { present(.startup) }
+        if UserDefaults.standard[AppPreferences.showStartupMessage] { present(.startup) }
     }
 
     func showLogin(_ login: Auth0Login) {
@@ -176,7 +175,7 @@ private struct StartupMessage: View {
                 Toggle("Don’t show this again", isOn: $suppress)
                 Spacer()
                 Button("OK") {
-                    Defaults.showStartupMessage = !suppress
+                    UserDefaults.standard[AppPreferences.showStartupMessage] = !suppress
                     close()
                 }
                 .keyboardShortcut(.defaultAction)

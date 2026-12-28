@@ -8,7 +8,6 @@
 
 import MetalKit
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 /// Displays a panadapter above its waterfall in a resizable split view.
@@ -73,7 +72,7 @@ private final class PanafallModels {
     }
 
     func start() {
-        panadapter.panadapter.fillLevel = Defaults.spectrumFillLevel
+        panadapter.panadapter.fillLevel = UserDefaults.standard[AppPreferences.spectrumFillLevel]
         panadapter.start()
         waterfall.start()
     }

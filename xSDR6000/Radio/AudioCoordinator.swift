@@ -1,5 +1,4 @@
 import Foundation
-import SwiftyUserDefaults
 import xLib6000
 
 @MainActor
@@ -57,13 +56,13 @@ final class AudioCoordinator: NSObject {
                 opus = stream
                 player = OpusPlayer()
                 stream.delegate = player
-            } else if let stream = stream as? RemoteRxAudioStream, Defaults.macAudioActive {
+            } else if let stream = stream as? RemoteRxAudioStream, UserDefaults.standard[AppPreferences.macAudioActive] {
                 detach()
                 remote = stream
                 player = OpusPlayer()
                 stream.delegate = player
             } else { return }
-            if Defaults.macAudioActive { player?.start() }
+            if UserDefaults.standard[AppPreferences.macAudioActive] { player?.start() }
         }
     }
 

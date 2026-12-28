@@ -8,7 +8,6 @@
 
 import Foundation
 import XCGLogger
-import SwiftyUserDefaults
 import xLib6000
 
 public class Logger: LogHandler {
