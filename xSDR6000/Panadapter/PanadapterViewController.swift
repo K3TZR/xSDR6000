@@ -17,13 +17,24 @@ import xLib6000
 
 final class PanadapterViewController: NSViewController {
     
-    private(set) var model: PanadapterModel!
+    let model: PanadapterModel
     private var flagOverlay: FlagOverlayHost?
     private var host: PanadapterHostingView?
 
+    init(model: PanadapterModel) {
+        self.model = model
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { nil }
+
+    override func loadView() {
+        view = NSView()
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        guard let model else { return }
         guard let device = MTLCreateSystemDefaultDevice() else {
             let alert = NSAlert()
             alert.alertStyle = .critical
@@ -43,15 +54,13 @@ final class PanadapterViewController: NSViewController {
         self.host = host
 
         NCtr.makeObserver(self, with: #selector(frameDidChange(_:)), of: NSView.frameDidChangeNotification.rawValue, object: view)
-        model.panadapter.xPixels = view.bounds.width
-        model.panadapter.yPixels = view.bounds.height
         model.panadapter.fillLevel = Defaults.spectrumFillLevel
         model.start { [weak self] in self?.removePanadapter() }
     }
 
     override func viewDidAppear() {
         super.viewDidAppear()
-        guard flagOverlay == nil, let parentView = parent?.view, let model else { return }
+        guard flagOverlay == nil, let parentView = parent?.view else { return }
         // The controls may extend past the spectrum into the waterfall.
         let overlay = FlagOverlayHost(rootView: FlagOverlay(model: model))
         overlay.sizingOptions = []
@@ -67,13 +76,8 @@ final class PanadapterViewController: NSViewController {
         flagOverlay = nil
     }
 
-    func configure(params: Params) {
-        model = PanadapterModel(params: params)
-    }
-
-    private func removePanadapter() {
+    func removePanadapter() {
         NCtr.default.removeObserver(self)
-        model.panadapter.delegate = nil
         host?.removeFromSuperview()
         host = nil
         flagOverlay?.removeFromSuperview()
@@ -81,6 +85,7 @@ final class PanadapterViewController: NSViewController {
     }
 
     @objc private func frameDidChange(_ note: Notification) {
+        guard view.frame.width > 0, view.frame.height > 0 else { return }
         model.panadapter.xPixels = view.frame.width
         model.panadapter.yPixels = view.frame.height
     }

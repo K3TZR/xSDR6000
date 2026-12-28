@@ -58,7 +58,7 @@ final class ButtonPopover: NSObject, NSPopoverDelegate {
     private let popover = NSPopover()
     private lazy var activity = ButtonActivity(popover)
 
-    func show<Content: View>(from button: NSButton, title: String, @ViewBuilder content: () -> Content) {
+    func show<Content: View>(from button: NSView, title: String, @ViewBuilder content: () -> Content) {
         if popover.isDetached {
             popover.contentViewController?.view.window?.makeKeyAndOrderFront(nil)
             return

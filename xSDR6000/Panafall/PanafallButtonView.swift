@@ -6,92 +6,157 @@
 //  Copyright © 2016 Douglas Adams. All rights reserved.
 //
 
-import Cocoa
-import SwiftyUserDefaults
+import SwiftUI
+import xLib6000
 
-// --------------------------------------------------------------------------------
-// MARK: - Panafall Button View class implementation
-// --------------------------------------------------------------------------------
+@MainActor
+final class PanafallPopovers {
+    let band = ButtonPopover()
+    let antenna = ButtonPopover()
+    let display = ButtonPopover()
+    let dax = ButtonPopover()
 
-final class PanafallButtonView: NSView {
-    
-    // swiftlint:disable colon
-    // ----------------------------------------------------------------------------
-    // MARK: - Private properties
-    
-    @IBOutlet private weak var buttonViewWidth  : NSLayoutConstraint!
-    
-    private var _buttonTracking                 : NSTrackingArea?
-    
-    private let _trackingOptions                = NSTrackingArea.Options.mouseEnteredAndExited.union(.activeInActiveApp)
-    private let kButtonViewWidth                : CGFloat = 75                // default button area width
-    
-    // swiftlint:enable colon
-    // ----------------------------------------------------------------------------
-    // MARK: - Overridden methods
-    
-    override func awakeFromNib() {
-        
-        // hide the Button area
-        buttonViewWidth.constant = 0
-        
-        // add a Tracking area
-        addTrackingArea()
+    func close() {
+        band.close()
+        antenna.close()
+        display.close()
+        dax.close()
     }
-    
-    deinit {
-        
-        // remove the Tracking area (if any)
-        removeTrackingArea()
+}
+
+struct PanafallButtonView: View {
+    static let width: CGFloat = 75
+    let params: Params
+    let popovers: PanafallPopovers
+    @State private var hovering = false
+
+    var body: some View {
+        ViewThatFits(in: .vertical) {
+            controls
+            ScrollView { controls }
+                .scrollIndicators(.hidden)
+        }
+        .opacity(hovering ? 1 : 0)
+        .allowsHitTesting(hovering)
+        .accessibilityHidden(!hovering)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .contentShape(Rectangle())
+        .onHover { hovering = $0 }
     }
-    
-    /// Mouse entered the Button area
-    ///
-    /// - Parameter theEvent:           mouse Event
-    ///
-    override func mouseEntered(with theEvent: NSEvent) {
-        
-        // make the Button View visible
-        buttonViewWidth.constant = kButtonViewWidth
+
+    private var controls: some View {
+        VStack(spacing: 10) {
+            PanafallActions(params: params, popovers: popovers)
+            Spacer(minLength: 0)
+            ZoomButtons(panadapter: params.panadapter)
+        }
+        .padding(.top, 10)
+        .padding(.bottom, 20)
     }
-    
-    /// Mouse exited the Button area
-    ///
-    /// - Parameter theEvent:           mouse Event
-    ///
-    override func mouseExited(with theEvent: NSEvent) {
-        
-        // make the Button View invisible
-        buttonViewWidth.constant = 0
+}
+
+private struct PanafallActions: View {
+    let params: Params
+    let popovers: PanafallPopovers
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Button {
+                popovers.close()
+                params.panadapter.remove()
+            } label: {
+                Image(systemName: "xmark").frame(width: 16, height: 16)
+            }
+            .buttonBorderShape(.circle)
+            .accessibilityLabel("Close panadapter")
+
+            Button("+RX") { params.radio.requestSlice(panadapter: params.panadapter) }
+            Button("+Tnf") {
+                let slice = params.radio.findActiveSlice(on: params.panadapter.id)
+                let frequency = slice.map { $0.frequency + ($0.filterHigh - $0.filterLow) / 2 }
+                params.radio.requestTnf(at: frequency ?? params.center)
+            }
+            PanelButton("Band", popover: popovers.band, title: "Band") {
+                BandButtonView(model: BandButtonModel(params.panadapter))
+            }
+            PanelButton("Ant", popover: popovers.antenna, title: "Antenna") {
+                AntennaView(model: AntennaModel(params))
+            }
+            PanelButton("Disp", popover: popovers.display, title: "Display") {
+                DisplayView(model: DisplayModel(params))
+            }
+            PanelButton("Dax", popover: popovers.dax, title: "DAX IQ") {
+                DaxIqView(model: DaxIqModel(params.panadapter))
+            }
+        }
+        .font(.body.bold())
+        .buttonStyle(.bordered)
     }
-    /// Respond to updateTrackingAreas calls (automaticly called by the view)
-    ///
-    override func updateTrackingAreas() {
-        super.updateTrackingAreas()
-        
-        removeTrackingArea()
-        addTrackingArea()
+}
+
+private struct ZoomButtons: View {
+    let panadapter: Panadapter
+
+    var body: some View {
+        Grid(horizontalSpacing: 10, verticalSpacing: 6) {
+            GridRow {
+                Button("S") { panadapter.segmentZoomEnabled.toggle() }
+                    .accessibilityLabel("Segment zoom")
+                Button("B") { panadapter.bandZoomEnabled.toggle() }
+                    .accessibilityLabel("Band zoom")
+            }
+            GridRow {
+                Button("+") { panadapter.bandwidth = max(panadapter.minBw, panadapter.bandwidth / 2) }
+                    .accessibilityLabel("Zoom in")
+                Button("-") { panadapter.bandwidth = min(panadapter.maxBw, panadapter.bandwidth * 2) }
+                    .accessibilityLabel("Zoom out")
+            }
+        }
+        .font(.system(size: 18, weight: .black))
+        .buttonStyle(.bordered)
+        .controlSize(.small)
     }
-    
-    // ----------------------------------------------------------------------------
-    // MARK: - Private methods
-    
-    /// Add a Tracking Area for the Button view
-    ///
-    private func addTrackingArea() {
-        
-        // create the tracking rectangle
-        let rect = NSRect(x: 0, y: 0, width: kButtonViewWidth, height: frame.height)
-        
-        // create & add the Button View Tracking Area
-        _buttonTracking = NSTrackingArea(rect: rect, options: _trackingOptions, owner: self, userInfo: ["Type": "button"])
-        addTrackingArea(_buttonTracking!)
+}
+
+private struct PanelButton<Content: View>: View {
+    let label: LocalizedStringKey
+    let popover: ButtonPopover
+    let title: String
+    let content: () -> Content
+    @State private var anchor = PopoverAnchor()
+
+    init(_ label: LocalizedStringKey, popover: ButtonPopover, title: String,
+         @ViewBuilder content: @escaping () -> Content) {
+        self.label = label
+        self.popover = popover
+        self.title = title
+        self.content = content
     }
-    /// Remove the Tracking Area (if any) for the Button view
-    ///
-    public func removeTrackingArea() {
-        
-        // remove the existing Button View Tracking Area (if any)
-        if _buttonTracking != nil { removeTrackingArea(_buttonTracking!) ; _buttonTracking = nil }
+
+    var body: some View {
+        Button(label) {
+            if let view = anchor.view {
+                popover.show(from: view, title: title, content: content)
+            }
+        }
+        .background { AnchorView(anchor: anchor).allowsHitTesting(false) }
     }
+}
+
+// Keep the positioning view in the hierarchy while the pointer moves into the popover.
+@MainActor
+private final class PopoverAnchor {
+    weak var view: NSView?
+}
+
+private struct AnchorView: NSViewRepresentable {
+    let anchor: PopoverAnchor
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        anchor.view = view
+        return view
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {}
 }

@@ -6,111 +6,44 @@
 //  Copyright © 2016 Douglas Adams. All rights reserved.
 //
 
-import Cocoa
-import xLib6000
-
-typealias LogFunction = (_ : String, _ : MessageLevel, _ : StaticString, _ : StaticString, _ : Int) -> Void
-
-// swiftlint:disable colon
-public struct Params {
-    var api         : Api
-    var log         : LogFunction
-    var radio       : Radio
-    var panadapter  : Panadapter
-    var waterfall   : Waterfall
-    var center      : Int { panadapter.center }
-    var bandwidth   : Int { panadapter.bandwidth }
-    var start       : Int { center - (bandwidth/2) }
-    var end         : Int { center + (bandwidth/2) }
-}
-// swiftlint:enable colon
+import SwiftUI
 
 final class PanafallsViewController: NSSplitViewController {
-    
-    // swiftlint:disable colon
-    // ----------------------------------------------------------------------------
-    // MARK: - Private properties
-    
-    private weak var _radio                   : Radio? { Api.sharedInstance.radio }
-    private let _log                          = Logger.sharedInstance.logMessage
-    private var _storyboard                   : NSStoryboard?
-    private var _api                          = Api.sharedInstance
-    
-    private let kPanafallStoryboard           = "Panafall"
-    private let kPanafallButtonIdentifier     = "Button"
-    
-    // swiftlint:enable colon
-    // ----------------------------------------------------------------------------
-    // MARK: - Overridden methods
-    
-    /// the View has loaded
-    ///
+    private let model = PanafallsModel()
+    private typealias Panel = NSHostingController<PanafallView>
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        // get the Storyboard containing a Panafall Button View Controller
-        _storyboard = NSStoryboard(name: kPanafallStoryboard, bundle: nil)
-        
-        // add notification subscriptions
-        addNotifications()
+        updateDisplays()
     }
 
-    // ----------------------------------------------------------------------------
-    // MARK: - Notification Methods
-    
-    /// Add subsciptions to Notifications
-    ///     (as of 10.11, subscriptions are automatically removed on deinit when using the Selector-based approach)
-    ///
-    private func addNotifications() {
-        NCtr.makeObserver(self, with: #selector(panadapterHasBeenAdded(_:)), of: .panadapterHasBeenAdded)
-        NCtr.makeObserver(self, with: #selector(waterfallHasBeenAdded(_:)), of: .waterfallHasBeenAdded)
-    }
-    
-    /// Process .panadapterHasBeenAdded Notification
-    ///
-    /// - Parameter note: a Notification instance
-    ///
-    @objc private func panadapterHasBeenAdded(_ note: Notification) {
-        // does the Notification contain a Panadapter?
-        if let panadapter = note.object as? Panadapter {
-            // In V3, check is it for this Client
-            if _radio!.version.isOldApi || _radio!.version.isNewApi && panadapter.clientHandle == _api.connectionHandle {
-                // log the event
-                _log("Panadapter added: id = \(panadapter.id.hex)", .info, #function, #file, #line)
-            }
+    private func updateDisplays() {
+        let displays = withObservationTracking {
+            model.displays
+        } onChange: { [weak self] in
+            DispatchQueue.main.async { self?.updateDisplays() }
         }
-    }
-    
-    /// Process .waterfallHasBeenAdded Notification
-    ///
-    /// - Parameter note: a Notification instance
-    ///
-    @objc private func waterfallHasBeenAdded(_ note: Notification) {
-        // does the Notification contain a Waterfall?
-        if let waterfall = note.object as? Waterfall {
-            // In V3, check is it for this Client
-            if  _radio!.version.isOldApi || _radio!.version.isNewApi && waterfall.clientHandle == _api.connectionHandle {
-                // log the event
-                _log("Waterfall added: id = \(waterfall.id.hex)", .info, #function, #file, #line)
-                
-                let panadapter = _api.radio!.panadapters[waterfall.panadapterId]!
-                
-                // interact with the UI
-                DispatchQueue.main.sync { [weak self] in
-                    // create a Panafall Button View Controller
-                    if let panafallButtonVc = _storyboard!.instantiateController(withIdentifier: kPanafallButtonIdentifier) as? PanafallButtonViewController {                        
-                        // pass needed parameters
-                        panafallButtonVc.configure(params: Params(api: _api,
-                                                                  log: _log,
-                                                                  radio: _radio!,
-                                                                  panadapter: panadapter,
-                                                                  waterfall: waterfall))
-                        
-                        self?.addSplitViewItem(NSSplitViewItem(viewController: panafallButtonVc))
-                        self?.splitView.adjustSubviews()
-                    }
-                }
-            }
+
+        // Leave unchanged split items in place to preserve their sizes and Metal history.
+        for item in splitViewItems {
+            guard let panel = item.viewController as? Panel,
+                  !displays.contains(where: panel.rootView.params.matches) else { continue }
+            removeSplitViewItem(item)
+        }
+        for (index, params) in displays.enumerated() {
+            if index < splitViewItems.count,
+               let panel = splitViewItems[index].viewController as? Panel,
+               panel.rootView.params.matches(params) { continue }
+            let panel = Panel(rootView: PanafallView(params: params))
+            panel.sizingOptions = []
+            // AppKit scales all initial heights proportionally. Start at the existing
+            // average so adding a display preserves the other panes' relative sizes.
+            let height = splitView.bounds.height / CGFloat(max(1, splitViewItems.count))
+            panel.view.setFrameSize(NSSize(width: splitView.bounds.width, height: height))
+            let item = NSSplitViewItem(viewController: panel)
+            item.minimumThickness = 2 * PanafallViewController.minimumPaneHeight + splitView.dividerThickness
+            item.canCollapse = false
+            insertSplitViewItem(item, at: index)
         }
     }
 }

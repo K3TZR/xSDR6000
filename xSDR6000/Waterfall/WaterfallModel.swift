@@ -7,7 +7,7 @@ import xLib6000
 @MainActor @Observable
 final class WaterfallModel: NSObject {
     private enum Change: Sendable {
-        case band, gradient, background, enabled, removed
+        case band, gradient, background, enabled
     }
 
     let params: Params
@@ -18,7 +18,6 @@ final class WaterfallModel: NSObject {
 
     @ObservationIgnored private var observations: [NSKeyValueObservation] = []
     @ObservationIgnored private var preferences: [DefaultsDisposable] = []
-    @ObservationIgnored private var onRemoval: (() -> Void)?
 
     init(params: Params) {
         self.params = params
@@ -29,11 +28,8 @@ final class WaterfallModel: NSObject {
         super.init()
     }
 
-    func start(onRemoval: @escaping () -> Void) {
-        guard self.onRemoval == nil else { return }
-        self.onRemoval = onRemoval
-        NCtr.makeObserver(self, with: #selector(waterfallRemoved), of: .waterfallWillBeRemoved,
-                          object: params.waterfall)
+    func start() {
+        guard observations.isEmpty else { return }
         observations = [
             params.panadapter.observe(\.band) { [weak self] _, _ in self?.enqueue(.band) },
             params.waterfall.observe(\.gradientIndex) { [weak self] _, _ in self?.enqueue(.gradient) }
@@ -49,14 +45,8 @@ final class WaterfallModel: NSObject {
     }
 
     func stop() {
-        onRemoval = nil
-        NCtr.default.removeObserver(self)
         observations.removeAll()
         preferences.removeAll()
-    }
-
-    @objc private nonisolated func waterfallRemoved(_ note: Notification) {
-        enqueue(.removed)
     }
 
     private nonisolated func enqueue(_ change: Change) {
@@ -64,7 +54,7 @@ final class WaterfallModel: NSObject {
     }
 
     private func refresh(_ change: Change) {
-        guard let onRemoval else { return }
+        guard !observations.isEmpty else { return }
         switch change {
         case .band:
             band = params.panadapter.band
@@ -74,10 +64,6 @@ final class WaterfallModel: NSObject {
             background = Defaults.spectrumBackground
         case .enabled:
             enabled = Defaults.waterfallEnabled
-        case .removed:
-            params.log("Waterfall will be removed: id = \(params.waterfall.id.hex)", .info, #function, #file, #line)
-            stop()
-            onRemoval()
         }
     }
 }

@@ -12,17 +12,20 @@ import SwiftUI
 final class WaterfallViewController: NSViewController {
     private var host: NSHostingView<WaterfallView>?
 
-    func configure(params: Params, panadapter: PanadapterModel) {
+    override func loadView() {
+        view = NSView()
+    }
+
+    func stop() {
         host?.rootView.model.stop()
         host?.removeFromSuperview()
         host = nil
+    }
+
+    func configure(params: Params, panadapter: PanadapterModel) {
         guard let device = MTLCreateSystemDefaultDevice() else { return }
         let model = WaterfallModel(params: params)
-        model.start { [weak self] in
-            self?.host?.removeFromSuperview()
-            self?.host = nil
-            self?.parent?.parent?.removeFromParent()
-        }
+        model.start()
 
         let content = WaterfallView(model: model, panadapter: panadapter, device: device)
         let host = NSHostingView(rootView: content)
