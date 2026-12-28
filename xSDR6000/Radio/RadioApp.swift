@@ -21,6 +21,22 @@ struct RadioApp: App {
         .defaultSize(width: 850, height: 300)
         .defaultLaunchBehavior(.suppressed)
 
+        WindowGroup("xMini", id: "MiniWindow", for: UUID.self) { $key in
+            MiniWindow(key: key, windows: delegate.radio.miniWindows)
+        }
+        .commandsRemoved()
+        .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(.disabled)
+        .windowLevel(.floating)
+        .windowResizability(.contentSize)
+
+        Settings {
+            PreferencesView()
+        }
+        .defaultSize(width: 800, height: 460)
+        .windowResizability(.contentMinSize)
+        .windowLevel(.floating)
+        .restorationBehavior(.disabled)
     }
 }
 
@@ -31,7 +47,7 @@ final class RadioWindowModel: RadioSessionPresenter {
     let layout = RadioLayout()
     private let audio = AudioCoordinator()
     private(set) var session: RadioSessionModel?
-    private(set) var miniWindows: MiniWindowCoordinator?
+    private(set) var miniWindows: MiniWindowModel?
     private weak var window: NSWindow?
 
     func attach(to window: NSWindow) {
@@ -39,7 +55,7 @@ final class RadioWindowModel: RadioSessionPresenter {
         self.window = window
         window.isRestorable = false
         window.setFrameAutosaveName("MainWindow")
-        miniWindows = MiniWindowCoordinator(window: window)
+        miniWindows = MiniWindowModel(window: window)
         guard session == nil else { return }
         NSColorPanel.setPickerMask(.wheelModeMask)
         Logger.sharedInstance.version = Version()
@@ -101,11 +117,11 @@ private struct RadioCommands: Commands {
     private var toolbar: RadioToolbarModel { model.toolbar }
 
     var body: some Commands {
-        CommandGroup(replacing: .appSettings) {
+        CommandGroup(before: .appSettings) {
             Button("Radio Selection") { model.session?.showPicker() }
                 .keyboardShortcut("r", modifiers: [.command, .shift])
-            Button("Settings…") { delegate.showPreferences(nil) }
-                .keyboardShortcut(",")
+        }
+        CommandGroup(after: .appSettings) {
             Button("Profiles") { delegate.showProfiles(nil) }
                 .keyboardShortcut("p", modifiers: [.command, .shift])
                 .disabled(!toolbar.isConnected)
@@ -132,7 +148,7 @@ private struct RadioCommands: Commands {
                 Button("Incr frequency") { model.stepFrequency(up: true) }.keyboardShortcut(.rightArrow)
                 Toggle("xMini", isOn: Binding(
                     get: { model.miniWindows?.isShowing == true },
-                    set: { _ in model.miniWindows?.toggle() }))
+                    set: { model.miniWindows?.setShowing($0, openWindow: openWindow) }))
                     .keyboardShortcut("m", modifiers: [.command, .shift])
             }
             .disabled(!toolbar.isConnected)

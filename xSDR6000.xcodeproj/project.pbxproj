@@ -39,7 +39,6 @@
 		91E4789F23B666EE004DA6A7 /* ColorsPrefsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782923B666EE004DA6A7 /* ColorsPrefsView.swift */; };
 		91E478A023B666EE004DA6A7 /* XvtrPrefsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782A23B666EE004DA6A7 /* XvtrPrefsView.swift */; };
 		91E478A123B666EE004DA6A7 /* FiltersPrefsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782B23B666EE004DA6A7 /* FiltersPrefsView.swift */; };
-		91E478A223B666EE004DA6A7 /* PreferencesWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782C23B666EE004DA6A7 /* PreferencesWindowController.swift */; };
 		91E478A323B666EE004DA6A7 /* InfoPrefsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782D23B666EE004DA6A7 /* InfoPrefsView.swift */; };
 		91E478A423B666EE004DA6A7 /* RadioPrefsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782E23B666EE004DA6A7 /* RadioPrefsView.swift */; };
 		91E478A523B666EE004DA6A7 /* NetworkPrefsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782F23B666EE004DA6A7 /* NetworkPrefsView.swift */; };
@@ -108,7 +107,7 @@
 		9FFE513730E29B1C00185B35 /* RadioToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE513630E29B1C00185B35 /* RadioToolbar.swift */; };
 		9FFE513930E29BEF00185B35 /* RadioSessionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE513830E29BEF00185B35 /* RadioSessionModel.swift */; };
 		9FFE513B30E29D2D00185B35 /* SmartLinkModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE513A30E29D2D00185B35 /* SmartLinkModel.swift */; };
-		9FFE513D30E29D4400185B35 /* MiniWindowCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE513C30E29D4400185B35 /* MiniWindowCoordinator.swift */; };
+		9FFE513D30E29D4400185B35 /* MiniWindowModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE513C30E29D4400185B35 /* MiniWindowModel.swift */; };
 		9FFE513F30E29D5E00185B35 /* AudioCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE513E30E29D5E00185B35 /* AudioCoordinator.swift */; };
 		9FFE514130E29DFF00185B35 /* RadioPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE514030E29DFF00185B35 /* RadioPresentation.swift */; };
 		ADF574EFEAFF488FB0628B03 /* RxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB49189643E94156B45E064C /* RxView.swift */; };
@@ -163,7 +162,6 @@
 		91E4782923B666EE004DA6A7 /* ColorsPrefsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ColorsPrefsView.swift; sourceTree = "<group>"; };
 		91E4782A23B666EE004DA6A7 /* XvtrPrefsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XvtrPrefsView.swift; sourceTree = "<group>"; };
 		91E4782B23B666EE004DA6A7 /* FiltersPrefsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FiltersPrefsView.swift; sourceTree = "<group>"; };
-		91E4782C23B666EE004DA6A7 /* PreferencesWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PreferencesWindowController.swift; sourceTree = "<group>"; };
 		91E4782D23B666EE004DA6A7 /* InfoPrefsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InfoPrefsView.swift; sourceTree = "<group>"; };
 		91E4782E23B666EE004DA6A7 /* RadioPrefsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RadioPrefsView.swift; sourceTree = "<group>"; };
 		91E4782F23B666EE004DA6A7 /* NetworkPrefsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkPrefsView.swift; sourceTree = "<group>"; };
@@ -232,7 +230,7 @@
 		9FFE513630E29B1C00185B35 /* RadioToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioToolbar.swift; sourceTree = "<group>"; };
 		9FFE513830E29BEF00185B35 /* RadioSessionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioSessionModel.swift; sourceTree = "<group>"; };
 		9FFE513A30E29D2D00185B35 /* SmartLinkModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartLinkModel.swift; sourceTree = "<group>"; };
-		9FFE513C30E29D4400185B35 /* MiniWindowCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniWindowCoordinator.swift; sourceTree = "<group>"; };
+		9FFE513C30E29D4400185B35 /* MiniWindowModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniWindowModel.swift; sourceTree = "<group>"; };
 		9FFE513E30E29D5E00185B35 /* AudioCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCoordinator.swift; sourceTree = "<group>"; };
 		9FFE514030E29DFF00185B35 /* RadioPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioPresentation.swift; sourceTree = "<group>"; };
 		CB49189643E94156B45E064C /* RxView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RxView.swift; sourceTree = "<group>"; };
@@ -259,7 +257,7 @@
 			isa = PBXGroup;
 			children = (
 				915B9A5A24BF9F2900BEC75B /* MiniView.swift */,
-				9FFE513C30E29D4400185B35 /* MiniWindowCoordinator.swift */,
+				9FFE513C30E29D4400185B35 /* MiniWindowModel.swift */,
 			);
 			path = Mini;
 			sourceTree = "<group>";
@@ -369,7 +367,6 @@
 				91E4782923B666EE004DA6A7 /* ColorsPrefsView.swift */,
 				91E4782A23B666EE004DA6A7 /* XvtrPrefsView.swift */,
 				91E4782B23B666EE004DA6A7 /* FiltersPrefsView.swift */,
-				91E4782C23B666EE004DA6A7 /* PreferencesWindowController.swift */,
 				91E4782D23B666EE004DA6A7 /* InfoPrefsView.swift */,
 				91E4782E23B666EE004DA6A7 /* RadioPrefsView.swift */,
 				91E4782F23B666EE004DA6A7 /* NetworkPrefsView.swift */,
@@ -706,7 +703,7 @@
 				91E4788A23B666EE004DA6A7 /* AudioHelper.swift in Sources */,
 				91E478C623B666EE004DA6A7 /* SliceFlag.swift in Sources */,
 				9FFE513130E2951C00185B35 /* PanafallsView.swift in Sources */,
-				9FFE513D30E29D4400185B35 /* MiniWindowCoordinator.swift in Sources */,
+				9FFE513D30E29D4400185B35 /* MiniWindowModel.swift in Sources */,
 				91E478BC23B666EE004DA6A7 /* TxView.swift in Sources */,
 				919F57DC24109324001956B0 /* Logger.swift in Sources */,
 				91E478B923B666EE004DA6A7 /* CWView.swift in Sources */,
@@ -744,7 +741,6 @@
 				91E478D623B666EE004DA6A7 /* ProfilesView.swift in Sources */,
 				91E478CA23B666EE004DA6A7 /* FlagModeView.swift in Sources */,
 				91E4789823B666EE004DA6A7 /* OpusPlayer.swift in Sources */,
-				91E478A223B666EE004DA6A7 /* PreferencesWindowController.swift in Sources */,
 				91E478E123B666EE004DA6A7 /* Auth0ViewController.swift in Sources */,
 				91E478A123B666EE004DA6A7 /* FiltersPrefsView.swift in Sources */,
 				9FFE511130E0692100185B35 /* LogViewerView.swift in Sources */,

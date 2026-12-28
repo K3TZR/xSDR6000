@@ -19,8 +19,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     radio.shutdown()
   }
 
-  private var preferencesWindowController: PreferencesWindowController?
-
   private var profilesWindowController: ProfilesWindowController?
 
   private var helpWindowController: HelpWindowController?
@@ -47,16 +45,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     profilesWindowController?.window?.makeKeyAndOrderFront(sender)
   }
 
-  @IBAction func showPreferences(_ sender: Any?) {
-    if preferencesWindowController == nil {
-      let controller = PreferencesWindowController()
-      controller.onClose = { [weak self] in self?.preferencesWindowController = nil }
-      preferencesWindowController = controller
-    }
-    preferencesWindowController?.showWindow(sender)
-    preferencesWindowController?.window?.deminiaturize(sender)
-    preferencesWindowController?.window?.makeKeyAndOrderFront(sender)
-  }
     
   // ----------------------------------------------------------------------------
   // MARK: - Internal methods

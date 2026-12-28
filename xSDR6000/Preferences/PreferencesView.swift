@@ -41,7 +41,7 @@ private enum PreferencesSection: String, CaseIterable, Identifiable {
 }
 
 struct PreferencesView: View {
-    let model: PreferencesModel
+    @State private var model = PreferencesModel()
     @State private var selection = PreferencesSection(rawValue: Defaults.preferencesTabId) ?? .radio
 
     var body: some View {
@@ -56,6 +56,14 @@ struct PreferencesView: View {
             detail
                 .padding(16)
                 .frame(minWidth: 600, maxWidth: .infinity, minHeight: 400, maxHeight: .infinity)
+        }
+        .frame(minWidth: 780, minHeight: 420)
+        .onAppear {
+            Logger.sharedInstance.logMessage("Preferences window opened", .debug, #function, #file, #line)
+        }
+        .onDisappear {
+            if NSColorPanel.shared.isVisible { NSColorPanel.shared.performClose(nil) }
+            Logger.sharedInstance.logMessage("Preferences window closed", .debug, #function, #file, #line)
         }
         .onChange(of: selection) { _, section in
             Defaults.preferencesTabId = section.rawValue
