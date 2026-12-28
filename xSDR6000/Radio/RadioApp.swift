@@ -11,9 +11,28 @@ struct RadioApp: App {
         }
         .defaultSize(width: 945, height: 300)
         .commands {
-            RadioCommands(delegate: delegate)
+            RadioCommands(model: delegate.radio)
             ToolbarCommands()
         }
+
+        Window("Profiles", id: "ProfilesWindow") {
+            ProfilesView()
+        }
+        .commandsRemoved()
+        .defaultSize(width: 480, height: 320)
+        .windowResizability(.contentMinSize)
+        .windowLevel(.floating)
+        .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(.disabled)
+
+        Window("xSDR6000 Help", id: "xSDR6000HelpWindow") {
+            HelpView()
+        }
+        .commandsRemoved()
+        .defaultSize(width: 720, height: 700)
+        .windowResizability(.contentMinSize)
+        .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(.disabled)
 
         Window("Log Viewer", id: "LogViewerWindow") {
             LogViewerWindow()
@@ -112,8 +131,7 @@ final class RadioWindowModel: RadioSessionPresenter {
 
 private struct RadioCommands: Commands {
     @Environment(\.openWindow) private var openWindow
-    let delegate: AppDelegate
-    private var model: RadioWindowModel { delegate.radio }
+    let model: RadioWindowModel
     private var toolbar: RadioToolbarModel { model.toolbar }
 
     var body: some Commands {
@@ -122,7 +140,7 @@ private struct RadioCommands: Commands {
                 .keyboardShortcut("r", modifiers: [.command, .shift])
         }
         CommandGroup(after: .appSettings) {
-            Button("Profiles") { delegate.showProfiles(nil) }
+            Button("Profiles") { openWindow(id: "ProfilesWindow") }
                 .keyboardShortcut("p", modifiers: [.command, .shift])
                 .disabled(!toolbar.isConnected)
             Button("Log Viewer") { openWindow(id: "LogViewerWindow") }
@@ -154,7 +172,7 @@ private struct RadioCommands: Commands {
             .disabled(!toolbar.isConnected)
         }
         CommandGroup(replacing: .help) {
-            Button("xSDR6000 Help") { delegate.showHelpManual(nil) }
+            Button("xSDR6000 Help") { openWindow(id: "xSDR6000HelpWindow") }
                 .keyboardShortcut("?")
         }
     }

@@ -2,44 +2,10 @@ import SwiftUI
 import SwiftyUserDefaults
 import xLib6000
 
-final class ProfilesWindowController: NSWindowController, NSWindowDelegate {
-    private let frameName = "ProfilesWindow"
-    var onClose: (() -> Void)?
-
-    init() {
-        let content = NSHostingController(rootView: ProfilesView(model: ProfilesModel()))
-        content.sizingOptions = []
-        let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 480, height: 320),
-            styleMask: [.titled, .closable, .miniaturizable, .resizable],
-            backing: .buffered, defer: false
-        )
-        super.init(window: window)
-        window.title = "Profiles"
-        window.isReleasedWhenClosed = false
-        window.isRestorable = false
-        window.level = .floating
-        window.contentViewController = content
-        window.contentMinSize = NSSize(width: 400, height: 270)
-        window.delegate = self
-        if !window.setFrameUsingName(frameName) { window.center() }
-        Logger.sharedInstance.logMessage("Profiles window opened", .debug, #function, #file, #line)
-    }
-
-    @available(*, unavailable)
-    required init?(coder: NSCoder) { nil }
-
-    func windowWillClose(_ notification: Notification) {
-        window?.saveFrame(usingName: frameName)
-        Logger.sharedInstance.logMessage("Profiles window closed", .debug, #function, #file, #line)
-        onClose?()
-    }
-}
-
 // MARK: - Profiles view
 
 struct ProfilesView: View {
-    @Bindable var model: ProfilesModel
+    @State private var model = ProfilesModel()
 
     var body: some View {
         VStack(spacing: 12) {
@@ -91,6 +57,15 @@ struct ProfilesView: View {
         }
         .padding(16)
         .frame(minWidth: 400, minHeight: 270)
+        .background(WindowAttachment { window in
+            window.setFrameAutosaveName("ProfilesWindow")
+        })
+        .onAppear {
+            Logger.sharedInstance.logMessage("Profiles window opened", .debug, #function, #file, #line)
+        }
+        .onDisappear {
+            Logger.sharedInstance.logMessage("Profiles window closed", .debug, #function, #file, #line)
+        }
     }
 }
 
