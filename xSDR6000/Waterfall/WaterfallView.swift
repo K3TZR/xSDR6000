@@ -1,5 +1,9 @@
+import AppKit
 import MetalKit
+import Observation
 import SwiftUI
+import SwiftyUserDefaults
+import xLib6000
 
 struct WaterfallView: View {
     let model: WaterfallModel
@@ -16,5 +20,70 @@ struct WaterfallView: View {
                 .modifier(SpectrumDoubleClick(model: panadapter, isWaterfall: true))
         }
         .clipped()
+    }
+}
+
+// Only display settings enter Observation. Waterfall frames go directly to Metal.
+@MainActor @Observable
+final class WaterfallModel: NSObject {
+    private enum Change: Sendable {
+        case band, gradient, background, enabled
+    }
+
+    let params: Params
+    private(set) var band: String
+    private(set) var gradient: WaterfallGradient
+    private(set) var background: NSColor
+    private(set) var enabled: Bool
+
+    @ObservationIgnored private var observations: [NSKeyValueObservation] = []
+    @ObservationIgnored private var preferences: [DefaultsDisposable] = []
+
+    init(params: Params) {
+        self.params = params
+        band = params.panadapter.band
+        gradient = WaterfallGradient(index: params.waterfall.gradientIndex)
+        background = Defaults.spectrumBackground
+        enabled = Defaults.waterfallEnabled
+        super.init()
+    }
+
+    func start() {
+        guard observations.isEmpty else { return }
+        observations = [
+            params.panadapter.observe(\.band) { [weak self] _, _ in self?.enqueue(.band) },
+            params.waterfall.observe(\.gradientIndex) { [weak self] _, _ in self?.enqueue(.gradient) }
+        ]
+        preferences = [
+            Defaults.observe(\.spectrumBackground, options: [.new]) { [weak self] _ in self?.enqueue(.background) },
+            Defaults.observe(\.waterfallEnabled, options: [.new]) { [weak self] _ in self?.enqueue(.enabled) }
+        ]
+        refresh(.band)
+        refresh(.gradient)
+        refresh(.background)
+        refresh(.enabled)
+    }
+
+    func stop() {
+        observations.removeAll()
+        preferences.removeAll()
+    }
+
+    private nonisolated func enqueue(_ change: Change) {
+        DispatchQueue.main.async { [weak self] in self?.refresh(change) }
+    }
+
+    private func refresh(_ change: Change) {
+        guard !observations.isEmpty else { return }
+        switch change {
+        case .band:
+            band = params.panadapter.band
+        case .gradient:
+            gradient = WaterfallGradient(index: params.waterfall.gradientIndex)
+        case .background:
+            background = Defaults.spectrumBackground
+        case .enabled:
+            enabled = Defaults.waterfallEnabled
+        }
     }
 }
