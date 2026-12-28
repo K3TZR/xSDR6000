@@ -1,10 +1,10 @@
 import Foundation
 import Observation
-import SwiftyUserDefaults
 import SwiftUI
 
 struct LogViewerView: View {
     @Bindable var model: LogViewerModel
+    @AppStorage(AppPreferences.logLevel.key) private var level: LogViewerModel.Level = .debug
     let load: () -> Void
     let save: () -> Void
 
@@ -19,7 +19,7 @@ struct LogViewerView: View {
                 Button("Save", action: save)
                     .disabled(model.loading || model.filtering || model.fileURL == nil)
                 Spacer()
-                Picker("Level", selection: $model.level) {
+                Picker("Level", selection: $level) {
                     ForEach(LogViewerModel.Level.allCases, id: \.self) { level in
                         Text(level.rawValue).tag(level)
                     }
@@ -34,6 +34,9 @@ struct LogViewerView: View {
                 TextField("Filter", text: $model.query)
                     .frame(minWidth: 110, maxWidth: 250)
             }
+        }
+        .onChange(of: level, initial: true) { _, value in
+            if model.level != value { model.level = value }
         }
         .padding(20)
         .frame(minWidth: 640, minHeight: 160)
@@ -83,11 +86,8 @@ final class LogViewerModel {
         case none = "None", prefix = "Prefix", contains = "Contains", excludes = "Excludes"
     }
 
-    var level = Level(rawValue: Defaults.logLevel) ?? .debug {
-        didSet {
-            Defaults.logLevel = level.rawValue
-            refresh()
-        }
+    var level = Level.debug {
+        didSet { refresh() }
     }
     var limit = Limit.none {
         didSet { refresh() }

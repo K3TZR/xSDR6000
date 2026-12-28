@@ -130,6 +130,7 @@ final class RadioWindowModel: RadioSessionPresenter {
 }
 
 private struct RadioCommands: Commands {
+    @AppStorage(AppPreferences.markersEnabled.key) private var markersEnabled = AppPreferences.markersEnabled.defaultValue
     @Environment(\.openWindow) private var openWindow
     let model: RadioWindowModel
     private var toolbar: RadioToolbarModel { model.toolbar }
@@ -155,7 +156,7 @@ private struct RadioCommands: Commands {
                 Toggle("Tnf On/Off", isOn: Binding(
                     get: { toolbar.controls?.tnfsEnabled.value ?? false }, set: toolbar.setTnfsEnabled))
                     .keyboardShortcut("t")
-                Toggle("Markers On/Off", isOn: Bindable(toolbar).markersEnabled)
+                Toggle("Markers On/Off", isOn: $markersEnabled)
                     .keyboardShortcut("m")
                 Toggle("Side View On/Off", isOn: Binding(
                     get: { toolbar.sideViewOpen }, set: model.setSidePreference))

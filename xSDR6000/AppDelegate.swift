@@ -13,7 +13,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
   nonisolated static let kAppName = "xSDR6000"
 
-  let radio = RadioWindowModel()
+  let radio: RadioWindowModel
+
+  override init() {
+    AppPreferences.registerDefaults()
+    radio = RadioWindowModel()
+    super.init()
+  }
 
   func applicationWillTerminate(_ notification: Notification) {
     radio.shutdown()

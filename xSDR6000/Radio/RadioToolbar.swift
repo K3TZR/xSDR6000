@@ -3,7 +3,9 @@ import SwiftyUserDefaults
 import xLib6000
 
 struct RadioToolbar: CustomizableToolbarContent {
-    @Bindable var model: RadioToolbarModel
+    let model: RadioToolbarModel
+    @AppStorage(AppPreferences.markersEnabled.key) private var markersEnabled = AppPreferences.markersEnabled.defaultValue
+    @AppStorage(AppPreferences.cwxViewOpen.key) private var cwxViewOpen = AppPreferences.cwxViewOpen.defaultValue
 
     var body: some CustomizableToolbarContent {
         ToolbarItem(id: "connect") {
@@ -26,7 +28,7 @@ struct RadioToolbar: CustomizableToolbarContent {
             .disabled(!model.isConnected)
         }
         ToolbarItem(id: "markersEnabled") {
-            Toggle("Mark", isOn: $model.markersEnabled)
+            Toggle("Mark", isOn: $markersEnabled)
                 .toggleStyle(.button)
                 .help("Markers On/Off")
                 .disabled(!model.isConnected)
@@ -91,7 +93,7 @@ struct RadioToolbar: CustomizableToolbarContent {
         }
         .defaultCustomization(.hidden)
         ToolbarItem(id: "cwxEnabled") {
-            Toggle("CWX", isOn: $model.cwxViewOpen)
+            Toggle("CWX", isOn: $cwxViewOpen)
                 .toggleStyle(.button)
                 .help("CWX On/Off")
                 .disabled(!model.isConnected)
@@ -155,10 +157,8 @@ final class RadioToolbarModel {
     var isConnected: Bool { controls != nil }
     var connectionTitle: String { isConnected ? "Disconnect" : "Connect" }
 
-    var markersEnabled = Defaults.markersEnabled { didSet { Defaults.markersEnabled = markersEnabled } }
     var sideViewOpen = Defaults.sideViewOpen { didSet { Defaults.sideViewOpen = sideViewOpen } }
     var macAudioActive = Defaults.macAudioActive { didSet { Defaults.macAudioActive = macAudioActive } }
-    var cwxViewOpen = Defaults.cwxViewOpen { didSet { Defaults.cwxViewOpen = cwxViewOpen } }
 
     func connect(_ radio: Radio) {
         guard controls?.radio !== radio else { return }

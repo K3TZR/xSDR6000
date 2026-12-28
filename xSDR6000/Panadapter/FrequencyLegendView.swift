@@ -12,6 +12,7 @@ import SwiftyUserDefaults
 import xLib6000
 
 struct FrequencyLegendView: View {
+    @AppStorage(AppPreferences.markersEnabled.key) private var markersEnabled = AppPreferences.markersEnabled.defaultValue
     static let stripHeight: CGFloat = 20
     let model: PanadapterModel
 
@@ -74,7 +75,7 @@ struct FrequencyLegendView: View {
             FrequencyLegend.Notch(frequency: $0.frequency, width: $0.width, depth: Int($0.depth), permanent: $0.permanent)
         }
         var bands: [FrequencyLegend.BandMark] = []
-        if Defaults.markersEnabled {
+        if markersEnabled {
             for segment in _segments where segment.enabled && segment.useMarkers && segment.end >= start && segment.start < end {
                 let color = _segmentColors[bands.count % _segmentColors.count]
                 bands.append(.init(start: segment.start, end: segment.end, startIsEdge: segment.startIsEdge,

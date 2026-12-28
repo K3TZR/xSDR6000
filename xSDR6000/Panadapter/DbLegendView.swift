@@ -20,7 +20,6 @@ struct DbLegendView: View {
         DbLegend(
             minimum: model.minimumDbm,
             maximum: model.maximumDbm,
-            spacing: CGFloat(Defaults.dbLegendSpacing),
             labelColor: Color(nsColor: Defaults.dbLegend),
             gridColor: Color(nsColor: Defaults.gridLine),
             spacings: Defaults.dbLegendSpacings,
@@ -32,7 +31,8 @@ struct DbLegendView: View {
 private struct DbLegend: View {
     let minimum: CGFloat
     let maximum: CGFloat
-    let spacing: CGFloat
+    @AppStorage(AppPreferences.dbLegendSpacing.key) private var dbLegendSpacing = AppPreferences.dbLegendSpacing.defaultValue
+    private var spacing: CGFloat { CGFloat(dbLegendSpacing) }
     let labelColor: Color
     let gridColor: Color
 
@@ -71,7 +71,7 @@ private struct DbLegend: View {
                     .contextMenu {
                         ForEach(spacings, id: \.self) { choice in
                             Button("\(choice) dBm") {
-                                Defaults.dbLegendSpacing = choice
+                                dbLegendSpacing = choice
                             }
                         }
                     }

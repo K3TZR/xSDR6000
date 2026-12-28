@@ -1,5 +1,4 @@
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 private enum PreferencesSection: String, CaseIterable, Identifiable {
@@ -42,7 +41,7 @@ private enum PreferencesSection: String, CaseIterable, Identifiable {
 
 struct PreferencesView: View {
     @State private var model = PreferencesModel()
-    @State private var selection = PreferencesSection(rawValue: Defaults.preferencesTabId) ?? .radio
+    @AppStorage(AppPreferences.preferencesTabId.key) private var selection: PreferencesSection = .radio
 
     var body: some View {
         NavigationSplitView {
@@ -65,8 +64,7 @@ struct PreferencesView: View {
             if NSColorPanel.shared.isVisible { NSColorPanel.shared.performClose(nil) }
             Logger.sharedInstance.logMessage("Preferences window closed", .debug, #function, #file, #line)
         }
-        .onChange(of: selection) { _, section in
-            Defaults.preferencesTabId = section.rawValue
+        .onChange(of: selection) { _, _ in
             if NSColorPanel.shared.isVisible { NSColorPanel.shared.performClose(nil) }
         }
     }

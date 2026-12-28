@@ -7,77 +7,9 @@
 //
 
 import Cocoa
-import SwiftyUserDefaults
 // import simd
 
 typealias NCtr = NotificationCenter
-
-extension NSColor: @retroactive DefaultsSerializable {}
-
-// swiftlint:disable opening_brace colon
-extension DefaultsKeys {    
-    // Radio level info
-    var cwxViewOpen              : DefaultsKey<Bool>           { .init("cwxViewOpen", defaultValue: false)}
-    var clientId                 : DefaultsKey<String?>        { .init("clientId")}
-    var defaultRadio             : DefaultsKey<String?>        { .init("defaultRadio")}
-    var eqRxSelected             : DefaultsKey<Bool>           { .init("eqRxSelected", defaultValue: false)}
-    var flagBorderEnabled        : DefaultsKey<Bool>           { .init("flagBorderEnabled", defaultValue: false)}
-    // var fullDuplexEnabled        : DefaultsKey<Bool>           { .init("fullDuplexEnabled", defaultValue: false)}
-    var logLevel                 : DefaultsKey<String>         { .init("logLevel", defaultValue: "Debug")}
-    // var lowBandwidthEnabled      : DefaultsKey<Bool>           { .init("lowBandwidthEnabled", defaultValue: false)}
-    var macAudioActive           : DefaultsKey<Bool>           { .init("macAudioActive", defaultValue: false)}
-    var markersEnabled           : DefaultsKey<Bool>           { .init("markersEnabled", defaultValue: false)}
-    var preferencesTabId         : DefaultsKey<String>         { .init("preferencesTabId", defaultValue: "radio")}
-    var profileType              : DefaultsKey<String>         { .init("profileType", defaultValue: "global")}
-    var quickMode0               : DefaultsKey<String>         { .init("quickMode0", defaultValue: "usb")}
-    var quickMode1               : DefaultsKey<String>         { .init("quickMode1", defaultValue: "lsb")}
-    var quickMode2               : DefaultsKey<String>         { .init("quickMode2", defaultValue: "cw")}
-    var quickMode3               : DefaultsKey<String>         { .init("quickMode3", defaultValue: "am")}
-    var sideViewOpen             : DefaultsKey<Bool>           { .init("sideViewOpen", defaultValue: false)}
-    var sideRxOpen               : DefaultsKey<Bool>           { .init("sideRxOpen", defaultValue: false)}
-    var sideTxOpen               : DefaultsKey<Bool>           { .init("sideTxOpen", defaultValue: false)}
-    var sidePcwOpen              : DefaultsKey<Bool>           { .init("sidePcwOpen", defaultValue: false)}
-    var sidePhneOpen             : DefaultsKey<Bool>           { .init("sidePhneOpen", defaultValue: false)}
-    var sideEqOpen               : DefaultsKey<Bool>           { .init("sideEqOpen", defaultValue: false)}
-    var smartLinkEnabled         : DefaultsKey<Bool>           { .init("smartLinkEnabled", defaultValue: true)}
-    // var smartLinkToken           : DefaultsKey<String?>        { .init("smartLinkToken")}
-    // var smartLinkTokenExpiry     : DefaultsKey<Date?>          { .init("smartLinkTokenExpiry")}
-    var smartLinkWasLoggedIn     : DefaultsKey<Bool>           { .init("smartLinkWasLoggedIn", defaultValue: false)}
-    var splitDistance            : DefaultsKey<Int>            { .init("splitDistance", defaultValue: 5_000)}
-    var supportingApps           : DefaultsKey<[[String:Any]]> { .init("supportingApps", defaultValue:[])}
-    var showStartupMessage       : DefaultsKey<Bool>           { .init("showStartupMessage", defaultValue: true)}
-    var tnfsEnabled              : DefaultsKey<Bool>           { .init("tnfsEnabled", defaultValue: false)}
-    var spectrumFillLevel        : DefaultsKey<Int>            { .init("spectrumFillLevel", defaultValue: 0)}
-    // var spectrumIsFilled         : DefaultsKey<Bool>           { .init("spectrumIsFilled", defaultValue: false)}
-    var userEmail                : DefaultsKey<String?>        { .init("userEmail")}
-    
-    // Colors common to all Panafalls
-    var dbLegend                 : DefaultsKey<NSColor>        { .init("dbLegend", defaultValue: NSColor(red: 0.0, green: 1.0, blue: 0.0, alpha: 1.0))}
-    var frequencyLegend          : DefaultsKey<NSColor>        { .init("frequencyLegend", defaultValue: NSColor(red: 0.0, green: 1.0, blue: 0.0, alpha: 1.0))}
-    var gridLine                 : DefaultsKey<NSColor>        { .init("gridLine", defaultValue: NSColor(red: 0.5, green: 0.5, blue: 0.5, alpha: 0.3))}
-    var marker                   : DefaultsKey<NSColor>        { .init("marker", defaultValue: NSColor(red: 1.0, green: 1.0, blue: 0.0, alpha: 1.0))}
-    var markerEdge               : DefaultsKey<NSColor>        { .init("markerEdge", defaultValue: NSColor(red: 1.0, green: 0.0, blue: 0.0, alpha: 0.2))}
-    var markerSegment            : DefaultsKey<NSColor>        { .init("markerSegment", defaultValue: NSColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.2))}
-    var sliceActive              : DefaultsKey<NSColor>        { .init("sliceActive", defaultValue: NSColor(red: 1.0, green: 0.0, blue: 0.0, alpha: 0.6))}
-    var sliceFilter              : DefaultsKey<NSColor>        { .init("sliceFilter", defaultValue: NSColor(red: 0.3, green: 0.3, blue: 0.3, alpha: 0.3))}
-    var sliceInactive            : DefaultsKey<NSColor>        { .init("sliceInactive", defaultValue: NSColor(red: 1.0, green: 1.0, blue: 0.0, alpha: 0.6))}
-    var spectrum                 : DefaultsKey<NSColor>        { .init("spectrum", defaultValue: NSColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0))}
-    var spectrumBackground       : DefaultsKey<NSColor>        { .init("spectrumBackground", defaultValue: NSColor(red: 0.0, green: 0.0, blue: 0.0, alpha: 1.0))}
-    // var spectrumFill             : DefaultsKey<NSColor>        { .init("spectrumFill", defaultValue: NSColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.2))}
-    var tnfActive                : DefaultsKey<NSColor>        { .init("tnfActive", defaultValue: NSColor(red: 0.0, green: 0.5, blue: 0.0, alpha: 0.2))}
-    var tnfInactive              : DefaultsKey<NSColor>        { .init("tnfInactive", defaultValue: NSColor(red: 0.5, green: 0.5, blue: 0.5, alpha: 0.2))}
-    
-    // Settings common to all Panafalls
-    var dbLegendSpacing          : DefaultsKey<String>         { .init("dbLegendSpacing", defaultValue: "10")}
-    var dbLegendSpacings         : DefaultsKey<[String]>       { .init("dbLegendSpacings", defaultValue: ["5", "10", "15", "20"])}
-    var timeLegendSpacing        : DefaultsKey<String>         { .init("timeLegendSpacing", defaultValue: "5")}
-    var timeLegendSpacings       : DefaultsKey<[String]>       { .init("timeLegendSpacings", defaultValue: ["5", "10", "20", "30", "60"])}
-    
-    // debug settings
-    var panadapterEnabled        : DefaultsKey<Bool>           { .init("panadapterEnabled", defaultValue: true)}
-    var waterfallEnabled         : DefaultsKey<Bool>           { .init("waterfallEnabled", defaultValue: true)}
-    // swiftlint:enable opening_brace colon
-}
 
 /*
 extension Bool {

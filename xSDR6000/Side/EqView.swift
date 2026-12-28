@@ -7,11 +7,11 @@
 //
 
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 struct EqView: View {
     let model: EqModel
+    @AppStorage(AppPreferences.eqRxSelected.key) private var receive = AppPreferences.eqRxSelected.defaultValue
 
     var body: some View {
         VStack(spacing: 0) {
@@ -22,8 +22,8 @@ struct EqView: View {
                     Text("+10dB")
                     Spacer()
                     Toggle("ON", isOn: Binding(get: { model.enabled }, set: model.setEnabled))
-                    Toggle("RX", isOn: Binding(get: { model.receive }, set: { _ in model.select(receive: true) }))
-                    Toggle("TX", isOn: Binding(get: { !model.receive }, set: { _ in model.select(receive: false) }))
+                    Toggle("RX", isOn: Binding(get: { receive }, set: { _ in receive = true }))
+                    Toggle("TX", isOn: Binding(get: { !receive }, set: { _ in receive = false }))
                     Spacer()
                     Text("-10dB")
                 }
@@ -50,6 +50,9 @@ struct EqView: View {
         .font(.system(size: 12))
         .controlSize(.small)
         .disabled(!model.connected)
+        .onChange(of: receive, initial: true) { _, value in
+            model.select(receive: value)
+        }
     }
 }
 
@@ -94,7 +97,7 @@ final class EqModel {
     private var selected: Equalizer? { receive ? rx : tx }
     @ObservationIgnored private var observations = [NSKeyValueObservation]()
 
-    private(set) var receive = Defaults.eqRxSelected
+    private var receive = AppPreferences.eqRxSelected.defaultValue
     private(set) var enabled = false
     private(set) var levels = [String: Int]()
     var connected: Bool { rx != nil && tx != nil }
@@ -108,7 +111,6 @@ final class EqModel {
     func select(receive: Bool) {
         guard self.receive != receive else { return }
         self.receive = receive
-        Defaults.eqRxSelected = receive
         observeSelection()
     }
 

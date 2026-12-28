@@ -104,6 +104,7 @@
 		9FFE513B30E29D2D00185B35 /* SmartLinkModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE513A30E29D2D00185B35 /* SmartLinkModel.swift */; };
 		9FFE513F30E29D5E00185B35 /* AudioCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE513E30E29D5E00185B35 /* AudioCoordinator.swift */; };
 		9FFE514130E29DFF00185B35 /* RadioPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE514030E29DFF00185B35 /* RadioPresentation.swift */; };
+		9FFE514330E31DA700185B35 /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE514230E31DA700185B35 /* AppPreferences.swift */; };
 		ADF574EFEAFF488FB0628B03 /* RxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB49189643E94156B45E064C /* RxView.swift */; };
 		FDF876A926DF44BC83FBE7EC /* ProfilePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C036E4E09B44376AAEEB1DA /* ProfilePicker.swift */; };
 /* End PBXBuildFile section */
@@ -221,6 +222,7 @@
 		9FFE513A30E29D2D00185B35 /* SmartLinkModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartLinkModel.swift; sourceTree = "<group>"; };
 		9FFE513E30E29D5E00185B35 /* AudioCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCoordinator.swift; sourceTree = "<group>"; };
 		9FFE514030E29DFF00185B35 /* RadioPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioPresentation.swift; sourceTree = "<group>"; };
+		9FFE514230E31DA700185B35 /* AppPreferences.swift */ = {isa = PBXFileReference; path = AppPreferences.swift; sourceTree = "<group>"; };
 		CB49189643E94156B45E064C /* RxView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RxView.swift; sourceTree = "<group>"; };
 		E0B703737AEF4EE69F19325A /* LevelMeter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LevelMeter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -311,6 +313,7 @@
 				91537D89245CEEDC000BE1C8 /* LogViewerWindow.swift */,
 				9FFE511030E0692100185B35 /* LogViewerView.swift */,
 				9FFE511630E074D200185B35 /* RadioValue.swift */,
+				9FFE514230E31DA700185B35 /* AppPreferences.swift */,
 			);
 			path = Misc;
 			sourceTree = "<group>";
@@ -683,6 +686,7 @@
 				91E478CE23B666EE004DA6A7 /* FrequencyLegendView.swift in Sources */,
 				9FFE512730E1610B00185B35 /* WaterfallGradient.swift in Sources */,
 				91E478BD23B666EE004DA6A7 /* PhoneView.swift in Sources */,
+				9FFE514330E31DA700185B35 /* AppPreferences.swift in Sources */,
 				91E478AA23B666EE004DA6A7 /* DisplayView.swift in Sources */,
 				9FFE513330E2985D00185B35 /* RadioView.swift in Sources */,
 				91E478A023B666EE004DA6A7 /* XvtrPrefsView.swift in Sources */,

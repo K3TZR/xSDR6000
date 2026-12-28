@@ -2,7 +2,8 @@ import SwiftUI
 import xLib6000
 
 struct FlagXritView: View {
-    @Bindable var model: RxModel
+    @AppStorage(AppPreferences.splitDistance.key) private var splitDistance = AppPreferences.splitDistance.defaultValue
+    let model: RxModel
     let compact: Bool
     @State private var splitStep = false
 
@@ -13,14 +14,14 @@ struct FlagXritView: View {
             HStack {
                 Button(splitStep ? "Split step" : "Tuning step") { splitStep.toggle() }
                     .help("Toggle tuning and split step (Option)")
-                offset("Hz", splitStep ? $model.splitDistance : model.binding(\.step, \.step))
+                offset("Hz", splitStep ? $splitDistance : model.binding(\.step, \.step))
             }
             .onModifierKeysChanged(mask: .option) { old, new in
                 if !old.contains(.option), new.contains(.option) { splitStep.toggle() }
             }
         } else {
             offset("Step", model.binding(\.step, \.step))
-            offset("Split", $model.splitDistance)
+            offset("Split", $splitDistance)
         }
     }
 

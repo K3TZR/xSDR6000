@@ -1,15 +1,22 @@
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 // MARK: - Profiles view
 
 struct ProfilesView: View {
     @State private var model = ProfilesModel()
+    @AppStorage(AppPreferences.profileType.key) private var profileType = AppPreferences.profileType.defaultValue
+
+    private var selectedGroup: Profile.Group {
+        Profile.Group(rawValue: profileType.lowercased()) ?? .global
+    }
 
     var body: some View {
         VStack(spacing: 12) {
-            Picker("Profile type", selection: $model.group) {
+            Picker("Profile type", selection: Binding(
+                get: { selectedGroup },
+                set: { profileType = $0.rawValue }
+            )) {
                 Text("Global").tag(Profile.Group.global)
                 Text("Transmit").tag(Profile.Group.tx)
                 Text("Microphone").tag(Profile.Group.mic)
@@ -60,6 +67,9 @@ struct ProfilesView: View {
         .background(WindowAttachment { window in
             window.setFrameAutosaveName("ProfilesWindow")
         })
+        .onChange(of: selectedGroup, initial: true) { _, group in
+            model.group = group
+        }
         .onAppear {
             Logger.sharedInstance.logMessage("Profiles window opened", .debug, #function, #file, #line)
         }
@@ -87,10 +97,9 @@ final class ProfilesModel: NSObject {
         }
     }
 
-    var group = Profile.Group(rawValue: Defaults.profileType.lowercased()) ?? .global {
+    var group: Profile.Group = .global {
         didSet {
             guard oldValue != group else { return }
-            Defaults.profileType = group.rawValue
             connect(Api.sharedInstance.radio?.profiles[group.rawValue])
         }
     }

@@ -87,10 +87,8 @@ final class PanadapterModel: NSObject {
         preferences = [
             Defaults.observe(\.dbLegend, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
             Defaults.observe(\.marker, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.dbLegendSpacing, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
             Defaults.observe(\.frequencyLegend, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
             Defaults.observe(\.sliceActive, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.markersEnabled, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
             Defaults.observe(\.markerSegment, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
             Defaults.observe(\.markerEdge, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
             Defaults.observe(\.sliceFilter, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },

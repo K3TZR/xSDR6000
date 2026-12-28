@@ -1,8 +1,8 @@
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 struct RxView: View {
+    @AppStorage(AppPreferences.splitDistance.key) private var splitDistance = AppPreferences.splitDistance.defaultValue
     let model: RxModel
     let signal: MeterReading
     @State private var section: String?
@@ -41,7 +41,7 @@ struct RxView: View {
                     Toggle("ANF", isOn: model.binding(\.anfEnabled, \.anfEnabled))
                         .disabled(!["USB", "LSB"].contains(model.mode))
                 }
-                Button(model.split.splitID == nil ? "Split" : "End Split") { model.toggleSplit() }
+                Button(model.split.splitID == nil ? "Split" : "End Split") { model.toggleSplit(distance: splitDistance) }
                     .disabled(model.split.requestingSplit)
             }
             HStack(spacing: 4) {
@@ -110,11 +110,6 @@ final class RxModel {
     private let radio: Radio
     @ObservationIgnored private var observations = [NSKeyValueObservation]()
     let split: ReceiverSplit
-    var splitDistance = Defaults.splitDistance {
-        didSet {
-            if Defaults.splitDistance != splitDistance { Defaults.splitDistance = splitDistance }
-        }
-    }
     private(set) var frequency: Int = 0
     private(set) var filterLow: Int = 0
     private(set) var filterHigh: Int = 0
@@ -227,8 +222,8 @@ final class RxModel {
         if let center { pan?.center = center + next - previous }
     }
 
-    func toggleSplit() {
-        split.toggle(radio: radio, slice: slice, distance: splitDistance)
+    func toggleSplit(distance: Int) {
+        split.toggle(radio: radio, slice: slice, distance: distance)
     }
 }
 

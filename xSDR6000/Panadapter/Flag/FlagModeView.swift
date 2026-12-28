@@ -1,10 +1,13 @@
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 struct FlagModeView: View {
     let model: RxModel
     let compact: Bool
+    @AppStorage(AppPreferences.quickMode0.key) private var quickMode0 = AppPreferences.quickMode0.defaultValue
+    @AppStorage(AppPreferences.quickMode1.key) private var quickMode1 = AppPreferences.quickMode1.defaultValue
+    @AppStorage(AppPreferences.quickMode2.key) private var quickMode2 = AppPreferences.quickMode2.defaultValue
+    @AppStorage(AppPreferences.quickMode3.key) private var quickMode3 = AppPreferences.quickMode3.defaultValue
 
     var body: some View {
         ProfilePicker(title: "Mode", choices: model.modeList, selection: model.binding(\.mode, \.mode))
@@ -23,7 +26,7 @@ struct FlagModeView: View {
     }
 
     private var quickModes: [String] {
-        let choices = [Defaults.quickMode0, Defaults.quickMode1, Defaults.quickMode2, Defaults.quickMode3]
+        let choices = [quickMode0, quickMode1, quickMode2, quickMode3]
         var seen = Set<String>()
         return choices.map { $0.uppercased() }.filter { model.modeList.contains($0) && seen.insert($0).inserted }
     }

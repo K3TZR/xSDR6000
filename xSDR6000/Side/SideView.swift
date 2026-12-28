@@ -1,20 +1,24 @@
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 // MARK: - Side view
 
 struct SideView: View {
-    @Bindable var model: SideModel
+    let model: SideModel
+    @AppStorage(AppPreferences.sideRxOpen.key) private var rxOpen = AppPreferences.sideRxOpen.defaultValue
+    @AppStorage(AppPreferences.sideTxOpen.key) private var txOpen = AppPreferences.sideTxOpen.defaultValue
+    @AppStorage(AppPreferences.sidePcwOpen.key) private var pcwOpen = AppPreferences.sidePcwOpen.defaultValue
+    @AppStorage(AppPreferences.sidePhneOpen.key) private var phoneOpen = AppPreferences.sidePhneOpen.defaultValue
+    @AppStorage(AppPreferences.sideEqOpen.key) private var eqOpen = AppPreferences.sideEqOpen.defaultValue
 
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 4) {
-                Toggle("RX", isOn: $model.rxOpen)
-                Toggle("TX", isOn: $model.txOpen)
-                Toggle("P/CW", isOn: $model.pcwOpen)
-                Toggle("PHNE", isOn: $model.phoneOpen)
-                Toggle("EQ", isOn: $model.eqOpen)
+                Toggle("RX", isOn: $rxOpen)
+                Toggle("TX", isOn: $txOpen)
+                Toggle("P/CW", isOn: $pcwOpen)
+                Toggle("PHNE", isOn: $phoneOpen)
+                Toggle("EQ", isOn: $eqOpen)
             }
             .toggleStyle(.button)
             .controlSize(.small)
@@ -23,17 +27,17 @@ struct SideView: View {
 
             ScrollView {
                 VStack(spacing: 0) {
-                    if model.rxOpen, let rx = model.rx {
+                    if rxOpen, let rx = model.rx {
                         RxView(model: rx, signal: model.meters.signal)
                             .id(ObjectIdentifier(rx))
                     }
-                    if model.txOpen {
+                    if txOpen {
                         Divider()
                         LevelMeter(.power, model.meters.power)
                         LevelMeter(.swr, model.meters.swr)
                         TxView(model: model.tx).frame(minHeight: 121)
                     }
-                    if model.pcwOpen, let rx = model.rx {
+                    if pcwOpen, let rx = model.rx {
                         Divider()
                         if rx.mode == "CW" {
                             LevelMeter(.alc, model.meters.alc)
@@ -44,10 +48,10 @@ struct SideView: View {
                             PCWView(model: model.pcw).frame(minHeight: 146)
                         }
                     }
-                    if model.phoneOpen {
+                    if phoneOpen {
                         PhoneView(model: model.phone).frame(minHeight: 210)
                     }
-                    if model.eqOpen {
+                    if eqOpen {
                         EqView(model: model.eq).frame(minHeight: 210)
                     }
                 }
@@ -62,12 +66,6 @@ struct SideView: View {
 
 @MainActor @Observable
 final class SideModel: NSObject {
-    var rxOpen = Defaults.sideRxOpen { didSet { Defaults.sideRxOpen = rxOpen } }
-    var txOpen = Defaults.sideTxOpen { didSet { Defaults.sideTxOpen = txOpen } }
-    var pcwOpen = Defaults.sidePcwOpen { didSet { Defaults.sidePcwOpen = pcwOpen } }
-    var phoneOpen = Defaults.sidePhneOpen { didSet { Defaults.sidePhneOpen = phoneOpen } }
-    var eqOpen = Defaults.sideEqOpen { didSet { Defaults.sideEqOpen = eqOpen } }
-
     let tx = TxModel()
     let cw = CWModel()
     let pcw = PCWModel()

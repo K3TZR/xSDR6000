@@ -1,5 +1,4 @@
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 // Each slice owns its receiver bindings and meter independently of layout changes.
@@ -9,7 +8,6 @@ final class SliceFlagModel: NSObject {
     let signal = MeterReading(-127)
     let state: FlagState
     private var activeObservation: NSKeyValueObservation?
-    private var defaultsObservation: DefaultsDisposable?
 
     init(slice: xLib6000.Slice, radio: Radio, state: FlagState? = nil) {
         let receiver = RxModel(slice: slice, radio: radio, split: ReceiverSplit())
@@ -20,9 +18,6 @@ final class SliceFlagModel: NSObject {
             if change.oldValue == false, change.newValue == true {
                 NCtr.post(.sliceBecameActive, object: slice)
             }
-        }
-        defaultsObservation = Defaults.observe(\.splitDistance, options: [.new]) { [weak receiver] _ in
-            DispatchQueue.main.async { receiver?.splitDistance = Defaults.splitDistance }
         }
         NCtr.makeObserver(self, with: #selector(meterChanged), of: .sliceMeterUpdated)
         NCtr.makeObserver(self, with: #selector(sliceRemoved), of: .sliceWillBeRemoved)
@@ -60,6 +55,8 @@ final class FlagState {
 }
 
 struct SliceFlag: View {
+    @AppStorage(AppPreferences.splitDistance.key) private var splitDistance = AppPreferences.splitDistance.defaultValue
+    @AppStorage(AppPreferences.flagBorderEnabled.key) private var flagBorderEnabled = AppPreferences.flagBorderEnabled.defaultValue
     let flag: SliceFlagModel
     let canCollapse: Bool
     let isSplit: Bool
@@ -75,7 +72,7 @@ struct SliceFlag: View {
                 }
                 VStack(spacing: 0) {
                     HStack(spacing: 8) {
-                        Button("SPLIT") { model.toggleSplit() }
+                        Button("SPLIT") { model.toggleSplit(distance: splitDistance) }
                             .foregroundStyle(model.split.splitID == nil ? Color.secondary : .red)
                             .disabled(isSplit || model.split.requestingSplit)
                         Button("TX") {
@@ -131,7 +128,7 @@ struct SliceFlag: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.black)
         .overlay {
-            if Defaults.flagBorderEnabled {
+            if flagBorderEnabled {
                 Rectangle().strokeBorder(.gray, lineWidth: 0.5).allowsHitTesting(false)
             }
         }
