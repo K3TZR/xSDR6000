@@ -4,7 +4,7 @@ import xLib6000
 struct FlagOverlay: View {
     let model: PanadapterModel
 
-    struct Placement: Identifiable {
+    private struct Placement: Identifiable {
         let flag: SliceFlagModel
         let frame: CGRect
         let isSplit: Bool
@@ -16,14 +16,14 @@ struct FlagOverlay: View {
             ForEach(placements(in: geometry.size)) { placement in
                 SliceFlag(flag: placement.flag, canCollapse: true, isSplit: placement.isSplit)
                     .frame(width: placement.frame.width, height: placement.frame.height)
+                    .contentShape(Rectangle())
                     .position(x: placement.frame.midX, y: placement.frame.midY)
             }
         }
         .clipped()
     }
 
-    // Use the same rectangles for SwiftUI placement and AppKit event routing.
-    func placements(in size: CGSize) -> [Placement] {
+    private func placements(in size: CGSize) -> [Placement] {
         let range = model.range
         guard range.end > range.start, size.width > 0 else { return [] }
         let scale = size.width / CGFloat(range.end - range.start)
@@ -63,15 +63,5 @@ struct FlagOverlay: View {
             result.append(Placement(flag: flag, frame: frame, isSplit: splitIDs.contains(flag.receiver.slice.id)))
         }
         return result
-    }
-}
-
-final class FlagOverlayHost: NSHostingView<FlagOverlay> {
-    override func hitTest(_ point: NSPoint) -> NSView? {
-        var local = convert(point, from: superview)
-        if !isFlipped { local.y = bounds.height - local.y }
-        guard bounds.contains(local),
-              rootView.placements(in: bounds.size).contains(where: { $0.frame.contains(local) }) else { return nil }
-        return super.hitTest(point)
     }
 }

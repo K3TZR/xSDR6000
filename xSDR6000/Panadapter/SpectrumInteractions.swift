@@ -8,6 +8,26 @@ extension PanadapterRange {
     }
 }
 
+// Receive wheel events through the responder chain so controls and popovers
+// can handle their own scrolling before either spectrum pane tunes the radio.
+final class SpectrumHostingController<Content: View>: NSHostingController<Content> {
+    weak var tuningModel: PanadapterModel?
+
+    override func scrollWheel(with event: NSEvent) {
+        let shift = event.modifierFlags.contains(.shift)
+        // AppKit maps vertical mouse-wheel ticks to the horizontal axis with Shift.
+        let delta = shift && event.deltaY == 0 ? event.deltaX : event.deltaY
+        guard let tuningModel, delta != 0 else {
+            super.scrollWheel(with: event)
+            return
+        }
+        let up = (delta > 0) != event.isDirectionInvertedFromDevice
+        FrequencyTuning(model: tuningModel, width: view.bounds.width).scroll(
+            up: up, shift: shift, option: event.modifierFlags.contains(.option)
+        )
+    }
+}
+
 struct SpectrumDrag {
     enum Target {
         case frequency, spectrum

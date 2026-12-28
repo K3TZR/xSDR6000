@@ -57,7 +57,6 @@ final class PanadapterModel: NSObject {
     @ObservationIgnored private var observations: [NSKeyValueObservation] = []
     @ObservationIgnored private var objectObservations: [ObjectIdentifier: [NSKeyValueObservation]] = [:]
     @ObservationIgnored private var preferences: [DefaultsDisposable] = []
-    @ObservationIgnored private var onRemoval: (() -> Void)?
     @ObservationIgnored private let log: LogFunction
 
     init(params: Params) {
@@ -70,11 +69,9 @@ final class PanadapterModel: NSObject {
         super.init()
     }
 
-    func start(onRemoval: @escaping () -> Void) {
+    func start() {
         guard !observing else { return }
         observing = true
-        self.onRemoval = onRemoval
-        NCtr.makeObserver(self, with: #selector(removed), of: .panadapterWillBeRemoved, object: panadapter)
         NCtr.makeObserver(self, with: #selector(added), of: .sliceHasBeenAdded)
         NCtr.makeObserver(self, with: #selector(removed), of: .sliceWillBeRemoved)
         NCtr.makeObserver(self, with: #selector(added), of: .tnfHasBeenAdded)
@@ -118,7 +115,6 @@ final class PanadapterModel: NSObject {
         zoomTask = nil
         settleTask = nil
         pendingZoom = nil
-        onRemoval = nil
         NCtr.default.removeObserver(self)
         observations.removeAll()
         objectObservations.removeAll()
@@ -274,12 +270,6 @@ final class PanadapterModel: NSObject {
         let sliceID = (object as? xLib6000.Slice)?.id
         DispatchQueue.main.async { [weak self] in
             guard let self, self.observing else { return }
-            if id == ObjectIdentifier(self.panadapter) {
-                self.log("Panadapter will be removed: id = \(self.panadapter.id.hex)", .info, #function, #file, #line)
-                self.onRemoval?()
-                self.stop()
-                return
-            }
             guard self.objectObservations.removeValue(forKey: id) != nil else { return }
             if let sliceID {
                 self.flags[sliceID] = nil

@@ -27,14 +27,3 @@ struct PanadapterView: View {
         }
     }
 }
-
-// Register only the dBm strip so the frequency drag cursor still works elsewhere.
-final class PanadapterHostingView: NSHostingView<PanadapterView> {
-    override func resetCursorRects() {
-        super.resetCursorRects()
-        var strip = bounds.divided(atDistance: DbLegendView.stripWidth, from: .maxXEdge).slice
-        strip.size.height = max(0, strip.height - FrequencyLegendView.stripHeight)
-        if !isFlipped { strip.origin.y += FrequencyLegendView.stripHeight }
-        addCursorRect(strip, cursor: .resizeUpDown)
-    }
-}

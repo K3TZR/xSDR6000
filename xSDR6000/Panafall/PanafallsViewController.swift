@@ -10,7 +10,7 @@ import SwiftUI
 
 final class PanafallsViewController: NSSplitViewController {
     private let model = PanafallsModel()
-    private typealias Panel = NSHostingController<PanafallView>
+    private typealias Panel = SpectrumHostingController<PanafallView>
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -34,14 +34,16 @@ final class PanafallsViewController: NSSplitViewController {
             if index < splitViewItems.count,
                let panel = splitViewItems[index].viewController as? Panel,
                panel.rootView.params.matches(params) { continue }
-            let panel = Panel(rootView: PanafallView(params: params))
+            let panadapter = PanadapterModel(params: params)
+            let panel = Panel(rootView: PanafallView(params: params, panadapter: panadapter))
+            panel.tuningModel = panadapter
             panel.sizingOptions = []
             // AppKit scales all initial heights proportionally. Start at the existing
             // average so adding a display preserves the other panes' relative sizes.
             let height = splitView.bounds.height / CGFloat(max(1, splitViewItems.count))
             panel.view.setFrameSize(NSSize(width: splitView.bounds.width, height: height))
             let item = NSSplitViewItem(viewController: panel)
-            item.minimumThickness = 2 * PanafallViewController.minimumPaneHeight + splitView.dividerThickness
+            item.minimumThickness = 2 * PanafallView.minimumPaneHeight + splitView.dividerThickness
             item.canCollapse = false
             insertSplitViewItem(item, at: index)
         }
