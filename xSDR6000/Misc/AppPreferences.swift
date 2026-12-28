@@ -1,7 +1,6 @@
 import AppKit
-import SwiftyUserDefaults
 
-/// A persisted name and its fallback, shared by native and legacy preference readers.
+/// A persisted name and its fallback, shared by SwiftUI and UserDefaults.
 struct Preference<Value> {
     let key: String
     let defaultValue: Value
@@ -170,64 +169,4 @@ enum AppPreferences {
             waterfallEnabled.key: waterfallEnabled.defaultValue
         ])
     }
-}
-
-// MARK: - SwiftyUserDefaults compatibility
-
-extension NSColor: @retroactive DefaultsSerializable {}
-
-private extension Preference where Value: DefaultsSerializable, Value.Bridge.T == Value {
-    var legacyKey: DefaultsKey<Value> {
-        DefaultsKey(key, defaultValue: defaultValue)
-    }
-}
-
-extension DefaultsKeys {
-    var cwxViewOpen: DefaultsKey<Bool> { AppPreferences.cwxViewOpen.legacyKey }
-    var clientId: DefaultsKey<String?> { .init(AppPreferences.clientId.key) }
-    var defaultRadio: DefaultsKey<String?> { .init(AppPreferences.defaultRadio.key) }
-    var eqRxSelected: DefaultsKey<Bool> { AppPreferences.eqRxSelected.legacyKey }
-    var flagBorderEnabled: DefaultsKey<Bool> { AppPreferences.flagBorderEnabled.legacyKey }
-    var logLevel: DefaultsKey<String> { AppPreferences.logLevel.legacyKey }
-    var macAudioActive: DefaultsKey<Bool> { AppPreferences.macAudioActive.legacyKey }
-    var markersEnabled: DefaultsKey<Bool> { AppPreferences.markersEnabled.legacyKey }
-    var preferencesTabId: DefaultsKey<String> { AppPreferences.preferencesTabId.legacyKey }
-    var profileType: DefaultsKey<String> { AppPreferences.profileType.legacyKey }
-    var quickMode0: DefaultsKey<String> { AppPreferences.quickMode0.legacyKey }
-    var quickMode1: DefaultsKey<String> { AppPreferences.quickMode1.legacyKey }
-    var quickMode2: DefaultsKey<String> { AppPreferences.quickMode2.legacyKey }
-    var quickMode3: DefaultsKey<String> { AppPreferences.quickMode3.legacyKey }
-    var sideViewOpen: DefaultsKey<Bool> { AppPreferences.sideViewOpen.legacyKey }
-    var sideRxOpen: DefaultsKey<Bool> { AppPreferences.sideRxOpen.legacyKey }
-    var sideTxOpen: DefaultsKey<Bool> { AppPreferences.sideTxOpen.legacyKey }
-    var sidePcwOpen: DefaultsKey<Bool> { AppPreferences.sidePcwOpen.legacyKey }
-    var sidePhneOpen: DefaultsKey<Bool> { AppPreferences.sidePhneOpen.legacyKey }
-    var sideEqOpen: DefaultsKey<Bool> { AppPreferences.sideEqOpen.legacyKey }
-    var smartLinkEnabled: DefaultsKey<Bool> { AppPreferences.smartLinkEnabled.legacyKey }
-    var smartLinkWasLoggedIn: DefaultsKey<Bool> { AppPreferences.smartLinkWasLoggedIn.legacyKey }
-    var splitDistance: DefaultsKey<Int> { AppPreferences.splitDistance.legacyKey }
-    var supportingApps: DefaultsKey<[[String: Any]]> { AppPreferences.supportingApps.legacyKey }
-    var showStartupMessage: DefaultsKey<Bool> { AppPreferences.showStartupMessage.legacyKey }
-    var tnfsEnabled: DefaultsKey<Bool> { AppPreferences.tnfsEnabled.legacyKey }
-    var spectrumFillLevel: DefaultsKey<Int> { AppPreferences.spectrumFillLevel.legacyKey }
-    var userEmail: DefaultsKey<String?> { .init(AppPreferences.userEmail.key) }
-    var dbLegend: DefaultsKey<NSColor> { AppPreferences.dbLegend.legacyKey }
-    var frequencyLegend: DefaultsKey<NSColor> { AppPreferences.frequencyLegend.legacyKey }
-    var gridLine: DefaultsKey<NSColor> { AppPreferences.gridLine.legacyKey }
-    var marker: DefaultsKey<NSColor> { AppPreferences.marker.legacyKey }
-    var markerEdge: DefaultsKey<NSColor> { AppPreferences.markerEdge.legacyKey }
-    var markerSegment: DefaultsKey<NSColor> { AppPreferences.markerSegment.legacyKey }
-    var sliceActive: DefaultsKey<NSColor> { AppPreferences.sliceActive.legacyKey }
-    var sliceFilter: DefaultsKey<NSColor> { AppPreferences.sliceFilter.legacyKey }
-    var sliceInactive: DefaultsKey<NSColor> { AppPreferences.sliceInactive.legacyKey }
-    var spectrum: DefaultsKey<NSColor> { AppPreferences.spectrum.legacyKey }
-    var spectrumBackground: DefaultsKey<NSColor> { AppPreferences.spectrumBackground.legacyKey }
-    var tnfActive: DefaultsKey<NSColor> { AppPreferences.tnfActive.legacyKey }
-    var tnfInactive: DefaultsKey<NSColor> { AppPreferences.tnfInactive.legacyKey }
-    var dbLegendSpacing: DefaultsKey<String> { AppPreferences.dbLegendSpacing.legacyKey }
-    var dbLegendSpacings: DefaultsKey<[String]> { AppPreferences.dbLegendSpacings.legacyKey }
-    var timeLegendSpacing: DefaultsKey<String> { AppPreferences.timeLegendSpacing.legacyKey }
-    var timeLegendSpacings: DefaultsKey<[String]> { AppPreferences.timeLegendSpacings.legacyKey }
-    var panadapterEnabled: DefaultsKey<Bool> { AppPreferences.panadapterEnabled.legacyKey }
-    var waterfallEnabled: DefaultsKey<Bool> { AppPreferences.waterfallEnabled.legacyKey }
 }

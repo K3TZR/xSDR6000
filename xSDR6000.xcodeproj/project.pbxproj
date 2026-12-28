@@ -83,7 +83,6 @@
 		91E478D923B666EE004DA6A7 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787723B666EE004DA6A7 /* Keychain.swift */; };
 		91E478E123B666EE004DA6A7 /* Auth0LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788223B666EE004DA6A7 /* Auth0LoginView.swift */; };
 		91E478E423B666EE004DA6A7 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788623B666EE004DA6A7 /* HelpView.swift */; };
-		91E4790323B667BE004DA6A7 /* SwiftyUserDefaults in Frameworks */ = {isa = PBXBuildFile; productRef = 91E4790223B667BE004DA6A7 /* SwiftyUserDefaults */; };
 		9FFE511130E0692100185B35 /* LogViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511030E0692100185B35 /* LogViewerView.swift */; };
 		9FFE511330E06F4100185B35 /* PreferencesSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511230E06F4100185B35 /* PreferencesSupport.swift */; };
 		9FFE511530E072F500185B35 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511430E072F500185B35 /* PreferencesView.swift */; };
@@ -232,7 +231,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				91E4790323B667BE004DA6A7 /* SwiftyUserDefaults in Frameworks */,
 				917AAA7A23D53FD90082FAEB /* ObjcExceptionBridging in Frameworks */,
 				917AAA7C23D53FD90082FAEB /* XCGLogger in Frameworks */,
 				9179C6DC25BC7845008EDFE1 /* JWTDecode in Frameworks */,
@@ -553,7 +551,6 @@
 			);
 			name = xSDR6000;
 			packageProductDependencies = (
-				91E4790223B667BE004DA6A7 /* SwiftyUserDefaults */,
 				917AAA7923D53FD90082FAEB /* ObjcExceptionBridging */,
 				917AAA7B23D53FD90082FAEB /* XCGLogger */,
 				9164EE5423DDDA6500086338 /* xLib6000 */,
@@ -589,7 +586,6 @@
 			);
 			mainGroup = 91E477E823B66661004DA6A7;
 			packageReferences = (
-				91E4790123B667BE004DA6A7 /* XCRemoteSwiftPackageReference "SwiftyUserDefaults" */,
 				917AAA7823D53FD90082FAEB /* XCRemoteSwiftPackageReference "XCGLogger" */,
 				9164EE5323DDDA6500086338 /* XCRemoteSwiftPackageReference "xLib6000" */,
 				9179C6DA25BC7845008EDFE1 /* XCRemoteSwiftPackageReference "JWTDecode.swift" */,
@@ -950,14 +946,6 @@
 				version = 7.0.1;
 			};
 		};
-		91E4790123B667BE004DA6A7 /* XCRemoteSwiftPackageReference "SwiftyUserDefaults" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sunshinejr/SwiftyUserDefaults.git";
-			requirement = {
-				kind = exactVersion;
-				version = 5.3.0;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -980,11 +968,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 917AAA7823D53FD90082FAEB /* XCRemoteSwiftPackageReference "XCGLogger" */;
 			productName = XCGLogger;
-		};
-		91E4790223B667BE004DA6A7 /* SwiftyUserDefaults */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 91E4790123B667BE004DA6A7 /* XCRemoteSwiftPackageReference "SwiftyUserDefaults" */;
-			productName = SwiftyUserDefaults;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

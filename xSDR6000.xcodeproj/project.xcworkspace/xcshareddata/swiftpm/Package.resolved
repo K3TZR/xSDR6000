@@ -1,5 +1,5 @@
 {
-  "originHash" : "791b03e772cf40bb97bc6e3e062d9aaf067f31b8296995834491aa8280e908d6",
+  "originHash" : "ecb6d75c42ce90c6b2a027383c9fff84fcc782ee24359ee68ed5fb7256d20b53",
   "pins" : [
     {
       "identity" : "jwtdecode.swift",
@@ -8,15 +8,6 @@
       "state" : {
         "revision" : "3cd207fb9e943b6168a117baa3936c823204c2dc",
         "version" : "2.6.3"
-      }
-    },
-    {
-      "identity" : "swiftyuserdefaults",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/sunshinejr/SwiftyUserDefaults.git",
-      "state" : {
-        "revision" : "f66bcd04088582c8fbb5cb8554d577e303bae396",
-        "version" : "5.3.0"
       }
     },
     {

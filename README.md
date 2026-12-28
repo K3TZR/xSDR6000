@@ -28,8 +28,6 @@ Flex Radios can have one of four different version groups:
 ##### Credits
 [xLib6000](https://github.com/K3TZR/xLib6000.git)
 
-[SwiftyUserDefaults](https://github.com/sunshinejr/SwiftyUserDefaults.git)
-
 [XCGLogger](https://github.com/DaveWoodCom/XCGLogger.git)
 
 [Opus](https://opus-codec.org/downloads/)
