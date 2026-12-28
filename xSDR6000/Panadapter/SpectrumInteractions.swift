@@ -8,23 +8,42 @@ extension PanadapterRange {
     }
 }
 
-// Receive wheel events through the responder chain so controls and popovers
-// can handle their own scrolling before either spectrum pane tunes the radio.
-final class SpectrumHostingController<Content: View>: NSHostingController<Content> {
-    weak var tuningModel: PanadapterModel?
+// The bridge spans both panes below the flags and button panel.
+struct SpectrumWheelBridge: NSViewRepresentable {
+    let model: PanadapterModel
 
-    override func scrollWheel(with event: NSEvent) {
-        let shift = event.modifierFlags.contains(.shift)
-        // AppKit maps vertical mouse-wheel ticks to the horizontal axis with Shift.
-        let delta = shift && event.deltaY == 0 ? event.deltaX : event.deltaY
-        guard let tuningModel, delta != 0 else {
-            super.scrollWheel(with: event)
-            return
+    func makeNSView(context: Context) -> WheelView {
+        let view = WheelView()
+        view.tuningModel = model
+        return view
+    }
+
+    func updateNSView(_ view: WheelView, context: Context) {
+        view.tuningModel = model
+    }
+
+    final class WheelView: NSView {
+        weak var tuningModel: PanadapterModel?
+
+        override func hitTest(_ point: NSPoint) -> NSView? {
+            // Let clicks, drags, and cursor tracking reach the underlying split view.
+            guard NSApp.currentEvent?.type == .scrollWheel else { return nil }
+            return super.hitTest(point)
         }
-        let up = (delta > 0) != event.isDirectionInvertedFromDevice
-        FrequencyTuning(model: tuningModel, width: view.bounds.width).scroll(
-            up: up, shift: shift, option: event.modifierFlags.contains(.option)
-        )
+
+        override func scrollWheel(with event: NSEvent) {
+            let shift = event.modifierFlags.contains(.shift)
+            // AppKit maps vertical mouse-wheel ticks to the horizontal axis with Shift.
+            let delta = shift && event.deltaY == 0 ? event.deltaX : event.deltaY
+            guard let tuningModel, delta != 0 else {
+                super.scrollWheel(with: event)
+                return
+            }
+            let up = (delta > 0) != event.isDirectionInvertedFromDevice
+            FrequencyTuning(model: tuningModel, width: bounds.width).scroll(
+                up: up, shift: shift, option: event.modifierFlags.contains(.option)
+            )
+        }
     }
 }
 

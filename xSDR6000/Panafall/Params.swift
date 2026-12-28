@@ -2,7 +2,12 @@ import xLib6000
 
 typealias LogFunction = (String, MessageLevel, StaticString, StaticString, Int) -> Void
 
-public struct Params {
+public struct Params: Identifiable {
+    public struct ID: Hashable {
+        fileprivate let panadapter: ObjectIdentifier
+        fileprivate let waterfall: ObjectIdentifier
+    }
+
     let api: Api
     let log: LogFunction
     let radio: Radio
@@ -15,7 +20,7 @@ public struct Params {
     var end: Int { center + bandwidth / 2 }
 
     // Stream IDs can be reused by a new connection.
-    func matches(_ other: Params) -> Bool {
-        panadapter === other.panadapter && waterfall === other.waterfall
+    public var id: ID {
+        ID(panadapter: ObjectIdentifier(panadapter), waterfall: ObjectIdentifier(waterfall))
     }
 }

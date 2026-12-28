@@ -18,9 +18,9 @@ struct PanafallView: View {
     @State private var models: PanafallModels
     @State private var popovers = PanafallPopovers()
 
-    init(params: Params, panadapter: PanadapterModel) {
+    init(params: Params) {
         self.params = params
-        _models = State(initialValue: PanafallModels(params: params, panadapter: panadapter))
+        _models = State(initialValue: PanafallModels(params: params))
     }
 
     var body: some View {
@@ -38,6 +38,7 @@ struct PanafallView: View {
                 WaterfallView(model: models.waterfall, panadapter: models.panadapter, device: device)
                     .frame(minHeight: Self.minimumPaneHeight)
             }
+            .overlay { SpectrumWheelBridge(model: models.panadapter) }
             .overlay { FlagOverlay(model: models.panadapter) }
             .overlay(alignment: .leading) {
                 PanafallButtonView(params: params, popovers: popovers)
@@ -62,8 +63,8 @@ private final class PanafallModels {
     let panadapter: PanadapterModel
     let waterfall: WaterfallModel
 
-    init(params: Params, panadapter: PanadapterModel) {
-        self.panadapter = panadapter
+    init(params: Params) {
+        panadapter = PanadapterModel(params: params)
         waterfall = WaterfallModel(params: params)
     }
 
@@ -111,9 +112,7 @@ private final class SpectrumPaneView: NSView {
         var ancestor = superview
         while let view = ancestor {
             if let split = view as? NSSplitView {
-                if !(split.nextResponder is PanafallsViewController) {
-                    split.autosaveName = dividerName
-                }
+                split.autosaveName = dividerName
                 break
             }
             ancestor = view.superview

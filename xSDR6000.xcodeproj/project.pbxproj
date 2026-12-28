@@ -78,7 +78,6 @@
 		91E478D023B666EE004DA6A7 /* PanadapterShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786923B666EE004DA6A7 /* PanadapterShaders.metal */; };
 		91E478D123B666EE004DA6A7 /* PanafallButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786B23B666EE004DA6A7 /* PanafallButtonView.swift */; };
 		91E478D223B666EE004DA6A7 /* PanafallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786C23B666EE004DA6A7 /* PanafallView.swift */; };
-		91E478D323B666EE004DA6A7 /* PanafallsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786D23B666EE004DA6A7 /* PanafallsViewController.swift */; };
 		91E478D423B666EE004DA6A7 /* Params.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786E23B666EE004DA6A7 /* Params.swift */; };
 		91E478D523B666EE004DA6A7 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786F23B666EE004DA6A7 /* AppDelegate.swift */; };
 		91E478D623B666EE004DA6A7 /* ProfilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787123B666EE004DA6A7 /* ProfilesView.swift */; };
@@ -104,6 +103,7 @@
 		9FFE512B30E1619E00185B35 /* WaterfallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512A30E1619E00185B35 /* WaterfallView.swift */; };
 		9FFE512D30E1619F00185B35 /* MetalWaterfallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512C30E1619F00185B35 /* MetalWaterfallView.swift */; };
 		9FFE512F30E1EF0700185B35 /* PanafallsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE512E30E1EF0700185B35 /* PanafallsModel.swift */; };
+		9FFE513130E2951C00185B35 /* PanafallsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE513030E2951C00185B35 /* PanafallsView.swift */; };
 		ADF574EFEAFF488FB0628B03 /* RxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB49189643E94156B45E064C /* RxView.swift */; };
 		FDF876A926DF44BC83FBE7EC /* ProfilePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C036E4E09B44376AAEEB1DA /* ProfilePicker.swift */; };
 /* End PBXBuildFile section */
@@ -195,7 +195,6 @@
 		91E4786923B666EE004DA6A7 /* PanadapterShaders.metal */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.metal; path = PanadapterShaders.metal; sourceTree = "<group>"; };
 		91E4786B23B666EE004DA6A7 /* PanafallButtonView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PanafallButtonView.swift; sourceTree = "<group>"; };
 		91E4786C23B666EE004DA6A7 /* PanafallView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PanafallView.swift; sourceTree = "<group>"; };
-		91E4786D23B666EE004DA6A7 /* PanafallsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PanafallsViewController.swift; sourceTree = "<group>"; };
 		91E4786E23B666EE004DA6A7 /* Params.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Params.swift; sourceTree = "<group>"; };
 		91E4786F23B666EE004DA6A7 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		91E4787123B666EE004DA6A7 /* ProfilesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProfilesView.swift; sourceTree = "<group>"; };
@@ -221,6 +220,7 @@
 		9FFE512A30E1619E00185B35 /* WaterfallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterfallView.swift; sourceTree = "<group>"; };
 		9FFE512C30E1619F00185B35 /* MetalWaterfallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalWaterfallView.swift; sourceTree = "<group>"; };
 		9FFE512E30E1EF0700185B35 /* PanafallsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanafallsModel.swift; sourceTree = "<group>"; };
+		9FFE513030E2951C00185B35 /* PanafallsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanafallsView.swift; sourceTree = "<group>"; };
 		CB49189643E94156B45E064C /* RxView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RxView.swift; sourceTree = "<group>"; };
 		E0B703737AEF4EE69F19325A /* LevelMeter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LevelMeter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -467,9 +467,9 @@
 			children = (
 				91E4786B23B666EE004DA6A7 /* PanafallButtonView.swift */,
 				91E4786C23B666EE004DA6A7 /* PanafallView.swift */,
-				91E4786D23B666EE004DA6A7 /* PanafallsViewController.swift */,
 				91E4786E23B666EE004DA6A7 /* Params.swift */,
 				9FFE512E30E1EF0700185B35 /* PanafallsModel.swift */,
+				9FFE513030E2951C00185B35 /* PanafallsView.swift */,
 			);
 			path = Panafall;
 			sourceTree = "<group>";
@@ -663,7 +663,6 @@
 				91E478AC23B666EE004DA6A7 /* DaxIqView.swift in Sources */,
 				9FFE512D30E1619F00185B35 /* MetalWaterfallView.swift in Sources */,
 				9FFE512530E15F9200185B35 /* SpectrumInteractions.swift in Sources */,
-				91E478D323B666EE004DA6A7 /* PanafallsViewController.swift in Sources */,
 				91E478D923B666EE004DA6A7 /* Keychain.swift in Sources */,
 				91E478CF23B666EE004DA6A7 /* PanadapterRenderer.swift in Sources */,
 				91E478B823B666EE004DA6A7 /* SideViewController.swift in Sources */,
@@ -683,6 +682,7 @@
 				91E478D023B666EE004DA6A7 /* PanadapterShaders.metal in Sources */,
 				91E4788A23B666EE004DA6A7 /* AudioHelper.swift in Sources */,
 				91E478C623B666EE004DA6A7 /* FlagViewController.swift in Sources */,
+				9FFE513130E2951C00185B35 /* PanafallsView.swift in Sources */,
 				91E478BC23B666EE004DA6A7 /* TxView.swift in Sources */,
 				919F57DC24109324001956B0 /* Logger.swift in Sources */,
 				91E478B923B666EE004DA6A7 /* CWView.swift in Sources */,

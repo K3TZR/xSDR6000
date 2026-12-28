@@ -54,9 +54,9 @@ final class PanafallsModel: NSObject {
             pending[id] = (ObjectIdentifier(radio), waterfall)
             return
         }
-        guard !displays.contains(where: { $0.panadapter === pan && $0.waterfall === waterfall }) else { return }
         let params = Params(api: api, log: log, radio: radio, panadapter: pan, waterfall: waterfall)
         if let index = displays.firstIndex(where: { $0.panadapter.id == id }) {
+            guard displays[index].id != params.id else { return }
             displays[index] = params
         } else {
             displays.append(params)

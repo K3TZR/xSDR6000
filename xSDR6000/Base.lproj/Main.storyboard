@@ -543,21 +543,7 @@
         <!--Panafalls view controller-->
         <scene sceneID="2B4-2I-NKY">
             <objects>
-                <splitViewController identifier="Panafalls View Controller" storyboardIdentifier="Panafalls" showSeguePresentationStyle="single" id="uMM-BY-Dcg" userLabel="Panafalls view controller" customClass="PanafallsViewController" customModule="xSDR6000" customModuleProvider="target" sceneMemberID="viewController">
-                    <splitView key="splitView" identifier="Panafalls Split View" autosaveName="Panafalls" dividerStyle="thin" id="Mfh-In-tH1" userLabel="Panafalls split view">
-                        <rect key="frame" x="0.0" y="0.0" width="945" height="300"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                        <userDefinedRuntimeAttributes>
-                            <userDefinedRuntimeAttribute type="boolean" keyPath="translatesAutoresizingMaskIntoConstraints" value="NO"/>
-                        </userDefinedRuntimeAttributes>
-                        <connections>
-                            <outlet property="delegate" destination="uMM-BY-Dcg" id="xfg-ZZ-BWN"/>
-                        </connections>
-                    </splitView>
-                    <connections>
-                        <outlet property="splitView" destination="Mfh-In-tH1" id="VUV-qw-XYq"/>
-                    </connections>
-                </splitViewController>
+                <viewController identifier="Panafalls View Controller" storyboardIdentifier="Panafalls" id="uMM-BY-Dcg" userLabel="Panafalls" customClass="PanafallsHostingController" customModule="xSDR6000" customModuleProvider="target" sceneMemberID="viewController"/>
                 <customObject id="LJk-F1-rPo" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1269" y="750"/>
