@@ -164,12 +164,15 @@ private struct RadioCommands: Commands {
                 Button("Toggle TX") { RadioSessionModel.toggleTransmit() }.keyboardShortcut("x")
                 Button("Decr frequency") { model.stepFrequency(up: false) }.keyboardShortcut(.leftArrow)
                 Button("Incr frequency") { model.stepFrequency(up: true) }.keyboardShortcut(.rightArrow)
-                Toggle("xMini", isOn: Binding(
-                    get: { model.miniWindows?.isShowing == true },
-                    set: { model.miniWindows?.setShowing($0, openWindow: openWindow) }))
-                    .keyboardShortcut("m", modifiers: [.command, .shift])
             }
             .disabled(!toolbar.isConnected)
+        }
+        CommandGroup(before: .toolbar) {
+            Toggle("xMini", isOn: Binding(
+                get: { model.miniWindows?.isShowing == true },
+                set: { model.miniWindows?.setShowing($0, openWindow: openWindow) }))
+                .keyboardShortcut("m", modifiers: [.command, .shift])
+                .disabled(!toolbar.isConnected)
         }
         CommandGroup(replacing: .help) {
             Button("xSDR6000 Help") { openWindow(id: "xSDR6000HelpWindow") }

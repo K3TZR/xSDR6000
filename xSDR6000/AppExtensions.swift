@@ -8,7 +8,7 @@
 
 import Cocoa
 import SwiftyUserDefaults
-import simd
+// import simd
 
 typealias NCtr = NotificationCenter
 
@@ -22,9 +22,9 @@ extension DefaultsKeys {
     var defaultRadio             : DefaultsKey<String?>        { .init("defaultRadio")}
     var eqRxSelected             : DefaultsKey<Bool>           { .init("eqRxSelected", defaultValue: false)}
     var flagBorderEnabled        : DefaultsKey<Bool>           { .init("flagBorderEnabled", defaultValue: false)}
-    var fullDuplexEnabled        : DefaultsKey<Bool>           { .init("fullDuplexEnabled", defaultValue: false)}
+    // var fullDuplexEnabled        : DefaultsKey<Bool>           { .init("fullDuplexEnabled", defaultValue: false)}
     var logLevel                 : DefaultsKey<String>         { .init("logLevel", defaultValue: "Debug")}
-    var lowBandwidthEnabled      : DefaultsKey<Bool>           { .init("lowBandwidthEnabled", defaultValue: false)}
+    // var lowBandwidthEnabled      : DefaultsKey<Bool>           { .init("lowBandwidthEnabled", defaultValue: false)}
     var macAudioActive           : DefaultsKey<Bool>           { .init("macAudioActive", defaultValue: false)}
     var markersEnabled           : DefaultsKey<Bool>           { .init("markersEnabled", defaultValue: false)}
     var preferencesTabId         : DefaultsKey<String>         { .init("preferencesTabId", defaultValue: "radio")}
@@ -40,15 +40,15 @@ extension DefaultsKeys {
     var sidePhneOpen             : DefaultsKey<Bool>           { .init("sidePhneOpen", defaultValue: false)}
     var sideEqOpen               : DefaultsKey<Bool>           { .init("sideEqOpen", defaultValue: false)}
     var smartLinkEnabled         : DefaultsKey<Bool>           { .init("smartLinkEnabled", defaultValue: true)}
-    var smartLinkToken           : DefaultsKey<String?>        { .init("smartLinkToken")}
-    var smartLinkTokenExpiry     : DefaultsKey<Date?>          { .init("smartLinkTokenExpiry")}
+    // var smartLinkToken           : DefaultsKey<String?>        { .init("smartLinkToken")}
+    // var smartLinkTokenExpiry     : DefaultsKey<Date?>          { .init("smartLinkTokenExpiry")}
     var smartLinkWasLoggedIn     : DefaultsKey<Bool>           { .init("smartLinkWasLoggedIn", defaultValue: false)}
     var splitDistance            : DefaultsKey<Int>            { .init("splitDistance", defaultValue: 5_000)}
     var supportingApps           : DefaultsKey<[[String:Any]]> { .init("supportingApps", defaultValue:[])}
     var showStartupMessage       : DefaultsKey<Bool>           { .init("showStartupMessage", defaultValue: true)}
     var tnfsEnabled              : DefaultsKey<Bool>           { .init("tnfsEnabled", defaultValue: false)}
     var spectrumFillLevel        : DefaultsKey<Int>            { .init("spectrumFillLevel", defaultValue: 0)}
-    var spectrumIsFilled         : DefaultsKey<Bool>           { .init("spectrumIsFilled", defaultValue: false)}
+    // var spectrumIsFilled         : DefaultsKey<Bool>           { .init("spectrumIsFilled", defaultValue: false)}
     var userEmail                : DefaultsKey<String?>        { .init("userEmail")}
     
     // Colors common to all Panafalls
@@ -63,7 +63,7 @@ extension DefaultsKeys {
     var sliceInactive            : DefaultsKey<NSColor>        { .init("sliceInactive", defaultValue: NSColor(red: 1.0, green: 1.0, blue: 0.0, alpha: 0.6))}
     var spectrum                 : DefaultsKey<NSColor>        { .init("spectrum", defaultValue: NSColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0))}
     var spectrumBackground       : DefaultsKey<NSColor>        { .init("spectrumBackground", defaultValue: NSColor(red: 0.0, green: 0.0, blue: 0.0, alpha: 1.0))}
-    var spectrumFill             : DefaultsKey<NSColor>        { .init("spectrumFill", defaultValue: NSColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.2))}
+    // var spectrumFill             : DefaultsKey<NSColor>        { .init("spectrumFill", defaultValue: NSColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.2))}
     var tnfActive                : DefaultsKey<NSColor>        { .init("tnfActive", defaultValue: NSColor(red: 0.0, green: 0.5, blue: 0.0, alpha: 0.2))}
     var tnfInactive              : DefaultsKey<NSColor>        { .init("tnfInactive", defaultValue: NSColor(red: 0.5, green: 0.5, blue: 0.5, alpha: 0.2))}
     
@@ -79,6 +79,7 @@ extension DefaultsKeys {
     // swiftlint:enable opening_brace colon
 }
 
+/*
 extension Bool {
     var state: NSControl.StateValue {
         return self == true ? NSControl.StateValue.on : NSControl.StateValue.off
@@ -130,6 +131,7 @@ extension FileManager {
         return appFolderUrl
     }
 }
+*/
 
 extension NSBezierPath {
     
@@ -156,6 +158,7 @@ extension NSBezierPath {
         line( to: CGPoint( x: x, y: toY ) )
     }
     
+    /*
     /// Fill a Rectangle
     ///
     /// - Parameters:
@@ -258,6 +261,7 @@ extension NSBezierPath {
             }
         }
     }
+    */
     /// Stroke and then Remove all points
     ///
     func strokeRemove() {
@@ -266,6 +270,7 @@ extension NSBezierPath {
     }
 }
 
+/*
 extension NSGradient {
     // return a "basic" Gradient
     static var basic: NSGradient {
@@ -350,6 +355,7 @@ extension NSGradient {
         return NSGradient(colors: colors, atLocations: locations, colorSpace: .deviceRGB)!
     }
 }
+*/
 
 extension NSColor {
     // return a float4 version of an rgba NSColor
@@ -358,6 +364,7 @@ extension NSColor {
                                                          Float(self.blueComponent),
                                                          Float(self.alphaComponent))
     }
+    /*
     // return a bgr8Unorm version of an rgba NSColor
     var bgra8Unorm: UInt32 {
         
@@ -371,8 +378,10 @@ extension NSColor {
         // return the UInt32 (in bgra format)
         return alpha + red + green + blue
     }
+    */
 }
 
+/*
 extension String {
     var numbers: String {
         return String(describing: filter { String($0).rangeOfCharacter(from: CharacterSet(charactersIn: "0123456789")) != nil })
@@ -395,6 +404,7 @@ extension String {
 extension String {
     var expandingTilde: String { NSString(string: self).expandingTildeInPath }
 }
+*/
 
 extension Float {
     // return the Power value of a Dbm (1 watt) value
@@ -408,7 +418,7 @@ extension URL {
     ///
     static var appSupport: URL { return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first! }
     static var logs: URL { return createAsNeeded("net.k3tzr." + AppDelegate.kAppName + "/Logs") }
-    static var macros: URL { return createAsNeeded("net.k3tzr." + AppDelegate.kAppName + "/Macros") }
+    // static var macros: URL { return createAsNeeded("net.k3tzr." + AppDelegate.kAppName + "/Macros") }
     
     static func createAsNeeded(_ folder: String) -> URL {
         let fileManager = FileManager.default
@@ -428,6 +438,7 @@ extension URL {
     }
 }
 
+/*
 extension Int {  
     var intHzToDoubleMhz: Double { Double(self) / 1_000_000 }
 }
@@ -435,6 +446,7 @@ extension Int {
 extension Double {
     var doubleMhzToIntHz: Int { Int( self * 1_000_000 ) }
 }
+*/
 
 extension Bundle {
     static func parsePlist(_ name: String, bundle: Bundle) -> [[String: String]] {
@@ -473,6 +485,7 @@ extension URLSession {
     }
 }
 
+/*
 extension String {
     var responseDict: [String: String] {
         let elementSeparator = "&"
@@ -687,3 +700,4 @@ func listConstraints(for name: String, view: NSView) {
     }
     Swift.print("")
 }
+*/
