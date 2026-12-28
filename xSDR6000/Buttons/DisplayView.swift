@@ -1,5 +1,4 @@
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 struct DisplayView: View {
@@ -51,7 +50,7 @@ final class DisplayModel {
     let duration: RadioValue<Int>
     let autoBlack: RadioValue<Bool>
     let gradient: RadioValue<Int>
-    private var fillObservation: DefaultsDisposable?
+    private var fillObservation: PreferenceObservation
 
     init(_ params: Params) {
         let pan = params.panadapter
@@ -65,9 +64,8 @@ final class DisplayModel {
         duration = RadioValue(waterfall, \.lineDuration)
         autoBlack = RadioValue(waterfall, \.autoBlackEnabled)
         gradient = RadioValue(waterfall, \.gradientIndex)
-        fillObservation = Defaults.observe(\.spectrumFillLevel, options: [.new]) { [weak pan] change in
-            guard let value = change.newValue else { return }
-            DispatchQueue.main.async { pan?.fillLevel = value }
+        fillObservation = PreferenceObservation([AppPreferences.spectrumFillLevel.key]) { [weak pan] in
+            DispatchQueue.main.async { pan?.fillLevel = UserDefaults.standard[AppPreferences.spectrumFillLevel] }
         }
     }
 

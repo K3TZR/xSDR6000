@@ -1,23 +1,22 @@
 import SwiftUI
-import SwiftyUserDefaults
 
 struct ColorsPrefsView: View {
     private let display = [
-        ColorPreference("Spectrum", \.spectrum),
-        ColorPreference("Background", \.spectrumBackground),
-        ColorPreference("Freq legend", \.frequencyLegend),
-        ColorPreference("dB legend", \.dbLegend),
-        ColorPreference("Grid lines", \.gridLine),
-        ColorPreference("Active TNF", \.tnfActive),
-        ColorPreference("Inactive TNF", \.tnfInactive)
+        ColorPreference("Spectrum", AppPreferences.spectrum),
+        ColorPreference("Background", AppPreferences.spectrumBackground),
+        ColorPreference("Freq legend", AppPreferences.frequencyLegend),
+        ColorPreference("dB legend", AppPreferences.dbLegend),
+        ColorPreference("Grid lines", AppPreferences.gridLine),
+        ColorPreference("Active TNF", AppPreferences.tnfActive),
+        ColorPreference("Inactive TNF", AppPreferences.tnfInactive)
     ]
     private let overlays = [
-        ColorPreference("Active slice", \.sliceActive),
-        ColorPreference("Inactive slice", \.sliceInactive),
-        ColorPreference("Slice filter", \.sliceFilter),
-        ColorPreference("Marker", \.marker),
-        ColorPreference("Segment edge", \.markerSegment),
-        ColorPreference("Band edge", \.markerEdge)
+        ColorPreference("Active slice", AppPreferences.sliceActive),
+        ColorPreference("Inactive slice", AppPreferences.sliceInactive),
+        ColorPreference("Slice filter", AppPreferences.sliceFilter),
+        ColorPreference("Marker", AppPreferences.marker),
+        ColorPreference("Segment edge", AppPreferences.markerSegment),
+        ColorPreference("Band edge", AppPreferences.markerEdge)
     ]
 
     var body: some View {
@@ -54,17 +53,16 @@ struct ColorsPrefsView: View {
 @MainActor @Observable
 private final class ColorPreference: Identifiable {
     let title: String
-    private let key: KeyPath<DefaultsKeys, DefaultsKey<NSColor>>
+    private let preference: Preference<NSColor>
     private var color: NSColor
-    @ObservationIgnored private var observation: DefaultsDisposable?
+    @ObservationIgnored private var observation: PreferenceObservation?
 
-    init(_ title: String, _ key: KeyPath<DefaultsKeys, DefaultsKey<NSColor>>) {
+    init(_ title: String, _ preference: Preference<NSColor>) {
         self.title = title
-        self.key = key
-        color = Defaults[dynamicMember: key]
-        observation = Defaults.observe(key, options: [.new]) { [weak self] change in
-            guard let value = change.newValue else { return }
-            DispatchQueue.main.async { self?.color = value }
+        self.preference = preference
+        color = UserDefaults.standard[preference]
+        observation = PreferenceObservation([preference.key]) { [weak self] in
+            DispatchQueue.main.async { self?.color = UserDefaults.standard[preference] }
         }
     }
 
@@ -73,11 +71,11 @@ private final class ColorPreference: Identifiable {
     }
 
     func reset() {
-        if let original = DefaultsKeys()[keyPath: key].defaultValue { set(original) }
+        set(preference.defaultValue)
     }
 
     private func set(_ value: NSColor) {
         color = value
-        Defaults[dynamicMember: key] = value
+        UserDefaults.standard[preference] = value
     }
 }

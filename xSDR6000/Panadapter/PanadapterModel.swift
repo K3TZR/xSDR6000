@@ -1,6 +1,5 @@
 import Foundation
 import Observation
-import SwiftyUserDefaults
 import xLib6000
 
 struct PanadapterRange: Equatable {
@@ -56,7 +55,7 @@ final class PanadapterModel: NSObject {
     @ObservationIgnored private var zooming = false
     @ObservationIgnored private var observations: [NSKeyValueObservation] = []
     @ObservationIgnored private var objectObservations: [ObjectIdentifier: [NSKeyValueObservation]] = [:]
-    @ObservationIgnored private var preferences: [DefaultsDisposable] = []
+    @ObservationIgnored private var preferences: [PreferenceObservation] = []
     @ObservationIgnored private let log: LogFunction
 
     init(params: Params) {
@@ -85,19 +84,15 @@ final class PanadapterModel: NSObject {
             watch(radio, \.tnfsEnabled, .frequency)
         ]
         preferences = [
-            Defaults.observe(\.dbLegend, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.marker, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.frequencyLegend, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.sliceActive, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.markerSegment, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.markerEdge, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.sliceFilter, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.sliceInactive, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.tnfActive, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.tnfInactive, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.gridLine, options: [.new]) { [weak self] _ in self?.enqueue(.appearance) },
-            Defaults.observe(\.spectrum, options: [.new]) { [weak self] _ in self?.enqueue(.spectrum) },
-            Defaults.observe(\.spectrumBackground, options: [.new]) { [weak self] _ in self?.enqueue(.spectrum) }
+            PreferenceObservation([
+                AppPreferences.dbLegend.key, AppPreferences.frequencyLegend.key, AppPreferences.gridLine.key,
+                AppPreferences.marker.key, AppPreferences.markerSegment.key, AppPreferences.markerEdge.key,
+                AppPreferences.sliceActive.key, AppPreferences.sliceInactive.key, AppPreferences.sliceFilter.key,
+                AppPreferences.tnfActive.key, AppPreferences.tnfInactive.key
+            ]) { [weak self] in self?.enqueue(.appearance) },
+            PreferenceObservation([
+                AppPreferences.spectrum.key, AppPreferences.spectrumBackground.key
+            ]) { [weak self] in self?.enqueue(.spectrum) }
         ]
         for slice in radio.slices.values { add(slice, activate: false) }
         for notch in radio.tnfs.values { add(notch) }

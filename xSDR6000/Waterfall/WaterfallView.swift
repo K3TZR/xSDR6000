@@ -2,7 +2,6 @@ import AppKit
 import MetalKit
 import Observation
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 struct WaterfallView: View {
@@ -37,13 +36,13 @@ final class WaterfallModel: NSObject {
     private(set) var enabled: Bool
 
     @ObservationIgnored private var observations: [NSKeyValueObservation] = []
-    @ObservationIgnored private var preferences: [DefaultsDisposable] = []
+    @ObservationIgnored private var preferences: [PreferenceObservation] = []
 
     init(params: Params) {
         self.params = params
         band = params.panadapter.band
         gradient = WaterfallGradient(index: params.waterfall.gradientIndex)
-        background = Defaults.spectrumBackground
+        background = UserDefaults.standard[AppPreferences.spectrumBackground]
         enabled = UserDefaults.standard[AppPreferences.waterfallEnabled]
         super.init()
     }
@@ -55,8 +54,8 @@ final class WaterfallModel: NSObject {
             params.waterfall.observe(\.gradientIndex) { [weak self] _, _ in self?.enqueue(.gradient) }
         ]
         preferences = [
-            Defaults.observe(\.spectrumBackground, options: [.new]) { [weak self] _ in self?.enqueue(.background) },
-            Defaults.observe(\.waterfallEnabled, options: [.new]) { [weak self] _ in self?.enqueue(.enabled) }
+            PreferenceObservation([AppPreferences.spectrumBackground.key]) { [weak self] in self?.enqueue(.background) },
+            PreferenceObservation([AppPreferences.waterfallEnabled.key]) { [weak self] in self?.enqueue(.enabled) }
         ]
         refresh(.band)
         refresh(.gradient)
@@ -81,7 +80,7 @@ final class WaterfallModel: NSObject {
         case .gradient:
             gradient = WaterfallGradient(index: params.waterfall.gradientIndex)
         case .background:
-            background = Defaults.spectrumBackground
+            background = UserDefaults.standard[AppPreferences.spectrumBackground]
         case .enabled:
             enabled = UserDefaults.standard[AppPreferences.waterfallEnabled]
         }

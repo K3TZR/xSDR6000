@@ -8,7 +8,6 @@
 
 import Cocoa
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 struct DbLegendView: View {
@@ -20,8 +19,8 @@ struct DbLegendView: View {
         DbLegend(
             minimum: model.minimumDbm,
             maximum: model.maximumDbm,
-            labelColor: Color(nsColor: Defaults.dbLegend),
-            gridColor: Color(nsColor: Defaults.gridLine),
+            labelColor: Color(nsColor: UserDefaults.standard[AppPreferences.dbLegend]),
+            gridColor: Color(nsColor: UserDefaults.standard[AppPreferences.gridLine]),
             spacings: UserDefaults.standard[AppPreferences.dbLegendSpacings],
             adjustLevel: model.adjustLevel
         )

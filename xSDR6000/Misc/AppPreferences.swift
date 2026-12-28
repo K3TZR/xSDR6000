@@ -19,6 +19,21 @@ extension UserDefaults {
         set { set(newValue, forKey: preference.key) }
     }
 
+    /// Existing colors are keyed archives. Restrict decoding to NSColor and its subclasses.
+    subscript(_ preference: Preference<NSColor>) -> NSColor {
+        get {
+            guard let data = data(forKey: preference.key),
+                  let color = try? NSKeyedUnarchiver.unarchivedObject(ofClass: NSColor.self, from: data)
+            else { return preference.defaultValue }
+            return color
+        }
+        set {
+            guard let data = try? NSKeyedArchiver.archivedData(withRootObject: newValue, requiringSecureCoding: true)
+            else { return }
+            set(data, forKey: preference.key)
+        }
+    }
+
     /// Clearing a saved radio or account removes the key from the persistent domain.
     subscript(_ preference: Preference<String?>) -> String? {
         get { string(forKey: preference.key) ?? preference.defaultValue }
@@ -29,6 +44,39 @@ extension UserDefaults {
                 removeObject(forKey: preference.key)
             }
         }
+    }
+}
+
+/// Observes only the requested defaults keys. Release the token to stop observing.
+/// KVO delivers changes on the writer's thread, so UI work must hop to the main actor.
+final class PreferenceObservation: NSObject {
+    private let store: UserDefaults
+    private let keys: Set<String>
+    private let onChange: () -> Void
+
+    init(_ keys: [String], store: UserDefaults = .standard, onChange: @escaping () -> Void) {
+        self.store = store
+        self.keys = Set(keys)
+        self.onChange = onChange
+        super.init()
+        for key in self.keys {
+            store.addObserver(self, forKeyPath: key, options: [], context: nil)
+        }
+    }
+
+    deinit {
+        for key in keys {
+            store.removeObserver(self, forKeyPath: key)
+        }
+    }
+
+    override func observeValue(forKeyPath keyPath: String?, of object: Any?,
+                               change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
+        guard let keyPath, keys.contains(keyPath) else {
+            super.observeValue(forKeyPath: keyPath, of: object, change: change, context: context)
+            return
+        }
+        onChange()
     }
 }
 
@@ -86,7 +134,7 @@ enum AppPreferences {
     static let waterfallEnabled = Preference("waterfallEnabled", true)
 
     /// Register fallback values without writing over saved preferences.
-    /// Optional strings remain absent and the legacy color bridge supplies NSColor defaults.
+    /// Optional strings remain absent and colors fall back to their declared values.
     static func registerDefaults(in store: UserDefaults = .standard) {
         store.register(defaults: [
             cwxViewOpen.key: cwxViewOpen.defaultValue,

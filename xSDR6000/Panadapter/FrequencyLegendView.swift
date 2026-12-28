@@ -8,7 +8,6 @@
 
 import Cocoa
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 struct FrequencyLegendView: View {
@@ -83,9 +82,10 @@ struct FrequencyLegendView: View {
             }
         }
 
+        let notchPreference = model.radio.tnfsEnabled ? AppPreferences.tnfActive : AppPreferences.tnfInactive
+        let notchColor = UserDefaults.standard[notchPreference].withAlphaComponent(1)
         return FrequencyLegend(start: start, end: end, bandwidth: bandwidth, spacing: ticks.spacing, format: ticks.format,
-                                     slices: slices, notches: notches, bands: bands,
-                                     notchColor: Color(nsColor: (model.radio.tnfsEnabled ? Defaults.tnfActive : Defaults.tnfInactive).withAlphaComponent(1)))
+                               slices: slices, notches: notches, bands: bands, notchColor: Color(nsColor: notchColor))
     }
 }
 
@@ -112,13 +112,13 @@ private struct FrequencyLegend: View {
     let notches: [Notch]
     let bands: [BandMark]
     let notchColor: Color
-    private let labelColor = Color(nsColor: Defaults.frequencyLegend)
-    private let gridColor = Color(nsColor: Defaults.gridLine)
-    private let filterColor = Color(nsColor: Defaults.sliceFilter.withAlphaComponent(0.5))
-    private let activeColor = Color(nsColor: Defaults.sliceActive)
-    private let inactiveColor = Color(nsColor: Defaults.sliceInactive)
-    private let edgeColor = Color(nsColor: Defaults.markerEdge)
-    private let segmentColor = Color(nsColor: Defaults.markerSegment)
+    private let labelColor = Color(nsColor: UserDefaults.standard[AppPreferences.frequencyLegend])
+    private let gridColor = Color(nsColor: UserDefaults.standard[AppPreferences.gridLine])
+    private let filterColor = Color(nsColor: UserDefaults.standard[AppPreferences.sliceFilter].withAlphaComponent(0.5))
+    private let activeColor = Color(nsColor: UserDefaults.standard[AppPreferences.sliceActive])
+    private let inactiveColor = Color(nsColor: UserDefaults.standard[AppPreferences.sliceInactive])
+    private let edgeColor = Color(nsColor: UserDefaults.standard[AppPreferences.markerEdge])
+    private let segmentColor = Color(nsColor: UserDefaults.standard[AppPreferences.markerSegment])
 
     var body: some View {
         Canvas { context, size in

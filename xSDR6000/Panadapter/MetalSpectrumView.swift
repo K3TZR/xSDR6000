@@ -1,6 +1,5 @@
 import MetalKit
 import SwiftUI
-import SwiftyUserDefaults
 import xLib6000
 
 // The radio streams directly to the renderer for the lifetime of this Metal view.
@@ -31,7 +30,7 @@ struct MetalSpectrumView: NSViewRepresentable {
         view.isPaused = true
         view.enableSetNeedsDisplay = false
         view.compositingFilter = CIFilter(name: "CIDifferenceBlendMode")
-        let renderer = PanadapterRenderer(view: view, clearColor: Defaults.spectrumBackground)
+        let renderer = PanadapterRenderer(view: view, clearColor: UserDefaults.standard[AppPreferences.spectrumBackground])
         renderer.setup(device: device)
         context.coordinator.renderer = renderer
         model.panadapter.delegate = renderer
@@ -43,9 +42,9 @@ struct MetalSpectrumView: NSViewRepresentable {
         guard let renderer = coordinator.renderer else { return }
         if coordinator.lastRevision != spectrumRevision {
             coordinator.lastRevision = spectrumRevision
-            renderer.updateColor(spectrumColor: Defaults.spectrum, fillLevel: model.panadapter.fillLevel,
-                                 fillColor: Defaults.spectrum)
-            renderer.clearColor(Defaults.spectrumBackground)
+            let spectrum = UserDefaults.standard[AppPreferences.spectrum]
+            renderer.updateColor(spectrumColor: spectrum, fillLevel: model.panadapter.fillLevel, fillColor: spectrum)
+            renderer.clearColor(UserDefaults.standard[AppPreferences.spectrumBackground])
         }
         guard size.width > 1, size.height > FrequencyLegendView.stripHeight else {
             view.isPaused = true
