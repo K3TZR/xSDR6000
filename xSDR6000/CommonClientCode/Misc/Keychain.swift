@@ -11,95 +11,43 @@ import Foundation
 import Security
 
 final class Keychain {
-  
-  static func set(_ service: String, account: String, data: String) {
-    var item: SecKeychainItem?
-    
-    var status = SecKeychainFindGenericPassword(
-      nil,
-      UInt32(service.utf8.count),
-      service,
-      UInt32(account.utf8.count),
-      account,
-      nil,
-      nil,
-      &item)
-    
-    if status != noErr && status != errSecItemNotFound {
-      print("Error finding keychain item to modify: \(status), \(SecCopyErrorMessageString(status, nil) ?? "" as CFString)")
-      return
+    private static func query(_ service: String, account: String) -> [String: Any] {
+        [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account
+        ]
     }
-    
-    if item != nil {
-      status = SecKeychainItemModifyContent(item!, nil, UInt32(data.utf8.count), data)
-    } else {
-      status = SecKeychainAddGenericPassword(
-        nil,
-        UInt32(service.utf8.count),
-        service,
-        UInt32(account.utf8.count),
-        account,
-        UInt32(data.utf8.count),
-        data,
-        nil)
+
+    static func set(_ service: String, account: String, data: String) {
+        var item = query(service, account: account)
+        let value = Data(data.utf8)
+        let changes = [kSecValueData as String: value]
+        var status = SecItemUpdate(item as CFDictionary, changes as CFDictionary)
+        if status == errSecItemNotFound {
+            item[kSecValueData as String] = value
+            status = SecItemAdd(item as CFDictionary, nil)
+        }
+        if status != errSecSuccess {
+            print("Error setting keychain item: \(status)")
+        }
     }
-    
-    if status != noErr {
-      print("Error setting keychain item: \(SecCopyErrorMessageString(status, nil) ?? "" as CFString)")
+
+    static func get(_ service: String, account: String) -> String? {
+        var item = query(service, account: account)
+        item[kSecReturnData as String] = true
+        item[kSecMatchLimit as String] = kSecMatchLimitOne
+        var result: CFTypeRef?
+        guard SecItemCopyMatching(item as CFDictionary, &result) == errSecSuccess,
+              let data = result as? Data else { return nil }
+        return String(data: data, encoding: .utf8)
     }
-  }
-  
-  static func get(_ service: String, account: String) -> String? {
-    var passwordLength: UInt32 = 0
-    var password: UnsafeMutableRawPointer?
-    
-    let status = SecKeychainFindGenericPassword(
-      nil,
-      UInt32(service.utf8.count),
-      service,
-      UInt32(account.utf8.count),
-      account,
-      &passwordLength,
-      &password,
-      nil)
-    
-    if status == errSecSuccess {
-      guard password != nil else { return nil }
-      let result = NSString(bytes: password!, length: Int(passwordLength), encoding: String.Encoding.utf8.rawValue) as String?
-      SecKeychainItemFreeContent(nil, password)
-      return result
+
+    static func delete(_ service: String, account: String) {
+        let item = query(service, account: account)
+        let status = SecItemDelete(item as CFDictionary)
+        if status != errSecSuccess && status != errSecItemNotFound {
+            print("Error deleting keychain item: \(status)")
+        }
     }
-    
-    return nil
-  }
-  
-  static func delete(_ service: String, account: String) {
-    var item: SecKeychainItem?
-    
-    var status = SecKeychainFindGenericPassword(
-      nil,
-      UInt32(service.utf8.count),
-      service,
-      UInt32(account.utf8.count),
-      account,
-      nil,
-      nil,
-      &item)
-    
-    if status == errSecItemNotFound {
-      return
-    }
-    
-    if status != noErr {
-      print("Error finding keychain item to delete: \(SecCopyErrorMessageString(status, nil) ?? "" as CFString)")
-    }
-    
-    if item != nil {
-      status = SecKeychainItemDelete(item!)
-    }
-    
-    if status != noErr {
-      print("Error deleting keychain item: \(SecCopyErrorMessageString(status, nil) ?? "" as CFString)")
-    }
-  }
 }

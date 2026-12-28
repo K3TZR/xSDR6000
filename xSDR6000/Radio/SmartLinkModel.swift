@@ -67,6 +67,11 @@ final class SmartLinkModel: RadioPickerDelegate, WanManagerDelegate {
         DispatchQueue.main.async { [weak self] in self?.smartLinkIsLoggedIn = loggedIn }
     }
 
+    nonisolated func showLogin(_ login: Auth0Login) {
+        // An automatic login can begin before the session has finished initializing.
+        DispatchQueue.main.async { [weak self] in self?.session?.presentation.showLogin(login) }
+    }
+
     nonisolated func showRadioPicker() {
         DispatchQueue.main.async { [weak self] in self?.session?.showPicker() }
     }

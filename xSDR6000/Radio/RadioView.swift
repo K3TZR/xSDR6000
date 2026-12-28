@@ -26,7 +26,7 @@ struct RadioView: View {
                 SideView(model: side)
             }
         }
-        .navigationTitle(model.session?.windowTitle ?? AppDelegate.kAppName)
+        .navigationTitle(model.session?.windowTitle ?? "")
         .background(WindowAttachment(quitOnClose: true, attach: model.attach))
         .modifier(RadioSheets(presentation: model.session?.presentation))
         .toolbar(id: "RadioToolbar") {

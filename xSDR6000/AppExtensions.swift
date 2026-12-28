@@ -12,7 +12,7 @@ import simd
 
 typealias NCtr = NotificationCenter
 
-extension NSColor: DefaultsSerializable {}
+extension NSColor: @retroactive DefaultsSerializable {}
 
 // swiftlint:disable opening_brace colon
 extension DefaultsKeys {    

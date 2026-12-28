@@ -82,10 +82,9 @@
 		91E478D623B666EE004DA6A7 /* ProfilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787123B666EE004DA6A7 /* ProfilesView.swift */; };
 		91E478D723B666EE004DA6A7 /* AppExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787223B666EE004DA6A7 /* AppExtensions.swift */; };
 		91E478D923B666EE004DA6A7 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787723B666EE004DA6A7 /* Keychain.swift */; };
-		91E478E123B666EE004DA6A7 /* Auth0ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788223B666EE004DA6A7 /* Auth0ViewController.swift */; };
+		91E478E123B666EE004DA6A7 /* Auth0LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788223B666EE004DA6A7 /* Auth0LoginView.swift */; };
 		91E478E423B666EE004DA6A7 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788623B666EE004DA6A7 /* HelpView.swift */; };
 		91E4790323B667BE004DA6A7 /* SwiftyUserDefaults in Frameworks */ = {isa = PBXBuildFile; productRef = 91E4790223B667BE004DA6A7 /* SwiftyUserDefaults */; };
-		91E4793123B69A2A004DA6A7 /* RadioPicker.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91E4792623B69A2A004DA6A7 /* RadioPicker.storyboard */; };
 		9FFE511130E0692100185B35 /* LogViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511030E0692100185B35 /* LogViewerView.swift */; };
 		9FFE511330E06F4100185B35 /* PreferencesSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511230E06F4100185B35 /* PreferencesSupport.swift */; };
 		9FFE511530E072F500185B35 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511430E072F500185B35 /* PreferencesView.swift */; };
@@ -206,9 +205,8 @@
 		91E4787223B666EE004DA6A7 /* AppExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppExtensions.swift; sourceTree = "<group>"; };
 		91E4787423B666EE004DA6A7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		91E4787723B666EE004DA6A7 /* Keychain.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
-		91E4788223B666EE004DA6A7 /* Auth0ViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Auth0ViewController.swift; sourceTree = "<group>"; };
+		91E4788223B666EE004DA6A7 /* Auth0LoginView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Auth0LoginView.swift; sourceTree = "<group>"; };
 		91E4788623B666EE004DA6A7 /* HelpView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
-		91E4792723B69A2A004DA6A7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = RadioPicker.storyboard; sourceTree = "<group>"; };
 		9FFE511030E0692100185B35 /* LogViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewerView.swift; sourceTree = "<group>"; };
 		9FFE511230E06F4100185B35 /* PreferencesSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesSupport.swift; sourceTree = "<group>"; };
 		9FFE511430E072F500185B35 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
@@ -522,7 +520,7 @@
 			isa = PBXGroup;
 			children = (
 				91534CB1244C9A3000F9895F /* RadioPickerView.swift */,
-				91E4788223B666EE004DA6A7 /* Auth0ViewController.swift */,
+				91E4788223B666EE004DA6A7 /* Auth0LoginView.swift */,
 			);
 			path = RadioPicker;
 			sourceTree = "<group>";
@@ -545,7 +543,6 @@
 		91E4791F23B69A2A004DA6A7 /* Base.lproj */ = {
 			isa = PBXGroup;
 			children = (
-				91E4792623B69A2A004DA6A7 /* RadioPicker.storyboard */,
 			);
 			path = Base.lproj;
 			sourceTree = "<group>";
@@ -561,7 +558,6 @@
 				91E477EE23B66661004DA6A7 /* Frameworks */,
 				91E477EF23B66661004DA6A7 /* Resources */,
 				91E4791C23B691B0004DA6A7 /* Embed Frameworks */,
-				91A7ED3325BF79A1003C24D0 /* SwiftLint */,
 			);
 			buildRules = (
 			);
@@ -624,7 +620,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				91E4793123B69A2A004DA6A7 /* RadioPicker.storyboard in Resources */,
 				91E4789723B666EE004DA6A7 /* Filters.plist in Resources */,
 				91E478B223B666EE004DA6A7 /* Basic.tex in Resources */,
 				91E4789B23B666EE004DA6A7 /* xSDR6000.pdf in Resources */,
@@ -643,28 +638,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		91A7ED3325BF79A1003C24D0 /* SwiftLint */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = SwiftLint;
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "if which swiftlint >/dev/null; then\n  swiftlint\nelse\n  echo \"warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint\"\nfi\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		91E477ED23B66661004DA6A7 /* Sources */ = {
@@ -741,7 +714,7 @@
 				91E478D623B666EE004DA6A7 /* ProfilesView.swift in Sources */,
 				91E478CA23B666EE004DA6A7 /* FlagModeView.swift in Sources */,
 				91E4789823B666EE004DA6A7 /* OpusPlayer.swift in Sources */,
-				91E478E123B666EE004DA6A7 /* Auth0ViewController.swift in Sources */,
+				91E478E123B666EE004DA6A7 /* Auth0LoginView.swift in Sources */,
 				91E478A123B666EE004DA6A7 /* FiltersPrefsView.swift in Sources */,
 				9FFE511130E0692100185B35 /* LogViewerView.swift in Sources */,
 				91E478AD23B666EE004DA6A7 /* WaterfallRenderer.swift in Sources */,
@@ -760,17 +733,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXVariantGroup section */
-		91E4792623B69A2A004DA6A7 /* RadioPicker.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				91E4792723B69A2A004DA6A7 /* Base */,
-			);
-			name = RadioPicker.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		91E477FF23B66661004DA6A7 /* Debug */ = {

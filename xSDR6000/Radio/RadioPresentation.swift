@@ -5,12 +5,14 @@ import SwiftyUserDefaults
 final class RadioPresentation {
     enum Sheet: Identifiable {
         case startup
+        case login(Auth0Login)
         case picker(RadioPickerModel)
         case choice(Choice)
 
         var id: String {
             switch self {
             case .startup: "startup"
+            case .login(let login): login.state
             case .picker: "picker"
             case .choice(let choice): choice.id.uuidString
             }
@@ -28,13 +30,17 @@ final class RadioPresentation {
     weak var account: SmartLinkModel?
     private(set) var sheet: Sheet?
     private var dismissing = false
-    private var queued: Sheet?
+    private var queued: [Sheet] = []
     private var afterDismissal: (() -> Void)?
     private var response: CheckedContinuation<Int?, Never>?
     private var choiceID: UUID?
 
     func showStartup() {
         if Defaults.showStartupMessage { present(.startup) }
+    }
+
+    func showLogin(_ login: Auth0Login) {
+        present(.login(login))
     }
 
     func showPicker() {
@@ -47,7 +53,7 @@ final class RadioPresentation {
 
     private func present(_ next: Sheet) {
         if dismissing || sheet != nil {
-            queued = next
+            queued.append(next)
         } else {
             sheet = next
         }
@@ -79,7 +85,7 @@ final class RadioPresentation {
 
     private func cancel(_ id: UUID) {
         guard choiceID == id else { return }
-        if case .choice = queued { queued = nil }
+        queued.removeAll { $0.id == id.uuidString }
         if case .choice = sheet { dismiss() } else { finish(nil) }
     }
 
@@ -95,13 +101,13 @@ final class RadioPresentation {
         sheet = nil
         if case .choice = current { finish(index) }
         if case .picker = current { account?.picker = nil }
+        if case .login(let login) = current, login.showPickerOnDismiss { showPicker() }
     }
 
     // SwiftUI finishes removing the old sheet before another sheet or Auth0 can open.
     func didDismiss() {
         dismissing = false
-        sheet = queued
-        queued = nil
+        if !queued.isEmpty { sheet = queued.removeFirst() }
         let action = afterDismissal
         afterDismissal = nil
         action?()
@@ -118,6 +124,8 @@ struct RadioSheets: ViewModifier {
             switch sheet {
             case .startup:
                 StartupMessage { presentation?.dismiss() }
+            case .login(let login):
+                Auth0LoginView(login: login) { presentation?.dismiss() }
             case .picker(let model):
                 RadioPickerView(model: model) { presentation?.dismiss() }
             case .choice(let choice):

@@ -65,16 +65,19 @@ public final class RadioManager: NSObject {
     
     func smartLinkLogin(showPicker: Bool = true) {
         // instantiate the WanManager
-        _wanManager = WanManager(delegate: _delegate)
+        let manager = WanManager(delegate: _delegate)
+        _wanManager = manager
         
         // attempt a SmartLink login using existing credentials
-        if _wanManager!.smartLinkLogin( Defaults.userEmail) {
+        if manager.smartLinkLogin(Defaults.userEmail) {
             Defaults.smartLinkWasLoggedIn = true
             _delegate.setLoggedIn(true)
             if showPicker { _delegate.showRadioPicker() }
             
         } else {
-            _wanManager!.presentAuth0Sheet(showPickerOnDismiss: showPicker || Defaults.defaultRadio != nil)
+            _delegate.showLogin(.init(showPickerOnDismiss: showPicker || Defaults.defaultRadio != nil) { [weak manager] id, refresh in
+                manager?.setTokens(idToken: id, refreshToken: refresh)
+            })
         }
     }
     
@@ -141,11 +144,18 @@ public final class RadioManager: NSObject {
                 // get the Cmd Line parameters
                 //        let parameters = $0[SupportingAppKeys.kParameters] as! String
                 
-                // schedule the launch
-                _log("\(appName) launched with delay of \(delay)", .info, #function, #file, #line)
-                DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + .seconds( delay )) {
-                    // should there be the ability to add parameters???
-                    NSWorkspace.shared.launchApplication(appName)
+                guard !appName.isEmpty else { return }
+                DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(delay)) {
+                    // Preferences store app names, so let Launch Services resolve them by name.
+                    let launcher = Process()
+                    launcher.executableURL = URL(fileURLWithPath: "/usr/bin/open")
+                    launcher.arguments = ["-a", appName]
+                    do {
+                        try launcher.run()
+                    } catch {
+                        Logger.sharedInstance.logMessage("Could not launch \(appName): \(error.localizedDescription)",
+                                                         .error, #function, #file, #line)
+                    }
                 }
             }
         })

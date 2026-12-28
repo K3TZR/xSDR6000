@@ -111,11 +111,12 @@ final class CWModel {
 
     private func observe<Value>(_ source: Transmit, _ key: KeyPath<Transmit, Value>,
                                 _ local: ReferenceWritableKeyPath<CWModel, Value>) {
-        observations.append(source.observe(key) { [weak self] _, _ in
-            DispatchQueue.main.async {
-                guard let self, let current = self.transmit else { return }
-                self[keyPath: local] = current[keyPath: key]
-            }
+        let refresh: @MainActor @Sendable () -> Void = { [weak self] in
+            guard let self, let current = self.transmit else { return }
+            self[keyPath: local] = current[keyPath: key]
+        }
+        observations.append(source.observe(key) { _, _ in
+            DispatchQueue.main.async(execute: refresh)
         })
         self[keyPath: local] = source[keyPath: key]
     }

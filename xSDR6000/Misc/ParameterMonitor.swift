@@ -13,11 +13,13 @@ struct ParameterMonitor: View {
     @State private var readings = ParameterReadings()
 
     var body: some View {
-        VStack(spacing: 1) {
+        VStack(spacing: 0) {
             readings.voltage.label.help("Voltage")
             readings.temperature.label.help("PA Temp")
         }
-        .font(.system(size: 11, design: .monospaced))
+        .font(.system(.caption2, design: .monospaced))
+        .background(.quaternary, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
         .accessibilityElement(children: .contain)
     }
 }
@@ -26,12 +28,13 @@ struct ParameterMonitor: View {
 private final class ParameterReadings: NSObject {
     struct Reading {
         var text = "----"
-        var color = Color.green
+        var color = Color.clear
 
         @MainActor var label: some View {
             Text(verbatim: text)
-                .frame(width: 68, height: 13)
-                .background(color.opacity(0.5))
+                .frame(minWidth: 76, minHeight: 13)
+                .padding(.vertical, 1)
+                .background(color.opacity(0.14))
         }
     }
 
@@ -60,9 +63,9 @@ private final class ParameterReadings: NSObject {
         DispatchQueue.main.async { [weak self] in
             switch name {
             case xLib6000.Meter.ShortName.voltageAfterFuse.rawValue:
-                self?.voltage = Reading(text: text + " v", color: color)
+                self?.voltage = Reading(text: text + " V", color: color)
             case xLib6000.Meter.ShortName.temperaturePa.rawValue:
-                self?.temperature = Reading(text: text + " c", color: color)
+                self?.temperature = Reading(text: text + " °C", color: color)
             default:
                 break
             }

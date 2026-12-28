@@ -21,6 +21,7 @@ protocol WanManagerDelegate: AnyObject {
     var smartLinkWasLoggedIn    : Bool { get set}
     func setLoggedIn(_ loggedIn: Bool)
     
+    func showLogin(_ login: Auth0Login)
     func smartLinkTestResults(results: WanTestConnectionResults)
     func smartLinkConnectionReady(handle: String, serial: String)
     func smartLinkUserSettings(name: String?, call: String?)
@@ -30,7 +31,7 @@ protocol WanManagerDelegate: AnyObject {
     // swiftlint:enable colon
 }
 
-public final class WanManager: WanServerDelegate, Auth0Delegate {  
+public final class WanManager: WanServerDelegate {
     
     // swiftlint:disable colon
     // ----------------------------------------------------------------------------
@@ -43,8 +44,6 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
     
     private weak var _delegate          : WanManagerDelegate!
     
-    private var _auth0ViewController    : Auth0ViewController?
-    private var showPickerOnDismiss = false
     private let _log                    = Logger.sharedInstance.logMessage
     private var _previousIdToken        : IdToken? = nil
     private var _imageRequestId         : UUID?
@@ -91,18 +90,6 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
         _delegate.setLoggedIn(false)
         _wanServer?.disconnect()
         _wanServer = nil
-    }
-    
-    /// Open the Auth0 Sheet
-    ///
-    public func presentAuth0Sheet(showPickerOnDismiss: Bool) {
-        self.showPickerOnDismiss = showPickerOnDismiss
-        if let window = NSApplication.shared.mainWindow {
-            let auth0Storyboard = NSStoryboard(name: "RadioPicker", bundle: nil)
-            _auth0ViewController = auth0Storyboard.instantiateController(withIdentifier: "Auth0Login") as? Auth0ViewController
-            _auth0ViewController!.delegate = self
-            window.contentViewController!.presentAsSheet(_auth0ViewController!)
-        }
     }
     
     /// Open a SmartLink connection to a Radio
@@ -173,10 +160,10 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
         
         // create & populate the dictionary
         var dict = [String: String]()
-        dict["client_id"] = Auth0ViewController.kClientId
+        dict["client_id"] = Auth0Login.clientID
         dict["grant_type"] = "urn:ietf:params:oauth:grant-type:jwt-bearer"
         dict["refresh_token"] = refreshToken
-        dict["target"] = Auth0ViewController.kClientId
+        dict["target"] = Auth0Login.clientID
         dict["scope"] = "openid email given_name family_name picture"
         
         // try to obtain the data
@@ -222,7 +209,7 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
             // attempt to decode it
             let jwt = try decode(jwt: idToken!)
             // is it valid?
-            let result = IDTokenValidation(issuer: Auth0ViewController.kAuth0Domain, audience: Auth0ViewController.kClientId).validate(jwt)
+            let result = IDTokenValidation(issuer: Auth0Login.domain, audience: Auth0Login.clientID).validate(jwt)
             if result == nil {
                 // YES, is there an email?
                 if let email = jwt.claim(name: "email").string {
@@ -262,7 +249,7 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
     }
     
     // ----------------------------------------------------------------------------
-    // MARK: - Auth0Delegate methods
+    // MARK: - SmartLink authentication
     
     /// Set the id and refresh token
     ///
@@ -271,29 +258,22 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
     ///   - refreshToken:   refresh Token string
     ///
     func setTokens(idToken: String, refreshToken: String) {
-        if isValidIdToken(idToken) {
+        if isValidIdToken(idToken), let email = _delegate.userEmail {
             
             // save the Refresh Token (in Keychain)
-            Keychain.set(kService, account: _delegate.userEmail!, data: refreshToken)
+            Keychain.set(kService, account: email, data: refreshToken)
             
             // save Id Token & note that we are logged in
             _previousIdToken = idToken
             _log("WanManager, SmartLink login: tokens received", .error, #function, #file, #line)
             
-            if _wanServer!.connect(appName: AppDelegate.kAppName, platform: "macOS", idToken: idToken) {
+            if _wanServer?.connect(appName: AppDelegate.kAppName, platform: "macOS", idToken: idToken) == true {
                 _delegate.smartLinkWasLoggedIn = true
                 _delegate.setLoggedIn(true)
             }
         }
     }
     
-    func dismissAuth0Sheet() {
-        _auth0ViewController!.dismiss(nil)
-        _auth0ViewController = nil
-        _log("WanManager, Auth0 view unloaded", .error, #function, #file, #line)
-        
-        if showPickerOnDismiss { _delegate.showRadioPicker() }
-    }
     
     // ----------------------------------------------------------------------------
     // MARK: - WanServerDelegate methods

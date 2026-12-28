@@ -5,7 +5,7 @@ struct RadioToolbar: CustomizableToolbarContent {
 
     var body: some CustomizableToolbarContent {
         ToolbarItem(id: "connect") {
-            Button(model.connectionTitle, action: model.toggleConnection)
+            Button(model.connectionTitle) { model.toggleConnection() }
                 .help("Connect / Disconnect")
         }
         ToolbarSpacer(.flexible)
@@ -29,6 +29,7 @@ struct RadioToolbar: CustomizableToolbarContent {
                 .help("Markers On/Off")
                 .disabled(!model.isConnected)
         }
+        ToolbarSpacer(.fixed)
         ToolbarItem(id: "macAudioEnabled") {
             Toggle("Mac Audio", isOn: Binding(get: { model.macAudioActive }, set: {
                 model.macAudioActive = $0
@@ -40,7 +41,8 @@ struct RadioToolbar: CustomizableToolbarContent {
         }
         ToolbarSpacer(.flexible)
         ToolbarItem(id: "lineoutMute") {
-            MuteButton(mute: model.controls?.lineoutMute, title: "Mute Lineout")
+            MuteButton(mute: model.controls?.lineoutMute, title: "Mute Lineout",
+                       symbol: "speaker.wave.2", mutedSymbol: "speaker.slash")
         }
         ToolbarItem(id: "lineoutGain") {
             Slider(value: model.controls?.lineoutGain.slider ?? .constant(50), in: 0...100) {
@@ -53,7 +55,8 @@ struct RadioToolbar: CustomizableToolbarContent {
         }
         ToolbarSpacer(.flexible)
         ToolbarItem(id: "headphoneMute") {
-            MuteButton(mute: model.controls?.headphoneMute, title: "Mute Headphones")
+            MuteButton(mute: model.controls?.headphoneMute, title: "Mute Headphones",
+                       symbol: "headphones", mutedSymbol: "headphones.slash")
         }
         ToolbarItem(id: "headphoneGain") {
             Slider(value: model.controls?.headphoneGain.slider ?? .constant(50), in: 0...100) {
@@ -64,13 +67,19 @@ struct RadioToolbar: CustomizableToolbarContent {
             .help("Headphone Gain")
             .disabled(!model.isConnected)
         }
+        ToolbarSpacer(.fixed)
         ToolbarItem(id: "VoltageTemp") {
             ParameterMonitor()
         }
+        .sharedBackgroundVisibility(.hidden)
+        ToolbarSpacer(.fixed)
         ToolbarItem(id: "sideEnabled") {
-            Toggle("Side", isOn: Binding(get: { model.sideViewOpen }, set: model.changeSide))
-                .toggleStyle(.button)
-                .help("Sidebar On/Off")
+            Toggle("Sidebar", systemImage: "sidebar.right", isOn: Binding(
+                get: { model.sideViewOpen }, set: model.changeSide
+            ))
+            .labelStyle(.iconOnly)
+            .toggleStyle(.button)
+            .help(model.sideViewOpen ? "Hide Sidebar" : "Show Sidebar")
         }
         ToolbarItem(id: "fdxEnabled") {
             Toggle("FDX", isOn: model.controls?.fullDuplexEnabled.binding ?? .constant(false))
@@ -92,11 +101,13 @@ struct RadioToolbar: CustomizableToolbarContent {
 private struct MuteButton: View {
     let mute: RadioValue<Bool>?
     let title: LocalizedStringKey
+    let symbol: String
+    let mutedSymbol: String
 
     var body: some View {
         Toggle(isOn: mute?.binding ?? .constant(false)) {
-            Image(nsImage: NSImage(named: mute?.value == true ? NSImage.statusUnavailableName : NSImage.statusAvailableName) ?? NSImage())
-                .accessibilityLabel(Text(title))
+            Label(title, systemImage: mute?.value == true ? mutedSymbol : symbol)
+                .labelStyle(.iconOnly)
         }
         .toggleStyle(.button)
         .help(Text(title))

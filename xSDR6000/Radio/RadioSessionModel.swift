@@ -27,10 +27,9 @@ final class RadioSessionModel: NSObject {
     private let log = Logger.sharedInstance.logMessage
 
     var windowTitle: String {
-        let app = "\(AppDelegate.kAppName) v\(Logger.sharedInstance.version.string)"
-        guard let radio else { return app }
+        guard let radio else { return "" }
         let location = radio.packet.isWan ? "SmartLink" : "Local"
-        return "\(radio.packet.nickname) v\(radio.version.longString) \(location)         \(app)"
+        return "\(radio.packet.nickname) v\(radio.version.string) \(location)"
     }
 
     init(manager: RadioManager, toolbar: RadioToolbarModel) {

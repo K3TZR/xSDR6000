@@ -128,11 +128,12 @@ final class PhoneModel {
                                 _ keys: [ReferenceWritableKeyPath<Transmit, Value>],
                                 storingIn values: ReferenceWritableKeyPath<PhoneModel, Values<Value>>) {
         for key in keys {
-            observations.append(source.observe(key) { [weak self] _, _ in
-                DispatchQueue.main.async {
-                    guard let self, let current = self.transmit else { return }
-                    self[keyPath: values][key] = current[keyPath: key]
-                }
+            let refresh: @MainActor @Sendable () -> Void = { [weak self] in
+                guard let self, let current = self.transmit else { return }
+                self[keyPath: values][key] = current[keyPath: key]
+            }
+            observations.append(source.observe(key) { _, _ in
+                DispatchQueue.main.async(execute: refresh)
             })
             self[keyPath: values][key] = source[keyPath: key]
         }

@@ -11,7 +11,7 @@ import Cocoa
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
 
-  static let kAppName = "xSDR6000"
+  nonisolated static let kAppName = "xSDR6000"
 
   let radio = RadioWindowModel()
 

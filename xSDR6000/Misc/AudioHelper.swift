@@ -49,7 +49,7 @@ public final class AudioHelper {
     
     var propertyAddress = AudioObjectPropertyAddress(mSelector: direction == .input ? kAudioHardwarePropertyDefaultInputDevice : kAudioHardwarePropertyDefaultOutputDevice,
                                                      mScope: kAudioObjectPropertyScopeGlobal,
-                                                     mElement: kAudioObjectPropertyElementMaster)
+                                                     mElement: kAudioObjectPropertyElementMain)
     // set the default device
     let error = AudioObjectSetPropertyData(AudioObjectID(kAudioObjectSystemObject),
                                            &propertyAddress,
@@ -73,7 +73,7 @@ public final class AudioHelper {
     var deviceArray = [AHAudioDevice]()
     var property = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDevices,
                                               mScope: kAudioObjectPropertyScopeGlobal,
-                                              mElement: kAudioObjectPropertyElementMaster)
+                                              mElement: kAudioObjectPropertyElementMain)
     // find the number of devices
     var size: UInt32 = 0
     var numberOfDevices = 0
@@ -159,12 +159,6 @@ public struct AHAudioDevice {
   // MARK: - Initialization
   
   init?(id: AudioDeviceID, direction: AudioHelper.Direction) {
-    var nameProperty = AudioObjectPropertyAddress(mSelector: kAudioObjectPropertyName,
-                                                  mScope: kAudioObjectPropertyScopeGlobal,
-                                                  mElement: kAudioObjectPropertyElementMaster)
-    var uniqueIDProperty = AudioObjectPropertyAddress(mSelector: kAudioDevicePropertyDeviceUID,
-                                                      mScope: kAudioObjectPropertyScopeGlobal,
-                                                      mElement: kAudioObjectPropertyElementMaster)
     self.id = id
     self.direction = direction
     
@@ -173,25 +167,10 @@ public struct AHAudioDevice {
       // save it
       asbd = physicalFormat
       
-      // get the name
-      var string = "" as CFString
-      var size = UInt32(MemoryLayout<CFString>.size)
-      guard AudioObjectGetPropertyData( id,
-                                        &nameProperty,
-                                        0,
-                                        nil,
-                                        &size,
-                                        &string ) == noErr else { return nil }
-      name = string as String
-      
-      // get the unique ID
-      guard AudioObjectGetPropertyData( id,
-                                        &uniqueIDProperty,
-                                        0,
-                                        nil,
-                                        &size,
-                                        &string ) == noErr else { return nil }
-      uniqueID = string as String
+      guard let deviceName = stringProperty(kAudioObjectPropertyName),
+            let deviceUID = stringProperty(kAudioDevicePropertyDeviceUID) else { return nil }
+      name = deviceName
+      uniqueID = deviceUID
     }
   }
   
@@ -214,6 +193,18 @@ public struct AHAudioDevice {
   // ----------------------------------------------------------------------------
   // MARK: - Private methods
   
+  private func stringProperty(_ selector: AudioObjectPropertySelector) -> String? {
+    var address = AudioObjectPropertyAddress(mSelector: selector,
+                                             mScope: kAudioObjectPropertyScopeGlobal,
+                                             mElement: kAudioObjectPropertyElementMain)
+    // Core Audio transfers ownership of the device name and UID to the caller.
+    var value: Unmanaged<CFString>?
+    var size = UInt32(MemoryLayout.size(ofValue: value))
+    guard AudioObjectGetPropertyData(id, &address, 0, nil, &size, &value) == noErr,
+          let value else { return nil }
+    return value.takeRetainedValue() as String
+  }
+
   /// Determine if this device is the Default device
   ///
   /// - Returns:                a Bool
@@ -223,7 +214,7 @@ public struct AHAudioDevice {
     var deviceID: UInt32 = 0
     var property = AudioObjectPropertyAddress(mSelector: direction == .input ? kAudioHardwarePropertyDefaultInputDevice : kAudioHardwarePropertyDefaultOutputDevice,
                                               mScope: kAudioObjectPropertyScopeGlobal,
-                                              mElement: kAudioObjectPropertyElementMaster)
+                                              mElement: kAudioObjectPropertyElementMain)
     // get the default device
     guard AudioObjectGetPropertyData( AudioObjectID(kAudioObjectSystemObject),
                                       &property,
@@ -241,7 +232,7 @@ public struct AHAudioDevice {
     var asbd = AudioStreamBasicDescription()
     var formatProperty = AudioObjectPropertyAddress(mSelector: kAudioStreamPropertyPhysicalFormat,
                                                     mScope: direction == .input ? kAudioDevicePropertyScopeInput : kAudioDevicePropertyScopeOutput,
-                                                    mElement: kAudioObjectPropertyElementMaster)
+                                                    mElement: kAudioObjectPropertyElementMain)
     // get the AudioStreamBasicDescription
     var size = UInt32(MemoryLayout<AudioStreamBasicDescription>.size)
     guard AudioObjectGetPropertyData( id,
