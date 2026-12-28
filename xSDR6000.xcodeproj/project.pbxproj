@@ -77,7 +77,6 @@
 		91E478D023B666EE004DA6A7 /* PanadapterShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786923B666EE004DA6A7 /* PanadapterShaders.metal */; };
 		91E478D123B666EE004DA6A7 /* PanafallButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786B23B666EE004DA6A7 /* PanafallButtonView.swift */; };
 		91E478D223B666EE004DA6A7 /* PanafallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786C23B666EE004DA6A7 /* PanafallView.swift */; };
-		91E478D423B666EE004DA6A7 /* Params.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786E23B666EE004DA6A7 /* Params.swift */; };
 		91E478D523B666EE004DA6A7 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4786F23B666EE004DA6A7 /* AppDelegate.swift */; };
 		91E478D623B666EE004DA6A7 /* ProfilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787123B666EE004DA6A7 /* ProfilesView.swift */; };
 		91E478D723B666EE004DA6A7 /* AppExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787223B666EE004DA6A7 /* AppExtensions.swift */; };
@@ -195,7 +194,6 @@
 		91E4786923B666EE004DA6A7 /* PanadapterShaders.metal */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.metal; path = PanadapterShaders.metal; sourceTree = "<group>"; };
 		91E4786B23B666EE004DA6A7 /* PanafallButtonView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PanafallButtonView.swift; sourceTree = "<group>"; };
 		91E4786C23B666EE004DA6A7 /* PanafallView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PanafallView.swift; sourceTree = "<group>"; };
-		91E4786E23B666EE004DA6A7 /* Params.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Params.swift; sourceTree = "<group>"; };
 		91E4786F23B666EE004DA6A7 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		91E4787123B666EE004DA6A7 /* ProfilesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProfilesView.swift; sourceTree = "<group>"; };
 		91E4787223B666EE004DA6A7 /* AppExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppExtensions.swift; sourceTree = "<group>"; };
@@ -473,7 +471,6 @@
 			children = (
 				91E4786B23B666EE004DA6A7 /* PanafallButtonView.swift */,
 				91E4786C23B666EE004DA6A7 /* PanafallView.swift */,
-				91E4786E23B666EE004DA6A7 /* Params.swift */,
 				9FFE513030E2951C00185B35 /* PanafallsView.swift */,
 			);
 			path = Panafall;
@@ -653,7 +650,6 @@
 				91E478D123B666EE004DA6A7 /* PanafallButtonView.swift in Sources */,
 				9FFE513730E29B1C00185B35 /* RadioToolbar.swift in Sources */,
 				916E98A7246196E700287335 /* WanManager.swift in Sources */,
-				91E478D423B666EE004DA6A7 /* Params.swift in Sources */,
 				91E478C923B666EE004DA6A7 /* FlagDaxView.swift in Sources */,
 				91E4788D23B666EE004DA6A7 /* TPCircularBuffer.c in Sources */,
 				9FFE511930E074D900185B35 /* ButtonPopover.swift in Sources */,

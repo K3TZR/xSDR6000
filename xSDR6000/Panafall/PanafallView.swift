@@ -11,7 +11,10 @@ import SwiftUI
 import SwiftyUserDefaults
 import xLib6000
 
+/// Displays a panadapter above its waterfall in a resizable split view.
+/// Both panes share a Metal device and the panadapter’s tuning controls.
 struct PanafallView: View {
+    /// Minimum height in points for each half of the split.
     static let minimumPaneHeight: CGFloat = 20
     private static let device = MTLCreateSystemDefaultDevice()
     let params: Params
@@ -58,6 +61,7 @@ struct PanafallView: View {
     }
 }
 
+/// Keeps both models alive across SwiftUI updates and starts and stops them together.
 @MainActor
 private final class PanafallModels {
     let panadapter: PanadapterModel
@@ -80,7 +84,7 @@ private final class PanafallModels {
     }
 }
 
-// Keep observation active for the lifetime of the mounted pane, including resizes.
+/// Ties observation to the AppKit view’s lifetime so resizing leaves subscriptions active.
 private struct SpectrumPaneBridge: NSViewRepresentable {
     let models: PanafallModels
 
@@ -100,6 +104,7 @@ private struct SpectrumPaneBridge: NSViewRepresentable {
     }
 }
 
+/// Configures the inner divider and cursor regions while passing clicks through to the spectrum.
 private final class SpectrumPaneView: NSView {
     var dividerName = ""
 
@@ -126,5 +131,36 @@ private final class SpectrumPaneView: NSView {
         strip.size.height = max(0, strip.height - FrequencyLegendView.stripHeight)
         if !isFlipped { strip.origin.y += FrequencyLegendView.stripHeight }
         addCursorRect(strip, cursor: .resizeUpDown)
+    }
+}
+
+/// Logs a message with its severity and the calling function, file, and line.
+typealias LogFunction = (String, MessageLevel, StaticString, StaticString, Int) -> Void
+
+/// Shares a radio, its paired panadapter and waterfall, and logging services across one display.
+/// Frequency bounds are computed from the panadapter each time they are read.
+public struct Params: Identifiable {
+    /// Identifies the two stream objects for the lifetime of this display.
+    public struct ID: Hashable {
+        fileprivate let panadapter: ObjectIdentifier
+        fileprivate let waterfall: ObjectIdentifier
+    }
+
+    let api: Api
+    let log: LogFunction
+    let radio: Radio
+    let panadapter: Panadapter
+    let waterfall: Waterfall
+
+    var center: Int { panadapter.center }
+    var bandwidth: Int { panadapter.bandwidth }
+    /// Lower edge of the displayed frequency range in hertz.
+    var start: Int { center - bandwidth / 2 }
+    /// Upper edge of the displayed frequency range in hertz.
+    var end: Int { center + bandwidth / 2 }
+
+    /// Uses object identity so SwiftUI creates fresh models when a connection reuses stream IDs.
+    public var id: ID {
+        ID(panadapter: ObjectIdentifier(panadapter), waterfall: ObjectIdentifier(waterfall))
     }
 }

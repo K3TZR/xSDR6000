@@ -9,6 +9,7 @@
 import SwiftUI
 import xLib6000
 
+/// Owns the settings popovers for one display so they can all close when it disappears.
 @MainActor
 final class PanafallPopovers {
     let band = ButtonPopover()
@@ -24,6 +25,8 @@ final class PanafallPopovers {
     }
 }
 
+/// Reveals controls when the pointer enters the leading edge of a panafall.
+/// The controls scroll vertically when the pane is too short to show them all.
 struct PanafallButtonView: View {
     static let width: CGFloat = 75
     let params: Params
@@ -55,6 +58,7 @@ struct PanafallButtonView: View {
     }
 }
 
+/// Groups display removal, receiver and notch creation, and settings panels.
 private struct PanafallActions: View {
     let params: Params
     let popovers: PanafallPopovers
@@ -118,6 +122,7 @@ private struct ZoomButtons: View {
     }
 }
 
+/// Presents a settings panel relative to the AppKit view behind its button.
 private struct PanelButton<Content: View>: View {
     let label: LocalizedStringKey
     let popover: ButtonPopover

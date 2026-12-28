@@ -1,6 +1,7 @@
 import SwiftUI
 import xLib6000
 
+/// Stacks one resizable panafall for each complete stream pair on the current connection.
 struct PanafallsView: View {
     @State private var model = PanafallsModel()
 
@@ -21,7 +22,8 @@ struct PanafallsView: View {
     }
 }
 
-// The first pane's background is inside the stack but outside its spectrum split.
+/// Manages divider positions for the outer stack of displays.
+/// Its anchor sits behind the first display, outside that display’s own split view.
 private struct PanafallsDividerBridge: NSViewRepresentable {
     let count: Int
 
@@ -114,12 +116,16 @@ private struct PanafallsDividerBridge: NSViewRepresentable {
     }
 }
 
+/// Matches radio stream notifications to build the ordered list of visible displays.
+/// Either stream can arrive first. A waterfall waits for its panadapter, while a
+/// panadapter that arrives first is available through the radio’s stream dictionary.
 @MainActor @Observable
 final class PanafallsModel: NSObject {
     private(set) var displays: [Params] = []
 
     private let api = Api.sharedInstance
     private let log = Logger.sharedInstance.logMessage
+    /// Waterfalls awaiting a panadapter, keyed by its stream ID and scoped to the owning radio.
     @ObservationIgnored private var pending: [PanadapterStreamId: (owner: ObjectIdentifier, waterfall: Waterfall)] = [:]
 
     override init() {
@@ -154,10 +160,12 @@ final class PanafallsModel: NSObject {
         }
     }
 
+    /// Allows legacy streams and checks client ownership on radios using the newer API.
     private func accepts(_ handle: Handle, on radio: Radio) -> Bool {
         radio.version.isOldApi || (radio.version.isNewApi && handle == api.connectionHandle)
     }
 
+    /// Adds a complete pair or replaces the existing pair in place to preserve display order.
     private func pair(_ waterfall: Waterfall, on radio: Radio) {
         let id = waterfall.panadapterId
         pending[id] = nil
@@ -176,6 +184,7 @@ final class PanafallsModel: NSObject {
         log("Waterfall added: id = \(waterfall.id.hex)", .info, #function, #file, #line)
     }
 
+    /// Drops entries matching the removed object so late notifications cannot remove a replacement stream.
     @objc private nonisolated func removed(_ note: Notification) {
         guard let object = note.object as? NSObject else { return }
         let identity = ObjectIdentifier(object)
