@@ -208,15 +208,14 @@ final class RadioPickerModel: NSObject {
     enum TestStatus { case idle, testing, success, failure }
 
     private weak var delegate: RadioPickerDelegate?
-    @ObservationIgnored private var observations: [NSKeyValueObservation] = []
     @ObservationIgnored private var timeout: Task<Void, Never>?
     private(set) var rows: [Row] = []
     private(set) var defaultID = Defaults.defaultRadio
-    private(set) var enabled = false
-    private(set) var loggedIn = false
-    private(set) var user: String?
-    private(set) var call: String?
-    private(set) var image: NSImage?
+    var enabled: Bool { delegate?.smartLinkEnabled == true }
+    var loggedIn: Bool { delegate?.smartLinkIsLoggedIn == true }
+    var user: String? { enabled ? delegate?.smartLinkUser : nil }
+    var call: String? { enabled ? delegate?.smartLinkCall : nil }
+    var image: NSImage? { enabled ? delegate?.smartLinkImage : nil }
     private(set) var testStatus = TestStatus.idle
     private(set) var failureResults: WanTestConnectionResults?
     var showFailure = false
@@ -247,29 +246,9 @@ final class RadioPickerModel: NSObject {
         NCtr.makeObserver(self, with: #selector(changed), of: .guiClientHasBeenRemoved)
         NCtr.makeObserver(self, with: #selector(changed), of: .radioHasBeenAdded)
         NCtr.makeObserver(self, with: #selector(changed), of: .radioWillBeRemoved)
-        if let controller = delegate as? MainWindowController {
-            observe(controller, \.smartLinkUser)
-            observe(controller, \.smartLinkCall)
-            observe(controller, \.smartLinkImage)
-            observe(controller, \.smartLinkIsLoggedIn)
-        }
-        refreshAccount()
         update(Discovery.sharedInstance.discoveryPackets)
     }
 
-    private func observe<Value>(_ controller: MainWindowController, _ key: KeyPath<MainWindowController, Value>) {
-        observations.append(controller.observe(key) { [weak self] _, _ in
-            DispatchQueue.main.async { self?.refreshAccount() }
-        })
-    }
-
-    private func refreshAccount() {
-        enabled = delegate?.smartLinkEnabled == true
-        loggedIn = delegate?.smartLinkIsLoggedIn == true
-        user = enabled ? delegate?.smartLinkUser : nil
-        call = enabled ? delegate?.smartLinkCall : nil
-        image = enabled ? delegate?.smartLinkImage : nil
-    }
 
     @objc private func changed(_ notification: Notification) {
         DispatchQueue.main.async { [weak self] in
@@ -303,7 +282,6 @@ final class RadioPickerModel: NSObject {
         guard enabled else { return }
         if loggedIn {
             delegate?.smartLinkLogout()
-            refreshAccount()
         } else {
             delegate?.smartLinkLogin()
         }

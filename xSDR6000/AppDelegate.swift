@@ -8,10 +8,16 @@
 
 import Cocoa
 
-@NSApplicationMain
-  final class AppDelegate: NSObject, NSApplicationDelegate {
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
 
   static let kAppName = "xSDR6000"
+
+  let radio = RadioWindowModel()
+
+  func applicationWillTerminate(_ notification: Notification) {
+    radio.shutdown()
+  }
 
   private var preferencesWindowController: PreferencesWindowController?
 

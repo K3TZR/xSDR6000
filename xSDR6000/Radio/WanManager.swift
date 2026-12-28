@@ -19,7 +19,7 @@ protocol WanManagerDelegate: AnyObject {
     
     var userEmail               : String? { get set}
     var smartLinkWasLoggedIn    : Bool { get set}
-    var smartLinkIsLoggedIn     : Bool { get set}
+    func setLoggedIn(_ loggedIn: Bool)
     
     func smartLinkTestResults(results: WanTestConnectionResults)
     func smartLinkConnectionReady(handle: String, serial: String)
@@ -88,7 +88,7 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
     ///
     public func smartLinkLogout() {
         _imageRequestId = nil
-        _delegate.smartLinkIsLoggedIn = false
+        _delegate.setLoggedIn(false)
         _wanServer?.disconnect()
         _wanServer = nil
     }
@@ -282,7 +282,7 @@ public final class WanManager: WanServerDelegate, Auth0Delegate {
             
             if _wanServer!.connect(appName: AppDelegate.kAppName, platform: "macOS", idToken: idToken) {
                 _delegate.smartLinkWasLoggedIn = true
-                _delegate.smartLinkIsLoggedIn = true
+                _delegate.setLoggedIn(true)
             }
         }
     }

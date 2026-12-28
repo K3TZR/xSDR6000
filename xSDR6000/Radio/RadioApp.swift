@@ -1,0 +1,145 @@
+import SwiftUI
+import xLib6000
+
+@main
+struct RadioApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+
+    var body: some Scene {
+        Window(AppDelegate.kAppName, id: "MainWindow") {
+            RadioView(model: delegate.radio)
+        }
+        .defaultSize(width: 945, height: 300)
+        .commands {
+            RadioCommands(delegate: delegate)
+            ToolbarCommands()
+        }
+
+        Window("Log Viewer", id: "LogViewerWindow") {
+            LogViewerWindow()
+        }
+        .defaultSize(width: 850, height: 300)
+        .defaultLaunchBehavior(.suppressed)
+
+    }
+}
+
+@MainActor @Observable
+final class RadioWindowModel: RadioSessionPresenter {
+    let toolbar = RadioToolbarModel()
+    let account = SmartLinkModel()
+    let layout = RadioLayout()
+    private let audio = AudioCoordinator()
+    private(set) var session: RadioSessionModel?
+    private(set) var miniWindows: MiniWindowCoordinator?
+    private weak var window: NSWindow?
+
+    func attach(to window: NSWindow) {
+        guard self.window !== window else { return }
+        self.window = window
+        window.isRestorable = false
+        window.setFrameAutosaveName("MainWindow")
+        miniWindows = MiniWindowCoordinator(window: window)
+        guard session == nil else { return }
+        NSColorPanel.setPickerMask(.wheelModeMask)
+        Logger.sharedInstance.version = Version()
+        let session = RadioSessionModel(manager: RadioManager(delegate: account), toolbar: toolbar)
+        self.session = session
+        account.session = session
+        session.presentation.account = account
+        session.presenter = self
+        toolbar.toggleConnection = { [weak session] in session?.toggleConnection() }
+        toolbar.changeAudio = { [weak audio] in audio?.setActive($0) }
+        toolbar.changeSide = { [weak self] in self?.setSidePreference($0) }
+        session.presentation.showStartup()
+        session.start()
+    }
+
+    func shutdown() {
+        guard let session else { return }
+        Logger.sharedInstance.logMessage("Application closed by user", .info, #function, #file, #line)
+        session.disconnect()
+        audio.detach()
+    }
+
+    func sessionReady() {
+        layout.setSideVisible(toolbar.sideViewOpen)
+        if toolbar.macAudioActive { audio.setActive(true) }
+    }
+
+    func sessionClosed() {
+        layout.setSideVisible(false)
+        audio.detach()
+        miniWindows?.closeMiniWindows()
+    }
+
+    func setSidePreference(_ visible: Bool) {
+        toolbar.sideViewOpen = visible
+        layout.setSideVisible(visible)
+    }
+
+    func nextSlice() {
+        guard let radio = toolbar.controls?.radio, let active = radio.findActiveSlice() else { return }
+        let slices = radio.slices.values.sorted { $0.frequency < $1.frequency }
+        guard let index = slices.firstIndex(of: active), slices.count > 1 else { return }
+        active.active = false
+        slices[(index + 1) % slices.count].active = true
+    }
+
+    func stepFrequency(up: Bool) {
+        guard let radio = toolbar.controls?.radio, let slice = radio.findActiveSlice() else { return }
+        let delta = up ? slice.step : -slice.step
+        slice.frequency += delta
+        radio.panadapters[slice.panadapterId]?.center += delta
+    }
+}
+
+private struct RadioCommands: Commands {
+    @Environment(\.openWindow) private var openWindow
+    let delegate: AppDelegate
+    private var model: RadioWindowModel { delegate.radio }
+    private var toolbar: RadioToolbarModel { model.toolbar }
+
+    var body: some Commands {
+        CommandGroup(replacing: .appSettings) {
+            Button("Radio Selection") { model.session?.showPicker() }
+                .keyboardShortcut("r", modifiers: [.command, .shift])
+            Button("Settings…") { delegate.showPreferences(nil) }
+                .keyboardShortcut(",")
+            Button("Profiles") { delegate.showProfiles(nil) }
+                .keyboardShortcut("p", modifiers: [.command, .shift])
+                .disabled(!toolbar.isConnected)
+            Button("Log Viewer") { openWindow(id: "LogViewerWindow") }
+                .keyboardShortcut("l", modifiers: [.command, .shift])
+        }
+        CommandMenu("Radio") {
+            Toggle("SmartLink enabled", isOn: Binding(
+                get: { model.account.smartLinkEnabled }, set: model.account.setEnabled))
+            Divider()
+            Group {
+                Button("New Pan") { toolbar.addPanadapter() }.keyboardShortcut("p")
+                Toggle("Tnf On/Off", isOn: Binding(
+                    get: { toolbar.controls?.tnfsEnabled.value ?? false }, set: toolbar.setTnfsEnabled))
+                    .keyboardShortcut("t")
+                Toggle("Markers On/Off", isOn: Bindable(toolbar).markersEnabled)
+                    .keyboardShortcut("m")
+                Toggle("Side View On/Off", isOn: Binding(
+                    get: { toolbar.sideViewOpen }, set: model.setSidePreference))
+                    .keyboardShortcut("s")
+                Button("Next Slice") { model.nextSlice() }.keyboardShortcut("n")
+                Button("Toggle TX") { RadioSessionModel.toggleTransmit() }.keyboardShortcut("x")
+                Button("Decr frequency") { model.stepFrequency(up: false) }.keyboardShortcut(.leftArrow)
+                Button("Incr frequency") { model.stepFrequency(up: true) }.keyboardShortcut(.rightArrow)
+                Toggle("xMini", isOn: Binding(
+                    get: { model.miniWindows?.isShowing == true },
+                    set: { _ in model.miniWindows?.toggle() }))
+                    .keyboardShortcut("m", modifiers: [.command, .shift])
+            }
+            .disabled(!toolbar.isConnected)
+        }
+        CommandGroup(replacing: .help) {
+            Button("xSDR6000 Help") { delegate.showHelpManual(nil) }
+                .keyboardShortcut("?")
+        }
+    }
+}

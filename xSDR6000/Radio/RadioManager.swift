@@ -24,7 +24,7 @@ public final class RadioManager: NSObject {
     private let _log            = Logger.sharedInstance.logMessage
     private var _wanManager     : WanManager?
     
-    private lazy var _radioMenu = NSApplication.shared.mainMenu?.item(withTitle: "Radio")
+
     
     // swiftlint:enable colon
     // ----------------------------------------------------------------------------
@@ -44,7 +44,7 @@ public final class RadioManager: NSObject {
         // start Discovery
         _ = Discovery.sharedInstance
         
-        _radioMenu?.item(title: "SmartLink enabled")?.boolState = Defaults.smartLinkEnabled
+
         if Defaults.smartLinkEnabled {
             // only log in if we were logged in previously
             if Defaults.smartLinkWasLoggedIn {
@@ -70,7 +70,7 @@ public final class RadioManager: NSObject {
         // attempt a SmartLink login using existing credentials
         if _wanManager!.smartLinkLogin( Defaults.userEmail) {
             Defaults.smartLinkWasLoggedIn = true
-            _delegate.smartLinkIsLoggedIn = true
+            _delegate.setLoggedIn(true)
             if showPicker { _delegate.showRadioPicker() }
             
         } else {

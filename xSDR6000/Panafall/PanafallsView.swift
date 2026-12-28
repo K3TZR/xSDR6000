@@ -1,13 +1,5 @@
 import SwiftUI
 
-// Main.storyboard embeds this host as the radio split view's display item.
-final class PanafallsHostingController: NSHostingController<PanafallsView> {
-    required init?(coder: NSCoder) {
-        super.init(coder: coder, rootView: PanafallsView())
-        sizingOptions = []
-    }
-}
-
 struct PanafallsView: View {
     @State private var model = PanafallsModel()
 

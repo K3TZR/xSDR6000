@@ -2,63 +2,6 @@ import SwiftUI
 import SwiftyUserDefaults
 import xLib6000
 
-// Mini windows retain their own host and follow the active slice.
-final class FlagViewController: NSViewController {
-    static let kLargeFlagWidth: CGFloat = 275
-    static let kLargeFlagHeight: CGFloat = 90
-    static let kSmallFlagWidth: CGFloat = 123
-    static let kSmallFlagHeight: CGFloat = 46
-
-    private weak var owner: MiniViewController?
-    private let state = FlagState()
-    private var heightConstraint: NSLayoutConstraint?
-
-    static func createFlag(for slice: xLib6000.Slice, and pan: Panadapter, on owner: MiniViewController) -> FlagViewController {
-        let controller = FlagViewController(nibName: nil, bundle: nil)
-        controller.owner = owner
-        controller.updateFlag(slice: slice, panadapter: pan)
-        return controller
-    }
-
-    static func addFlag(_ flag: FlagViewController, to parent: NSView, flagPosition: CGFloat,
-                        flagHeight: CGFloat, flagWidth: CGFloat) {
-        let view = flag.view
-        parent.addSubview(view)
-        let height = view.heightAnchor.constraint(equalToConstant: flagHeight)
-        flag.heightConstraint = height
-        NSLayoutConstraint.activate([
-            view.widthAnchor.constraint(equalToConstant: flagWidth), height,
-            view.leadingAnchor.constraint(equalTo: parent.leadingAnchor, constant: flagPosition),
-            view.topAnchor.constraint(equalTo: parent.topAnchor)
-        ])
-    }
-
-    override func loadView() {
-        view = NSView()
-        view.translatesAutoresizingMaskIntoConstraints = false
-    }
-
-    func updateFlag(slice: xLib6000.Slice, panadapter: Panadapter) {
-        guard let radio = Api.sharedInstance.radio else { return }
-        removeObservations()
-        let flag = SliceFlagModel(slice: slice, radio: radio, state: state)
-        let content = SliceFlag(flag: flag, canCollapse: false, isSplit: false)
-            .onChange(of: state.height) { [weak self] _, height in
-                self?.heightConstraint?.constant = height
-                self?.owner?.setMiniHeight(height)
-            }
-        let host = NSHostingView(rootView: content)
-        host.sizingOptions = []
-        host.frame = view.bounds
-        host.autoresizingMask = [.width, .height]
-        view.addSubview(host)
-    }
-
-    func removeObservations() {
-        if isViewLoaded { view.subviews.forEach { $0.removeFromSuperview() } }
-    }
-}
-
 // Each slice owns its receiver bindings and meter independently of layout changes.
 @MainActor
 final class SliceFlagModel: NSObject {
@@ -108,11 +51,11 @@ final class FlagState {
     var section: String?
 
     var width: CGFloat {
-        small ? FlagViewController.kSmallFlagWidth : FlagViewController.kLargeFlagWidth
+        small ? 123 : 275
     }
 
     var height: CGFloat {
-        small ? FlagViewController.kSmallFlagHeight : FlagViewController.kLargeFlagHeight * (section == nil ? 1 : 2)
+        small ? 46 : 90 * (section == nil ? 1 : 2)
     }
 }
 
@@ -136,7 +79,7 @@ struct SliceFlag: View {
                             .foregroundStyle(model.split.splitID == nil ? Color.secondary : .red)
                             .disabled(isSplit || model.split.requestingSplit)
                         Button("TX") {
-                            NSApp.sendAction(#selector(MainWindowController.toggleXmit(_:)), to: nil, from: nil)
+                            RadioSessionModel.toggleTransmit()
                         }
                         .foregroundStyle(model.txEnabled ? Color.red : .secondary)
                         Button(model.letter) {
