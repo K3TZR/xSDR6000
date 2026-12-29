@@ -1,5 +1,5 @@
 {
-  "originHash" : "ecb6d75c42ce90c6b2a027383c9fff84fcc782ee24359ee68ed5fb7256d20b53",
+  "originHash" : "65874beed5326db38fe7fc4a9b849ca8b3747aaadcd57889aaf07c5abc4fdd1d",
   "pins" : [
     {
       "identity" : "jwtdecode.swift",
@@ -17,15 +17,6 @@
       "state" : {
         "revision" : "a9c4667b247928a29bdd41be2ec2c8d304215a54",
         "version" : "7.0.1"
-      }
-    },
-    {
-      "identity" : "xlib6000",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/K3TZR/xLib6000.git",
-      "state" : {
-        "branch" : "modern",
-        "revision" : "fce9d5cc49e0af5e9566388f6086663428a9933d"
       }
     }
   ],

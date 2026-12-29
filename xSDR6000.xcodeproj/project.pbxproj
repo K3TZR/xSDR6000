@@ -12,7 +12,6 @@
 		91534CB2244C9A3000F9895F /* RadioPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91534CB1244C9A3000F9895F /* RadioPickerView.swift */; };
 		91537D8A245CEEDC000BE1C8 /* LogViewerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91537D89245CEEDC000BE1C8 /* LogViewerWindow.swift */; };
 		915B9A5B24BF9F2900BEC75B /* MiniView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 915B9A5A24BF9F2900BEC75B /* MiniView.swift */; };
-		9164EE5523DDDA6500086338 /* xLib6000 in Frameworks */ = {isa = PBXBuildFile; productRef = 9164EE5423DDDA6500086338 /* xLib6000 */; };
 		916E98A7246196E700287335 /* WanManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916E98A6246196E700287335 /* WanManager.swift */; };
 		9179C6DC25BC7845008EDFE1 /* JWTDecode in Frameworks */ = {isa = PBXBuildFile; productRef = 9179C6DB25BC7845008EDFE1 /* JWTDecode */; };
 		917AAA7A23D53FD90082FAEB /* ObjcExceptionBridging in Frameworks */ = {isa = PBXBuildFile; productRef = 917AAA7923D53FD90082FAEB /* ObjcExceptionBridging */; };
@@ -229,7 +228,6 @@
 				917AAA7A23D53FD90082FAEB /* ObjcExceptionBridging in Frameworks */,
 				917AAA7C23D53FD90082FAEB /* XCGLogger in Frameworks */,
 				9179C6DC25BC7845008EDFE1 /* JWTDecode in Frameworks */,
-				9164EE5523DDDA6500086338 /* xLib6000 in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -542,7 +540,6 @@
 			packageProductDependencies = (
 				917AAA7923D53FD90082FAEB /* ObjcExceptionBridging */,
 				917AAA7B23D53FD90082FAEB /* XCGLogger */,
-				9164EE5423DDDA6500086338 /* xLib6000 */,
 				9179C6DB25BC7845008EDFE1 /* JWTDecode */,
 				9F1C1DE630E3640500AC38E0 /* AudioFeature */,
 				9F1C1DE830E3640500AC38E0 /* RingBufferFeature */,
@@ -578,9 +575,8 @@
 			mainGroup = 91E477E823B66661004DA6A7;
 			packageReferences = (
 				917AAA7823D53FD90082FAEB /* XCRemoteSwiftPackageReference "XCGLogger" */,
-				9164EE5323DDDA6500086338 /* XCRemoteSwiftPackageReference "xLib6000" */,
 				9179C6DA25BC7845008EDFE1 /* XCRemoteSwiftPackageReference "JWTDecode.swift" */,
-				9F1C1DE530E3640500AC38E0 /* XCLocalSwiftPackageReference "../AudioPackage" */,
+				9F1C1E6E30E44ACC00AC38E0 /* XCLocalSwiftPackageReference "../Packages/xLib6000" */,
 			);
 			productRefGroup = 91E477F223B66661004DA6A7 /* Products */;
 			projectDirPath = "";
@@ -909,21 +905,13 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		9F1C1DE530E3640500AC38E0 /* XCLocalSwiftPackageReference "../AudioPackage" */ = {
+		9F1C1E6E30E44ACC00AC38E0 /* XCLocalSwiftPackageReference "../Packages/xLib6000" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = ../AudioPackage;
+			relativePath = ../Packages/xLib6000;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		9164EE5323DDDA6500086338 /* XCRemoteSwiftPackageReference "xLib6000" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/K3TZR/xLib6000.git";
-			requirement = {
-				branch = modern;
-				kind = branch;
-			};
-		};
 		9179C6DA25BC7845008EDFE1 /* XCRemoteSwiftPackageReference "JWTDecode.swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/auth0/JWTDecode.swift.git";
@@ -943,11 +931,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		9164EE5423DDDA6500086338 /* xLib6000 */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 9164EE5323DDDA6500086338 /* XCRemoteSwiftPackageReference "xLib6000" */;
-			productName = xLib6000;
-		};
 		9179C6DB25BC7845008EDFE1 /* JWTDecode */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 9179C6DA25BC7845008EDFE1 /* XCRemoteSwiftPackageReference "JWTDecode.swift" */;
