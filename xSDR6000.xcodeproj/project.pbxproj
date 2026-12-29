@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 60;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -13,9 +13,6 @@
 		91537D8A245CEEDC000BE1C8 /* LogViewerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91537D89245CEEDC000BE1C8 /* LogViewerWindow.swift */; };
 		915B9A5B24BF9F2900BEC75B /* MiniView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 915B9A5A24BF9F2900BEC75B /* MiniView.swift */; };
 		916E98A7246196E700287335 /* WanManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916E98A6246196E700287335 /* WanManager.swift */; };
-		9179C6DC25BC7845008EDFE1 /* JWTDecode in Frameworks */ = {isa = PBXBuildFile; productRef = 9179C6DB25BC7845008EDFE1 /* JWTDecode */; };
-		917AAA7A23D53FD90082FAEB /* ObjcExceptionBridging in Frameworks */ = {isa = PBXBuildFile; productRef = 917AAA7923D53FD90082FAEB /* ObjcExceptionBridging */; };
-		917AAA7C23D53FD90082FAEB /* XCGLogger in Frameworks */ = {isa = PBXBuildFile; productRef = 917AAA7B23D53FD90082FAEB /* XCGLogger */; };
 		919614F723D28F8F0069AE94 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 919614F623D28F8F0069AE94 /* README.md */; };
 		919F57DC24109324001956B0 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 919F57DB24109324001956B0 /* Logger.swift */; };
 		91E2430E246D8DD500AECEC1 /* RadioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E2430D246D8DD500AECEC1 /* RadioManager.swift */; };
@@ -79,8 +76,11 @@
 		91E478D923B666EE004DA6A7 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787723B666EE004DA6A7 /* Keychain.swift */; };
 		91E478E123B666EE004DA6A7 /* Auth0LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788223B666EE004DA6A7 /* Auth0LoginView.swift */; };
 		91E478E423B666EE004DA6A7 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788623B666EE004DA6A7 /* HelpView.swift */; };
-		9F1C1DE730E3640500AC38E0 /* AudioFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 9F1C1DE630E3640500AC38E0 /* AudioFeature */; };
-		9F1C1DE930E3640500AC38E0 /* RingBufferFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 9F1C1DE830E3640500AC38E0 /* RingBufferFeature */; };
+		9F1C1E7530E44F9700AC38E0 /* xLib6000 in Frameworks */ = {isa = PBXBuildFile; productRef = 9F1C1E7430E44F9700AC38E0 /* xLib6000 */; };
+		9F1C1E8430E4505A00AC38E0 /* SmartLinkToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1C1E8330E4505A00AC38E0 /* SmartLinkToken.swift */; };
+		9FF6CEF630E45CD6007D563C /* xLib6000 in Frameworks */ = {isa = PBXBuildFile; productRef = 9FF6CEF530E45CD6007D563C /* xLib6000 */; };
+		9FF6CEFA30E4626A007D563C /* AudioPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 9FF6CEF930E4626A007D563C /* AudioPackage */; };
+		9FF6CEFC30E462A0007D563C /* BufferPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 9FF6CEFB30E462A0007D563C /* BufferPackage */; };
 		9FFE511130E0692100185B35 /* LogViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511030E0692100185B35 /* LogViewerView.swift */; };
 		9FFE511330E06F4100185B35 /* PreferencesSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511230E06F4100185B35 /* PreferencesSupport.swift */; };
 		9FFE511530E072F500185B35 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFE511430E072F500185B35 /* PreferencesView.swift */; };
@@ -105,6 +105,16 @@
 		ADF574EFEAFF488FB0628B03 /* RxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB49189643E94156B45E064C /* RxView.swift */; };
 		FDF876A926DF44BC83FBE7EC /* ProfilePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C036E4E09B44376AAEEB1DA /* ProfilePicker.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9F1C1E7E30E4504400AC38E0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 91E477E923B66661004DA6A7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 91E477F023B66661004DA6A7;
+			remoteInfo = xSDR6000;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 		91E4791C23B691B0004DA6A7 /* Embed Frameworks */ = {
@@ -193,6 +203,8 @@
 		91E4787723B666EE004DA6A7 /* Keychain.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		91E4788223B666EE004DA6A7 /* Auth0LoginView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Auth0LoginView.swift; sourceTree = "<group>"; };
 		91E4788623B666EE004DA6A7 /* HelpView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
+		9F1C1E7A30E4504400AC38E0 /* xSDR6000Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = xSDR6000Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9F1C1E8330E4505A00AC38E0 /* SmartLinkToken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartLinkToken.swift; sourceTree = "<group>"; };
 		9FFE511030E0692100185B35 /* LogViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewerView.swift; sourceTree = "<group>"; };
 		9FFE511230E06F4100185B35 /* PreferencesSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesSupport.swift; sourceTree = "<group>"; };
 		9FFE511430E072F500185B35 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
@@ -218,16 +230,26 @@
 		E0B703737AEF4EE69F19325A /* LevelMeter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LevelMeter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		9F1C1E7B30E4504400AC38E0 /* xSDR6000Tests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = xSDR6000Tests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		91E477EE23B66661004DA6A7 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9F1C1DE730E3640500AC38E0 /* AudioFeature in Frameworks */,
-				9F1C1DE930E3640500AC38E0 /* RingBufferFeature in Frameworks */,
-				917AAA7A23D53FD90082FAEB /* ObjcExceptionBridging in Frameworks */,
-				917AAA7C23D53FD90082FAEB /* XCGLogger in Frameworks */,
-				9179C6DC25BC7845008EDFE1 /* JWTDecode in Frameworks */,
+				9FF6CEF630E45CD6007D563C /* xLib6000 in Frameworks */,
+				9F1C1E7530E44F9700AC38E0 /* xLib6000 in Frameworks */,
+				9FF6CEFC30E462A0007D563C /* BufferPackage in Frameworks */,
+				9FF6CEFA30E4626A007D563C /* AudioPackage in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9F1C1E7730E4504400AC38E0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -248,6 +270,7 @@
 				91B1D24B241FC4DD00A7B5E4 /* project.xcworkspace */,
 				919614F623D28F8F0069AE94 /* README.md */,
 				91E4780723B666EE004DA6A7 /* xSDR6000 */,
+				9F1C1E7B30E4504400AC38E0 /* xSDR6000Tests */,
 				91E477F223B66661004DA6A7 /* Products */,
 				91E4790823B6683C004DA6A7 /* Frameworks */,
 			);
@@ -257,6 +280,7 @@
 			isa = PBXGroup;
 			children = (
 				91E477F123B66661004DA6A7 /* xSDR6000.app */,
+				9F1C1E7A30E4504400AC38E0 /* xSDR6000Tests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -266,7 +290,6 @@
 			children = (
 				919614F523D28DB50069AE94 /* xSDR6000.entitlements */,
 				91E4784623B666EE004DA6A7 /* Assets.xcassets */,
-				91E4791F23B69A2A004DA6A7 /* Base.lproj */,
 				91E4787423B666EE004DA6A7 /* Info.plist */,
 				91E4786F23B666EE004DA6A7 /* AppDelegate.swift */,
 				91E4787223B666EE004DA6A7 /* AppExtensions.swift */,
@@ -364,6 +387,7 @@
 				9FFE513A30E29D2D00185B35 /* SmartLinkModel.swift */,
 				9FFE513E30E29D5E00185B35 /* AudioCoordinator.swift */,
 				9FFE514030E29DFF00185B35 /* RadioPresentation.swift */,
+				9F1C1E8330E4505A00AC38E0 /* SmartLinkToken.swift */,
 			);
 			path = Radio;
 			sourceTree = "<group>";
@@ -513,13 +537,6 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		91E4791F23B69A2A004DA6A7 /* Base.lproj */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Base.lproj;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -538,15 +555,37 @@
 			);
 			name = xSDR6000;
 			packageProductDependencies = (
-				917AAA7923D53FD90082FAEB /* ObjcExceptionBridging */,
-				917AAA7B23D53FD90082FAEB /* XCGLogger */,
-				9179C6DB25BC7845008EDFE1 /* JWTDecode */,
-				9F1C1DE630E3640500AC38E0 /* AudioFeature */,
-				9F1C1DE830E3640500AC38E0 /* RingBufferFeature */,
+				9F1C1E7430E44F9700AC38E0 /* xLib6000 */,
+				9FF6CEF530E45CD6007D563C /* xLib6000 */,
+				9FF6CEF930E4626A007D563C /* AudioPackage */,
+				9FF6CEFB30E462A0007D563C /* BufferPackage */,
 			);
 			productName = xSDR6000;
 			productReference = 91E477F123B66661004DA6A7 /* xSDR6000.app */;
 			productType = "com.apple.product-type.application";
+		};
+		9F1C1E7930E4504400AC38E0 /* xSDR6000Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9F1C1E8030E4504400AC38E0 /* Build configuration list for PBXNativeTarget "xSDR6000Tests" */;
+			buildPhases = (
+				9F1C1E7630E4504400AC38E0 /* Sources */,
+				9F1C1E7730E4504400AC38E0 /* Frameworks */,
+				9F1C1E7830E4504400AC38E0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9F1C1E7F30E4504400AC38E0 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				9F1C1E7B30E4504400AC38E0 /* xSDR6000Tests */,
+			);
+			name = xSDR6000Tests;
+			packageProductDependencies = (
+			);
+			productName = xSDR6000Tests;
+			productReference = 9F1C1E7A30E4504400AC38E0 /* xSDR6000Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -555,12 +594,16 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastSwiftUpdateCheck = 1130;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2720;
 				ORGANIZATIONNAME = "Douglas Adams";
 				TargetAttributes = {
 					91E477F023B66661004DA6A7 = {
 						CreatedOnToolsVersion = 11.3;
+					};
+					9F1C1E7930E4504400AC38E0 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 91E477F023B66661004DA6A7;
 					};
 				};
 			};
@@ -574,15 +617,14 @@
 			);
 			mainGroup = 91E477E823B66661004DA6A7;
 			packageReferences = (
-				917AAA7823D53FD90082FAEB /* XCRemoteSwiftPackageReference "XCGLogger" */,
-				9179C6DA25BC7845008EDFE1 /* XCRemoteSwiftPackageReference "JWTDecode.swift" */,
-				9F1C1E6E30E44ACC00AC38E0 /* XCLocalSwiftPackageReference "../Packages/xLib6000" */,
+				9FF6CEF430E45CD6007D563C /* XCRemoteSwiftPackageReference "xLib6000" */,
 			);
 			productRefGroup = 91E477F223B66661004DA6A7 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				91E477F023B66661004DA6A7 /* xSDR6000 */,
+				9F1C1E7930E4504400AC38E0 /* xSDR6000Tests */,
 			);
 		};
 /* End PBXProject section */
@@ -605,6 +647,13 @@
 				91E478AF23B666EE004DA6A7 /* Dark.tex in Resources */,
 				91E478B723B666EE004DA6A7 /* Assets.xcassets in Resources */,
 				91E4789123B666EE004DA6A7 /* Filters.xml in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9F1C1E7830E4504400AC38E0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -652,6 +701,7 @@
 				91E478BB23B666EE004DA6A7 /* PCWView.swift in Sources */,
 				91E4789C23B666EE004DA6A7 /* PCWPrefsView.swift in Sources */,
 				91E478D223B666EE004DA6A7 /* PanafallView.swift in Sources */,
+				9F1C1E8430E4505A00AC38E0 /* SmartLinkToken.swift in Sources */,
 				91E478C723B666EE004DA6A7 /* FlagAudioView.swift in Sources */,
 				91E478CC23B666EE004DA6A7 /* DbLegendView.swift in Sources */,
 				91E478A623B666EE004DA6A7 /* TXPrefsView.swift in Sources */,
@@ -697,7 +747,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9F1C1E7630E4504400AC38E0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9F1C1E7F30E4504400AC38E0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 91E477F023B66661004DA6A7 /* xSDR6000 */;
+			targetProxy = 9F1C1E7E30E4504400AC38E0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		91E477FF23B66661004DA6A7 /* Debug */ = {
@@ -881,6 +946,65 @@
 			};
 			name = Release;
 		};
+		9F1C1E8130E4504400AC38E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.k3tzr.xSDR6000.xSDR6000Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/xSDR6000.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/xSDR6000";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Debug;
+		};
+		9F1C1E8230E4504400AC38E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.k3tzr.xSDR6000.xSDR6000Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/xSDR6000.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/xSDR6000";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -902,57 +1026,47 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		9F1C1E8030E4504400AC38E0 /* Build configuration list for PBXNativeTarget "xSDR6000Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9F1C1E8130E4504400AC38E0 /* Debug */,
+				9F1C1E8230E4504400AC38E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		9F1C1E6E30E44ACC00AC38E0 /* XCLocalSwiftPackageReference "../Packages/xLib6000" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../Packages/xLib6000;
-		};
-/* End XCLocalSwiftPackageReference section */
-
 /* Begin XCRemoteSwiftPackageReference section */
-		9179C6DA25BC7845008EDFE1 /* XCRemoteSwiftPackageReference "JWTDecode.swift" */ = {
+		9FF6CEF430E45CD6007D563C /* XCRemoteSwiftPackageReference "xLib6000" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/auth0/JWTDecode.swift.git";
+			repositoryURL = "https://github.com/K3TZR/xLib6000";
 			requirement = {
-				kind = exactVersion;
-				version = 2.6.3;
-			};
-		};
-		917AAA7823D53FD90082FAEB /* XCRemoteSwiftPackageReference "XCGLogger" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/DaveWoodCom/XCGLogger.git";
-			requirement = {
-				kind = exactVersion;
-				version = 7.0.1;
+				branch = modern;
+				kind = branch;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		9179C6DB25BC7845008EDFE1 /* JWTDecode */ = {
+		9F1C1E7430E44F9700AC38E0 /* xLib6000 */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 9179C6DA25BC7845008EDFE1 /* XCRemoteSwiftPackageReference "JWTDecode.swift" */;
-			productName = JWTDecode;
+			productName = xLib6000;
 		};
-		917AAA7923D53FD90082FAEB /* ObjcExceptionBridging */ = {
+		9FF6CEF530E45CD6007D563C /* xLib6000 */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 917AAA7823D53FD90082FAEB /* XCRemoteSwiftPackageReference "XCGLogger" */;
-			productName = ObjcExceptionBridging;
+			package = 9FF6CEF430E45CD6007D563C /* XCRemoteSwiftPackageReference "xLib6000" */;
+			productName = xLib6000;
 		};
-		917AAA7B23D53FD90082FAEB /* XCGLogger */ = {
+		9FF6CEF930E4626A007D563C /* AudioPackage */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 917AAA7823D53FD90082FAEB /* XCRemoteSwiftPackageReference "XCGLogger" */;
-			productName = XCGLogger;
+			package = 9FF6CEF430E45CD6007D563C /* XCRemoteSwiftPackageReference "xLib6000" */;
+			productName = AudioPackage;
 		};
-		9F1C1DE630E3640500AC38E0 /* AudioFeature */ = {
+		9FF6CEFB30E462A0007D563C /* BufferPackage */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = AudioFeature;
-		};
-		9F1C1DE830E3640500AC38E0 /* RingBufferFeature */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = RingBufferFeature;
+			package = 9FF6CEF430E45CD6007D563C /* XCRemoteSwiftPackageReference "xLib6000" */;
+			productName = BufferPackage;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

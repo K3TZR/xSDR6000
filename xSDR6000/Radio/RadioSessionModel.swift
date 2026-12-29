@@ -23,7 +23,7 @@ final class RadioSessionModel: NSObject {
     @ObservationIgnored private var pending: Task<Void, Never>?
     @ObservationIgnored private weak var pingRadio: Radio?
     private let api = Api.sharedInstance
-    private let log = Logger.sharedInstance.logMessage
+    private let log = AppLogger.sharedInstance.logMessage
 
     var windowTitle: String {
         guard let radio else { return "" }

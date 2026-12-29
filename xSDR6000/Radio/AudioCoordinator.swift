@@ -68,7 +68,7 @@ final class AudioCoordinator: NSObject {
             } catch {
                 guard let self, self.adapter === next else { return }
                 self.stopPlayback()
-                Logger.sharedInstance.logMessage("Mac audio failed to start: \(error)", .error, #function, #file, #line)
+                AppLogger.sharedInstance.logMessage("Mac audio failed to start: \(error)", .error, #function, #file, #line)
             }
         }
     }

@@ -1,22 +1,13 @@
 {
-  "originHash" : "65874beed5326db38fe7fc4a9b849ca8b3747aaadcd57889aaf07c5abc4fdd1d",
+  "originHash" : "29d81c684c3759571faa60c9f96f261318ed9e71b2a92ab187ea87763d60a890",
   "pins" : [
     {
-      "identity" : "jwtdecode.swift",
+      "identity" : "xlib6000",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/auth0/JWTDecode.swift.git",
+      "location" : "https://github.com/K3TZR/xLib6000",
       "state" : {
-        "revision" : "3cd207fb9e943b6168a117baa3936c823204c2dc",
-        "version" : "2.6.3"
-      }
-    },
-    {
-      "identity" : "xcglogger",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/DaveWoodCom/XCGLogger.git",
-      "state" : {
-        "revision" : "a9c4667b247928a29bdd41be2ec2c8d304215a54",
-        "version" : "7.0.1"
+        "branch" : "modern",
+        "revision" : "dd32d89ce443eeec99a5685e7db09481cb21276f"
       }
     }
   ],

@@ -7,7 +7,7 @@ final class RadioLayout {
     func setSideVisible(_ visible: Bool) {
         guard visible != (side != nil) else { return }
         side = visible ? SideModel() : nil
-        Logger.sharedInstance.logMessage(visible ? "Side view opened" : "Side view closed",
+        AppLogger.sharedInstance.logMessage(visible ? "Side view opened" : "Side view closed",
                                          .debug, #function, #file, #line)
     }
 }

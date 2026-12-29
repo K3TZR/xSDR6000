@@ -47,7 +47,7 @@ struct InfoPrefsView: View {
                 .disabled(selection == nil)
             }
             Divider()
-            LabeledContent("xSDR6000 Version", value: Logger.sharedInstance.version.string)
+            LabeledContent("xSDR6000 Version", value: AppLogger.sharedInstance.version.string)
             LabeledContent("Radio Version", value: radioVersion)
         }
         .fileImporter(isPresented: $choosingApp, allowedContentTypes: [.applicationBundle]) { result in

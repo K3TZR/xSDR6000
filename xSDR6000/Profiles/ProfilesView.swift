@@ -71,10 +71,10 @@ struct ProfilesView: View {
             model.group = group
         }
         .onAppear {
-            Logger.sharedInstance.logMessage("Profiles window opened", .debug, #function, #file, #line)
+            AppLogger.sharedInstance.logMessage("Profiles window opened", .debug, #function, #file, #line)
         }
         .onDisappear {
-            Logger.sharedInstance.logMessage("Profiles window closed", .debug, #function, #file, #line)
+            AppLogger.sharedInstance.logMessage("Profiles window closed", .debug, #function, #file, #line)
         }
     }
 }
@@ -181,7 +181,7 @@ final class ProfilesModel: NSObject {
             target = choice
         }
         guard let command = action.command(for: group, name: target) else { return }
-        Logger.sharedInstance.logMessage(command, .debug, #function, #file, #line)
+        AppLogger.sharedInstance.logMessage(command, .debug, #function, #file, #line)
         radio.sendCommand(command)
         if action == .create { newName = "" }
     }

@@ -8,7 +8,6 @@
 
 import Cocoa
 import xLib6000
-import JWTDecode
 
 // --------------------------------------------------------------------------------
 // MARK: - WanManager Delegate protocol
@@ -44,7 +43,7 @@ public final class WanManager: WanServerDelegate {
     
     private weak var _delegate          : WanManagerDelegate!
     
-    private let _log                    = Logger.sharedInstance.logMessage
+    private let _log                    = AppLogger.sharedInstance.logMessage
     private var _previousIdToken        : IdToken? = nil
     private var _imageRequestId         : UUID?
     private var _wanServer              : WanServer?
@@ -198,56 +197,32 @@ public final class WanManager: WanServerDelegate {
         }
     }
     
-    /// Validate an Id Token
-    /// - Parameter idToken:        the Id Token
-    /// - Returns:                  nil if valid, else a ValidationError
-    ///
     private func isValidIdToken(_ idToken: IdToken?) -> Bool {
-        guard idToken != nil else { return false }
-        
+        guard let idToken else { return false }
         do {
-            // attempt to decode it
-            let jwt = try decode(jwt: idToken!)
-            // is it valid?
-            let result = IDTokenValidation(issuer: Auth0Login.domain, audience: Auth0Login.clientID).validate(jwt)
-            if result == nil {
-                // YES, is there an email?
-                if let email = jwt.claim(name: "email").string {
-                    // YES, save it
-                    _delegate.userEmail = email
-                }
-                // Ignore responses from earlier tokens or a session that has logged out.
-                let requestId = UUID()
-                _imageRequestId = requestId
-                if let gravatar = jwt.claim(name: "picture").string, let url = URL(string: gravatar) {
-                    URLSession.shared.dataTask(with: url) { [weak self] data, _, error in
-                        guard let data = data, error == nil else { return }
-                        DispatchQueue.main.async { [weak self] in
-                            guard let self = self, self._imageRequestId == requestId else { return }
-                            self._delegate?.smartLinkImage(image: NSImage(data: data))
-                        }
-                    }.resume()
-                }
-                return true
-                
-            } else {
-                var explanation = ""
-                
-                switch result {
-                case .expired:                  explanation = "expired"
-                case .invalidClaim(let claim):  explanation = "invalid claim - \(claim)"
-                case .nonce:                    explanation = "nonce"
-                case .none:                     explanation = "nil token"
-                }
-                _log("WanManager, SmartLink login: Id Token INVALID: \(explanation)", .error, #function, #file, #line)
-                return false
+            let claims = try SmartLinkToken.decode(idToken, issuer: Auth0Login.domain,
+                                                   audience: Auth0Login.clientID)
+            if let email = claims.email { _delegate.userEmail = email }
+
+            // Ignore responses from earlier tokens or a session that has logged out.
+            let requestId = UUID()
+            _imageRequestId = requestId
+            if let picture = claims.picture, let url = URL(string: picture), url.scheme == "https" {
+                URLSession.shared.dataTask(with: url) { [weak self] data, _, error in
+                    guard let data, error == nil else { return }
+                    DispatchQueue.main.async { [weak self] in
+                        guard let self, self._imageRequestId == requestId else { return }
+                        self._delegate?.smartLinkImage(image: NSImage(data: data))
+                    }
+                }.resume()
             }
+            return true
         } catch {
-            _log("WanManager, error decoding Id Token", .error, #function, #file, #line)
+            _log("WanManager, SmartLink ID token rejected: \(error)", .error, #function, #file, #line)
             return false
         }
     }
-    
+
     // ----------------------------------------------------------------------------
     // MARK: - SmartLink authentication
     
@@ -265,7 +240,7 @@ public final class WanManager: WanServerDelegate {
             
             // save Id Token & note that we are logged in
             _previousIdToken = idToken
-            _log("WanManager, SmartLink login: tokens received", .error, #function, #file, #line)
+            _log("WanManager, SmartLink login: tokens received", .info, #function, #file, #line)
             
             if _wanServer?.connect(appName: AppDelegate.kAppName, platform: "macOS", idToken: idToken) == true {
                 _delegate.smartLinkWasLoggedIn = true

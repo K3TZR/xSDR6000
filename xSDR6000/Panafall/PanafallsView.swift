@@ -124,7 +124,7 @@ final class PanafallsModel: NSObject {
     private(set) var displays: [Params] = []
 
     private let api = Api.sharedInstance
-    private let log = Logger.sharedInstance.logMessage
+    private let log = AppLogger.sharedInstance.logMessage
     /// Waterfalls awaiting a panadapter, keyed by its stream ID and scoped to the owning radio.
     @ObservationIgnored private var pending: [PanadapterStreamId: (owner: ObjectIdentifier, waterfall: Waterfall)] = [:]
 

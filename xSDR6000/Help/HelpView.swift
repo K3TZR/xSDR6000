@@ -28,10 +28,10 @@ struct HelpView: View {
             window.setFrameAutosaveName("xSDR6000HelpWindow")
         })
         .onAppear {
-            Logger.sharedInstance.logMessage("Help Viewer opened", .debug, #function, #file, #line)
+            AppLogger.sharedInstance.logMessage("Help Viewer opened", .debug, #function, #file, #line)
         }
         .onDisappear {
-            Logger.sharedInstance.logMessage("Help Viewer closed", .debug, #function, #file, #line)
+            AppLogger.sharedInstance.logMessage("Help Viewer closed", .debug, #function, #file, #line)
         }
     }
 }

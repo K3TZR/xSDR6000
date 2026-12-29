@@ -77,7 +77,6 @@ final class RadioWindowModel: RadioSessionPresenter {
         miniWindows = MiniWindowModel(window: window)
         guard session == nil else { return }
         NSColorPanel.setPickerMask(.wheelModeMask)
-        Logger.sharedInstance.version = Version()
         let session = RadioSessionModel(manager: RadioManager(delegate: account), toolbar: toolbar)
         self.session = session
         account.session = session
@@ -92,9 +91,10 @@ final class RadioWindowModel: RadioSessionPresenter {
 
     func shutdown() {
         guard let session else { return }
-        Logger.sharedInstance.logMessage("Application closed by user", .info, #function, #file, #line)
+        AppLogger.sharedInstance.logMessage("Application closed by user", .info, #function, #file, #line)
         session.disconnect()
         audio.detach()
+        AppLogger.sharedInstance.flush()
     }
 
     func sessionReady() {

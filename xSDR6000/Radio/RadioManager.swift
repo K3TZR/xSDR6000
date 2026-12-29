@@ -20,7 +20,7 @@ public final class RadioManager: NSObject {
     private var _activity       : NSObjectProtocol?
     private var _api            = Api.sharedInstance
     private var _clientId       : String?
-    private let _log            = Logger.sharedInstance.logMessage
+    private let _log            = AppLogger.sharedInstance.logMessage
     private var _wanManager     : WanManager?
     
 
@@ -38,7 +38,7 @@ public final class RadioManager: NSObject {
         _activity = ProcessInfo().beginActivity(options: [.latencyCritical, .idleSystemSleepDisabled], reason: "Performance")
         
         // give the Api access to our logger
-        LogProxy.sharedInstance.delegate = Logger.sharedInstance
+        LogProxy.sharedInstance.delegate = AppLogger.sharedInstance
         
         // start Discovery
         _ = Discovery.sharedInstance
@@ -152,7 +152,7 @@ public final class RadioManager: NSObject {
                     do {
                         try launcher.run()
                     } catch {
-                        Logger.sharedInstance.logMessage("Could not launch \(appName): \(error.localizedDescription)",
+                        AppLogger.sharedInstance.logMessage("Could not launch \(appName): \(error.localizedDescription)",
                                                          .error, #function, #file, #line)
                     }
                 }

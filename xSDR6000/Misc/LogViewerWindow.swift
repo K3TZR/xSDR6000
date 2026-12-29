@@ -18,8 +18,8 @@ struct LogViewerWindow: View {
             })
             .task {
                 guard model.fileURL == nil else { return }
-                Logger.sharedInstance.logMessage("Log Viewer opened", .debug, #function, #file, #line)
-                await model.load(URL.logs.appendingPathComponent(Logger.kLogFile))
+                AppLogger.sharedInstance.logMessage("Log Viewer opened", .debug, #function, #file, #line)
+                await model.load(URL.logs.appendingPathComponent(AppLogger.kLogFile))
             }
     }
 
@@ -40,7 +40,7 @@ struct LogViewerWindow: View {
         guard let window = host.window else { return }
         let panel = NSSavePanel()
         panel.directoryURL = .desktopDirectory
-        panel.nameFieldStringValue = model.fileURL?.lastPathComponent ?? Logger.kLogFile
+        panel.nameFieldStringValue = model.fileURL?.lastPathComponent ?? AppLogger.kLogFile
         if let type = UTType(filenameExtension: "log") {
             panel.allowedContentTypes = [type]
         }

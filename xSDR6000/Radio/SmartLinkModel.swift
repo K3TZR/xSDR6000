@@ -91,7 +91,7 @@ final class SmartLinkModel: RadioPickerDelegate, WanManagerDelegate {
         // Log the result
         var msg = status ? "successfully" : "with errors: "
         if status == false { msg += "\(results.forwardUdpPortWorking), \(results.upnpTcpPortWorking), \(results.upnpUdpPortWorking), \(results.natSupportsHolePunch)" }
-        Logger.sharedInstance.logMessage("SmartLink Test completed \(msg)", .info, #function, #file, #line)
+        AppLogger.sharedInstance.logMessage("SmartLink Test completed \(msg)", .info, #function, #file, #line)
 
         DispatchQueue.main.async { [weak self] in
             self?.picker?.finishTest(

@@ -58,11 +58,11 @@ struct PreferencesView: View {
         }
         .frame(minWidth: 780, minHeight: 420)
         .onAppear {
-            Logger.sharedInstance.logMessage("Preferences window opened", .debug, #function, #file, #line)
+            AppLogger.sharedInstance.logMessage("Preferences window opened", .debug, #function, #file, #line)
         }
         .onDisappear {
             if NSColorPanel.shared.isVisible { NSColorPanel.shared.performClose(nil) }
-            Logger.sharedInstance.logMessage("Preferences window closed", .debug, #function, #file, #line)
+            AppLogger.sharedInstance.logMessage("Preferences window closed", .debug, #function, #file, #line)
         }
         .onChange(of: selection) { _, _ in
             if NSColorPanel.shared.isVisible { NSColorPanel.shared.performClose(nil) }
