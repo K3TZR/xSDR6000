@@ -18,10 +18,8 @@
 		91E2430E246D8DD500AECEC1 /* RadioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E2430D246D8DD500AECEC1 /* RadioManager.swift */; };
 		91E4788A23B666EE004DA6A7 /* AudioHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4780923B666EE004DA6A7 /* AudioHelper.swift */; };
 		91E4789023B666EE004DA6A7 /* Band.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4781723B666EE004DA6A7 /* Band.swift */; };
-		91E4789123B666EE004DA6A7 /* Filters.xml in Resources */ = {isa = PBXBuildFile; fileRef = 91E4781823B666EE004DA6A7 /* Filters.xml */; };
 		91E4789323B666EE004DA6A7 /* LevelIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4781B23B666EE004DA6A7 /* LevelIndicator.swift */; };
 		91E4789423B666EE004DA6A7 /* BarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4781C23B666EE004DA6A7 /* BarView.swift */; };
-		91E4789723B666EE004DA6A7 /* Filters.plist in Resources */ = {isa = PBXBuildFile; fileRef = 91E4781F23B666EE004DA6A7 /* Filters.plist */; };
 		91E4789823B666EE004DA6A7 /* AudioStreamAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782023B666EE004DA6A7 /* AudioStreamAdapter.swift */; };
 		91E4789923B666EE004DA6A7 /* ParameterMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782123B666EE004DA6A7 /* ParameterMonitor.swift */; };
 		91E4789A23B666EE004DA6A7 /* xSDR6000.pages in Resources */ = {isa = PBXBuildFile; fileRef = 91E4782323B666EE004DA6A7 /* xSDR6000.pages */; };
@@ -76,7 +74,6 @@
 		91E478D923B666EE004DA6A7 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4787723B666EE004DA6A7 /* Keychain.swift */; };
 		91E478E123B666EE004DA6A7 /* Auth0LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788223B666EE004DA6A7 /* Auth0LoginView.swift */; };
 		91E478E423B666EE004DA6A7 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4788623B666EE004DA6A7 /* HelpView.swift */; };
-		9F1C1E7530E44F9700AC38E0 /* xLib6000 in Frameworks */ = {isa = PBXBuildFile; productRef = 9F1C1E7430E44F9700AC38E0 /* xLib6000 */; };
 		9F1C1E8430E4505A00AC38E0 /* SmartLinkToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1C1E8330E4505A00AC38E0 /* SmartLinkToken.swift */; };
 		9FF6CEF630E45CD6007D563C /* xLib6000 in Frameworks */ = {isa = PBXBuildFile; productRef = 9FF6CEF530E45CD6007D563C /* xLib6000 */; };
 		9FF6CEFA30E4626A007D563C /* AudioPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 9FF6CEF930E4626A007D563C /* AudioPackage */; };
@@ -144,10 +141,8 @@
 		91E477F123B66661004DA6A7 /* xSDR6000.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = xSDR6000.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		91E4780923B666EE004DA6A7 /* AudioHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AudioHelper.swift; sourceTree = "<group>"; };
 		91E4781723B666EE004DA6A7 /* Band.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Band.swift; sourceTree = "<group>"; };
-		91E4781823B666EE004DA6A7 /* Filters.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = Filters.xml; sourceTree = "<group>"; };
 		91E4781B23B666EE004DA6A7 /* LevelIndicator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LevelIndicator.swift; sourceTree = "<group>"; };
 		91E4781C23B666EE004DA6A7 /* BarView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BarView.swift; sourceTree = "<group>"; };
-		91E4781F23B666EE004DA6A7 /* Filters.plist */ = {isa = PBXFileReference; lastKnownFileType = file.bplist; path = Filters.plist; sourceTree = "<group>"; };
 		91E4782023B666EE004DA6A7 /* AudioStreamAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AudioStreamAdapter.swift; sourceTree = "<group>"; };
 		91E4782123B666EE004DA6A7 /* ParameterMonitor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ParameterMonitor.swift; sourceTree = "<group>"; };
 		91E4782323B666EE004DA6A7 /* xSDR6000.pages */ = {isa = PBXFileReference; lastKnownFileType = file; path = xSDR6000.pages; sourceTree = "<group>"; };
@@ -240,7 +235,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				9FF6CEF630E45CD6007D563C /* xLib6000 in Frameworks */,
-				9F1C1E7530E44F9700AC38E0 /* xLib6000 in Frameworks */,
 				9FF6CEFC30E462A0007D563C /* BufferPackage in Frameworks */,
 				9FF6CEFA30E4626A007D563C /* AudioPackage in Frameworks */,
 			);
@@ -317,9 +311,7 @@
 				91E4780923B666EE004DA6A7 /* AudioHelper.swift */,
 				91E4780A23B666EE004DA6A7 /* RingBuffer */,
 				91E4781723B666EE004DA6A7 /* Band.swift */,
-				91E4781823B666EE004DA6A7 /* Filters.xml */,
 				91E4781A23B666EE004DA6A7 /* LevelIndicator */,
-				91E4781F23B666EE004DA6A7 /* Filters.plist */,
 				91E4782023B666EE004DA6A7 /* AudioStreamAdapter.swift */,
 				91E4782123B666EE004DA6A7 /* ParameterMonitor.swift */,
 				919F57DB24109324001956B0 /* Logger.swift */,
@@ -555,7 +547,6 @@
 			);
 			name = xSDR6000;
 			packageProductDependencies = (
-				9F1C1E7430E44F9700AC38E0 /* xLib6000 */,
 				9FF6CEF530E45CD6007D563C /* xLib6000 */,
 				9FF6CEF930E4626A007D563C /* AudioPackage */,
 				9FF6CEFB30E462A0007D563C /* BufferPackage */,
@@ -634,7 +625,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				91E4789723B666EE004DA6A7 /* Filters.plist in Resources */,
 				91E478B223B666EE004DA6A7 /* Basic.tex in Resources */,
 				91E4789B23B666EE004DA6A7 /* xSDR6000.pdf in Resources */,
 				919614F723D28F8F0069AE94 /* README.md in Resources */,
@@ -646,7 +636,6 @@
 				910BF87C25C39467000BE180 /* BandSegments.plist in Resources */,
 				91E478AF23B666EE004DA6A7 /* Dark.tex in Resources */,
 				91E478B723B666EE004DA6A7 /* Assets.xcassets in Resources */,
-				91E4789123B666EE004DA6A7 /* Filters.xml in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1049,10 +1038,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		9F1C1E7430E44F9700AC38E0 /* xLib6000 */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = xLib6000;
-		};
 		9FF6CEF530E45CD6007D563C /* xLib6000 */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 9FF6CEF430E45CD6007D563C /* XCRemoteSwiftPackageReference "xLib6000" */;
