@@ -6,6 +6,8 @@
 //  Copyright © 2017 Douglas Adams. All rights reserved.
 //
 
+// Maps signal intensity to color and positions successive lines in the waterfall.
+
 #include <metal_stdlib>
 using namespace metal;
 

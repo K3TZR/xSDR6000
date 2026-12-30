@@ -1,3 +1,5 @@
+// Routes sidebar selections to the corresponding settings and manages shared radio state.
+
 import SwiftUI
 import xLib6000
 

@@ -1,3 +1,5 @@
+// Tracks which receiver, transmitter, and audio panels are open in the sidebar.
+
 import SwiftUI
 import xLib6000
 

@@ -1,3 +1,5 @@
+// Reserves the GPS section of radio preferences.
+
 import SwiftUI
 
 struct GpsPrefsView: View {

@@ -1,3 +1,5 @@
+// Defines application windows and commands and connects session events to window behavior.
+
 import SwiftUI
 import xLib6000
 

@@ -1,3 +1,5 @@
+// Arranges the main radio display and sidebar and tracks the hosting AppKit window.
+
 import SwiftUI
 
 @MainActor @Observable

@@ -1,3 +1,5 @@
+// Assigns a panadapter to a DAX IQ channel for external signal processing.
+
 import SwiftUI
 import xLib6000
 

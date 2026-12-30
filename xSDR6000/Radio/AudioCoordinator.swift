@@ -1,3 +1,5 @@
+// Starts and stops local playback as the radio session and Mac audio selection change.
+
 import Foundation
 import xLib6000
 

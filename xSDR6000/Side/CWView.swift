@@ -6,6 +6,8 @@
 //  Copyright © 2016 Douglas Adams. All rights reserved.
 //
 
+// Groups keyer, break-in, and sidetone controls for operating in CW mode.
+
 import SwiftUI
 import xLib6000
 

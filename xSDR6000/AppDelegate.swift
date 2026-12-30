@@ -6,6 +6,8 @@
 //  Copyright © 2015 Douglas Adams. All rights reserved.
 //
 
+// Handles application shutdown and decides when closing the last window ends the app.
+
 import Cocoa
 
 @MainActor

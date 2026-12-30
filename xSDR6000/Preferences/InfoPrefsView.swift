@@ -1,3 +1,5 @@
+// Manages supporting applications and their launch parameters and timing.
+
 import SwiftUI
 import UniformTypeIdentifiers
 

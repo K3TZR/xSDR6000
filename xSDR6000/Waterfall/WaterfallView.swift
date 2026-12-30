@@ -1,3 +1,5 @@
+// Coordinates waterfall rendering with changes to the radio display settings.
+
 import AppKit
 import MetalKit
 import Observation

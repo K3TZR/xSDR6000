@@ -1,3 +1,5 @@
+// Binds spectrum, grid, and slice color choices to their saved preferences.
+
 import SwiftUI
 
 struct ColorsPrefsView: View {

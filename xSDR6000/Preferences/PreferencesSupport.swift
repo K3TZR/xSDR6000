@@ -1,3 +1,5 @@
+// Keeps a field’s editable draft separate from its bound preference value.
+
 import SwiftUI
 
 // Keep partial text and numbers local until Return or focus loss.

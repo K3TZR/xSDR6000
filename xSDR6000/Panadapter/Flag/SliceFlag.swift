@@ -1,3 +1,5 @@
+// Keeps the receiver controls and expanded panels associated with their slice.
+
 import SwiftUI
 import xLib6000
 

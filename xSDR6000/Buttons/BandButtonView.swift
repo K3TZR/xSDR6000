@@ -1,3 +1,5 @@
+// Maps available bands to button slots and tracks which band is selected.
+
 import SwiftUI
 import xLib6000
 

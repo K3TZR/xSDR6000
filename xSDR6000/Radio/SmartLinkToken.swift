@@ -1,3 +1,5 @@
+// Decodes SmartLink identity claims and checks their expected values without verifying signatures.
+
 import Foundation
 
 /// Checks SmartLink claims. This does not authenticate the JWT signature.

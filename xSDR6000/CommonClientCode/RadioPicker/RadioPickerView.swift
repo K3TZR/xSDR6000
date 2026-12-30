@@ -6,6 +6,8 @@
 //  Copyright © 2018 Mario Illgen. All rights reserved.
 //
 
+// Presents discovered radios and delegates connection requests and SmartLink tests to the host.
+
 import SwiftUI
 import xLib6000
 

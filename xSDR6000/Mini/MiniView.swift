@@ -1,3 +1,5 @@
+// Coordinates compact slice windows with slice removal and restoration of the main window.
+
 import SwiftUI
 import xLib6000
 

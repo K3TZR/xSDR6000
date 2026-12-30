@@ -1,3 +1,5 @@
+// Handles file selection for opening logs and saving the contents of the viewer.
+
 import SwiftUI
 import UniformTypeIdentifiers
 

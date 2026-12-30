@@ -1,3 +1,5 @@
+// Displays hardware identification and provides controls for radio-specific settings.
+
 import SwiftUI
 import xLib6000
 

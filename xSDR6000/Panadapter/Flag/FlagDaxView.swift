@@ -1,3 +1,5 @@
+// Routes the selected slice’s audio to a DAX channel.
+
 import SwiftUI
 import xLib6000
 

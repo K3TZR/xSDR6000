@@ -6,6 +6,8 @@
 //  Copyright © 2015 Douglas Adams. All rights reserved.
 //
 
+// Shares menu, control, and drawing helpers across the AppKit portions of the interface.
+
 import Cocoa
 // import simd
 
@@ -438,7 +440,6 @@ extension String {
 
 func +=<K: RangeReplaceableCollection, V: RangeReplaceableCollection> (left: inout [K: V], right: [K: V]) { left.merge(right, uniquingKeysWith: { (_, new) in new }) }
 
-// ----------------------------------------------------------------------------
 // MARK: - TOP-LEVEL FUNCTIONS
 
 /// Repeatedly perform a condition func until satisfied or a timeout
@@ -563,7 +564,6 @@ func defaults(from file: String) {
     }
 }
 
-// ----------------------------------------------------------------------------
 // MARK: - DEBUG FUNCTIONS
 
 /// Print a Responder Chain on the console

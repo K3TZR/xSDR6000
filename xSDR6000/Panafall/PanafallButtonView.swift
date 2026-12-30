@@ -6,6 +6,8 @@
 //  Copyright © 2016 Douglas Adams. All rights reserved.
 //
 
+// Coordinates zoom actions and popovers for a single spectrum and waterfall pair.
+
 import SwiftUI
 import xLib6000
 

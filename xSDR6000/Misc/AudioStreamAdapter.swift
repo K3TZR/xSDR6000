@@ -1,3 +1,5 @@
+// Bridges incoming Opus frames to asynchronous playback for a specific stream ID.
+
 import xLib6000
 
 /// Both radio APIs deliver Opus frames on the stream queue.

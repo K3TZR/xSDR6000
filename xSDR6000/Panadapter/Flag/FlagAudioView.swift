@@ -1,3 +1,5 @@
+// Adjusts audio output and muting for the slice represented by this flag.
+
 import SwiftUI
 import xLib6000
 

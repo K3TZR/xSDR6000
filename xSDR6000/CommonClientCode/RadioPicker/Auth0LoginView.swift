@@ -6,6 +6,8 @@
 //  Copyright © 2018 Mario Illgen. All rights reserved.
 //
 
+// Interprets browser redirects during SmartLink sign-in and passes the result back to the app.
+
 import SwiftUI
 import WebKit
 

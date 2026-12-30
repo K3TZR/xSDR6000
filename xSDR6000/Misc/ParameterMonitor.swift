@@ -6,6 +6,8 @@
 //  Copyright © 2016 Douglas Adams. All rights reserved.
 //
 
+// Displays supply voltage and power amplifier temperature as radio readings arrive.
+
 import SwiftUI
 import xLib6000
 

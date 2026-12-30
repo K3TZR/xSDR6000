@@ -1,3 +1,5 @@
+// Translates radio picker actions into SmartLink login, connection, and test requests.
+
 import SwiftUI
 import xLib6000
 

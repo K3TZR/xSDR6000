@@ -1,3 +1,5 @@
+// Tracks activity inside a popover so editing a control can restart its dismissal timer.
+
 import SwiftUI
 
 extension EnvironmentValues {

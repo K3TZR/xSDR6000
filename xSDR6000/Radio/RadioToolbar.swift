@@ -1,3 +1,5 @@
+// Exposes radio audio levels, muting, and display options as customizable toolbar items.
+
 import SwiftUI
 import xLib6000
 

@@ -1,3 +1,5 @@
+// Groups receive antenna selection, loop routing, and RF gain for a panadapter.
+
 import SwiftUI
 import xLib6000
 

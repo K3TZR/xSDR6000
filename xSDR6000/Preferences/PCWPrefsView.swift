@@ -1,3 +1,5 @@
+// Groups microphone hardware settings with CW keyer and sideband options.
+
 import SwiftUI
 import xLib6000
 

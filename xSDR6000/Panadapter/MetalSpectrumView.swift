@@ -1,3 +1,5 @@
+// Connects the SwiftUI spectrum layout to the Metal view and its renderer.
+
 import MetalKit
 import SwiftUI
 import xLib6000

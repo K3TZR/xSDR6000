@@ -1,3 +1,5 @@
+// Groups transmit output timing and timeout settings with transmit profile selection.
+
 import SwiftUI
 import xLib6000
 

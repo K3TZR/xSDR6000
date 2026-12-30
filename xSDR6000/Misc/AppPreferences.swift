@@ -1,3 +1,5 @@
+// Pairs typed preference keys with defaults and observes changes made by other views.
+
 import AppKit
 
 /// A persisted name and its fallback, shared by SwiftUI and UserDefaults.

@@ -1,3 +1,5 @@
+// Keeps spectrum averaging and waterfall intensity controls together for one display.
+
 import SwiftUI
 import xLib6000
 

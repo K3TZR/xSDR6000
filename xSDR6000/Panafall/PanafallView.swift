@@ -6,6 +6,8 @@
 //  Copyright © 2015 Douglas Adams. All rights reserved.
 //
 
+// Keeps a panadapter and its waterfall aligned as the divider moves.
+
 import MetalKit
 import SwiftUI
 import xLib6000

@@ -6,6 +6,8 @@
 //  Copyright © 2016 Douglas Adams. All rights reserved.
 //
 
+// Adjusts voice transmission settings including VOX, downward expansion, and passband limits.
+
 import SwiftUI
 import xLib6000
 

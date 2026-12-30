@@ -6,16 +6,16 @@
 //  Copyright © 2019 Douglas Adams. All rights reserved.
 //
 
+// Clips the meter gradient to the current level while keeping its color scale fixed.
+
 import Cocoa
 
 final class BarView: NSView {
   
-  // ----------------------------------------------------------------------------
   // MARK: - Public properties
   
   public var level: CGFloat = 0.0
   
-  // ----------------------------------------------------------------------------
   // MARK: - Private properties
   
   private var _path = NSBezierPath()
@@ -23,7 +23,6 @@ final class BarView: NSView {
   private var _gradient: NSGradient!
   private var _viewType: Int!
   
-  // ----------------------------------------------------------------------------
   // MARK: - Initialization
   
   /// Initialize the Bar view
@@ -41,7 +40,6 @@ final class BarView: NSView {
     _gradient = gradient
   }
   
-  // ----------------------------------------------------------------------------
   // MARK: - Overridden methods
   
   /// Draw in the specified rect
@@ -67,7 +65,6 @@ final class BarView: NSView {
     _path.strokeRemove()
   }
   
-  // ----------------------------------------------------------------------------
   // MARK: - Private methods
   
   /// Calculate a clipping rect for the bar

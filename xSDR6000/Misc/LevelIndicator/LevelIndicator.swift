@@ -6,6 +6,8 @@
 //  Copyright © 2018 Douglas Adams. All rights reserved.
 //
 
+// Draws the meter frame and scale around the bar that displays the current reading.
+
 import Cocoa
 
 public typealias LegendTuple = (tick: Int?, label: String, fudge: CGFloat)
@@ -28,14 +30,12 @@ struct IndicatorParams {
 final class LevelIndicator: NSView {
     
     // swiftlint:disable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Static properties
     
     static let kLevelView                     = 0
     static let kPeakView                      = 1
     static let kPeakWidth                     : CGFloat = 5
     
-    // ----------------------------------------------------------------------------
     // MARK: - Public properties
     
     public var level                          : CGFloat = 0.0 {
@@ -65,7 +65,6 @@ final class LevelIndicator: NSView {
     @IBInspectable var _warningColor          : NSColor = NSColor.systemYellow
     @IBInspectable var _criticalColor         : NSColor = NSColor.systemRed
     
-    // ----------------------------------------------------------------------------
     // MARK: - Private properties
     
     private var _gradient                     : NSGradient?
@@ -104,7 +103,6 @@ final class LevelIndicator: NSView {
     private let kSMeterBarHeight              : CGFloat = 5.0
     
     // swiftlint:enable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Initialization
     
     required init?(coder decoder: NSCoder) {
@@ -202,7 +200,6 @@ final class LevelIndicator: NSView {
         peak = _origin
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Overridden Methods
     
     override func draw(_ dirtyRect: NSRect) {
@@ -213,7 +210,6 @@ final class LevelIndicator: NSView {
         drawLegends(legends)
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Private Methods
     
     /// Setup the meter frame

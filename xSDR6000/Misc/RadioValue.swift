@@ -1,3 +1,5 @@
+// Connects an observed radio property to a SwiftUI binding, including integer slider conversion.
+
 import SwiftUI
 
 // Incoming KVO updates only change the display. Only user edits invoke the setter.

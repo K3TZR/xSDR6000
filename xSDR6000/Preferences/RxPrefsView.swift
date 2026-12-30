@@ -1,3 +1,5 @@
+// Combines receiver frequency calibration with tuning and slice display preferences.
+
 import SwiftUI
 import xLib6000
 

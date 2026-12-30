@@ -6,6 +6,8 @@
 //  Copyright © 2018 Douglas Adams. All rights reserved.
 //
 
+// Enumerates Core Audio devices by direction and manages default device selection.
+
 import Foundation
 import CoreAudio
 
@@ -17,7 +19,6 @@ import CoreAudio
 
 public final class AudioHelper {
   
-  // ----------------------------------------------------------------------------
   // MARK: - Public properties
   
   public enum Direction: String {
@@ -31,7 +32,6 @@ public final class AudioHelper {
   public static var outputDevices: [AHAudioDevice] { return getDeviceList(for: .output) }
   public static var outputDeviceNames: [String] { return outputDevices.map { $0.name! } }
 
-  // ----------------------------------------------------------------------------
   // MARK: - Public class methods
   
   /// Set the device as the default
@@ -60,7 +60,6 @@ public final class AudioHelper {
     return error == noErr
   }
 
-  // ----------------------------------------------------------------------------
   // MARK: - Private class methods
   
   /// Find all AudioDevices
@@ -111,7 +110,6 @@ public final class AudioHelper {
     return deviceArray
   }
 
-  // ----------------------------------------------------------------------------
   // MARK: - Private class methods
   
   /// Obtain the direction (Input/Output) of a Device
@@ -144,7 +142,6 @@ public final class AudioHelper {
 
 public struct AHAudioDevice {
   
-  // ----------------------------------------------------------------------------
   // MARK: - Public properties
   
   public var id: AudioDeviceID
@@ -155,7 +152,6 @@ public struct AHAudioDevice {
   public var name: String?
   public var uniqueID: String?
 
-  // ----------------------------------------------------------------------------
   // MARK: - Initialization
   
   init?(id: AudioDeviceID, direction: AudioHelper.Direction) {
@@ -174,7 +170,6 @@ public struct AHAudioDevice {
     }
   }
   
-  // ----------------------------------------------------------------------------
   // MARK: - Public methods
   
   /// Produce a description of this class
@@ -190,7 +185,6 @@ public struct AHAudioDevice {
 //      "ASBD = \(asbd!)" + "\n"
 //  }
   
-  // ----------------------------------------------------------------------------
   // MARK: - Private methods
   
   private func stringProperty(_ selector: AudioObjectPropertySelector) -> String? {

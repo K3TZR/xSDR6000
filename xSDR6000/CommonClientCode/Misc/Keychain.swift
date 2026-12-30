@@ -6,6 +6,8 @@
 //  Copyright © 2018 Mario Illgen. All rights reserved.
 //
 
+// Identifies stored credentials by service and account for reads, updates, and deletion.
+
 import Foundation
 
 import Security

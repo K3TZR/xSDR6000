@@ -6,6 +6,8 @@
 //  Copyright © 2016 Douglas Adams. All rights reserved.
 //
 
+// Applies the band sliders to the selected receive or transmit equalizer.
+
 import SwiftUI
 import xLib6000
 

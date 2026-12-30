@@ -1,3 +1,5 @@
+// Places slice flags over the spectrum using the available display bounds.
+
 import SwiftUI
 import xLib6000
 

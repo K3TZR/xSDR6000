@@ -1,3 +1,5 @@
+// Shares profile selection behavior across sidebar controls.
+
 import SwiftUI
 
 struct ProfilePicker: View {

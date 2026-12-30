@@ -1,3 +1,5 @@
+// Maps incoming meter readings to positions on the scales used in the sidebar.
+
 import SwiftUI
 import xLib6000
 

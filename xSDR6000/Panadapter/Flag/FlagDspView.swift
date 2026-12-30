@@ -1,3 +1,5 @@
+// Groups signal processing controls that apply to an individual receiver slice.
+
 import SwiftUI
 import xLib6000
 

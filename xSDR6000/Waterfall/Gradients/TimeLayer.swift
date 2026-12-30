@@ -6,13 +6,14 @@
 //  Copyright © 2017 Douglas Adams. All rights reserved.
 //
 
+// Draws waterfall time markings and adjusts the spacing between them.
+
 import Cocoa
 import xLib6000
 
 public final class TimeLayer: CALayer, CALayerDelegate {
     
     // swiftlint:disable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Internal properties
     
     weak var radio                            = Api.sharedInstance.radio
@@ -20,7 +21,6 @@ public final class TimeLayer: CALayer, CALayerDelegate {
     
     var font                                  = NSFont(name: "Monaco", size: 12.0)
     
-    // ----------------------------------------------------------------------------
     // MARK: - Private properties
     
     private weak var _waterfall               : Waterfall? { return radio!.waterfalls[panadapter!.waterfallId] }
@@ -28,7 +28,6 @@ public final class TimeLayer: CALayer, CALayerDelegate {
     private var _spacings                     = UserDefaults.standard[AppPreferences.timeLegendSpacings]
     
     // swiftlint:enable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Internal methods
     
     func updateLegendSpacing(gestureRecognizer: NSClickGestureRecognizer, in view: NSView) {
@@ -62,7 +61,6 @@ public final class TimeLayer: CALayer, CALayerDelegate {
         redraw()
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - CALayerDelegate methods
     
     /// Draw Layers

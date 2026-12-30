@@ -6,6 +6,8 @@
 //  Copyright © 2017 Douglas Adams. All rights reserved.
 //
 
+// Converts spectrum samples into vertices and colors for the panadapter display.
+
 #include <metal_stdlib>
 using namespace metal;
 

@@ -1,3 +1,5 @@
+// Presents receiver settings alongside the current signal level.
+
 import SwiftUI
 import xLib6000
 

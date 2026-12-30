@@ -1,3 +1,5 @@
+// Controls receive and transmit tuning offsets independently of the slice frequency.
+
 import SwiftUI
 import xLib6000
 

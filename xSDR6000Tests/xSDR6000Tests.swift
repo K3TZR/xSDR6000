@@ -1,3 +1,5 @@
+// Exercises SmartLink claim validation and log rotation using controlled test inputs.
+
 import Foundation
 import Testing
 import xLib6000

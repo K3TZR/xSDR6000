@@ -6,6 +6,8 @@
 //  Copyright © 2017 Douglas Adams. All rights reserved.
 //
 
+// Accepts spectrum frames from the radio and draws them through the Metal view delegate.
+
 import Foundation
 import MetalKit
 import xLib6000
@@ -19,12 +21,10 @@ public final class PanadapterRenderer: NSObject {
     //
     
     // swiftlint:disable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Static properties
     
     static let kMaxIntensities                = 3_072                         // max number of intensity values (bins)
     
-    // ----------------------------------------------------------------------------
     // MARK: - Shader structs
     
     private struct SpectrumValue {
@@ -41,7 +41,6 @@ public final class PanadapterRenderer: NSObject {
         var spectrumColor                       : SIMD4<Float>                        // spectrum / fill color
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Private properties
     
     private var _metalView                    : MTKView!
@@ -99,7 +98,6 @@ public final class PanadapterRenderer: NSObject {
     
     private static let kNumberSpectrumBuffers = 3
     
-    // ----------------------------------------------------------------------------
     // MARK: - Initialization
     
     init(view: MTKView, clearColor color: NSColor) {
@@ -114,7 +112,6 @@ public final class PanadapterRenderer: NSObject {
         view.delegate = self
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Internal methods
     
     func setConstants(size: CGSize) {
@@ -161,7 +158,6 @@ public final class PanadapterRenderer: NSObject {
                                                   Double(color.alphaComponent) )
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Private methods
     
     /// Setup Objects, Buffers & State
@@ -209,7 +205,6 @@ public final class PanadapterRenderer: NSObject {
     }
 }
 
-// ----------------------------------------------------------------------------
 // MARK: - MTKViewDelegate protocol methods
 
 extension PanadapterRenderer: MTKViewDelegate {
@@ -284,7 +279,6 @@ extension PanadapterRenderer: MTKViewDelegate {
     }
 }
 
-// ----------------------------------------------------------------------------
 // MARK: - PanadapterStreamHandler protocol methods
 
 extension PanadapterRenderer: StreamHandler {

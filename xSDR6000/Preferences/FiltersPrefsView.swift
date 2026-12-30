@@ -1,3 +1,5 @@
+// Configures filter latency separately for voice, CW, and digital modes.
+
 import SwiftUI
 import xLib6000
 

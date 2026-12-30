@@ -1,3 +1,5 @@
+// Layers the spectrum, scales, and receiver controls in a shared coordinate space.
+
 import MetalKit
 import SwiftUI
 

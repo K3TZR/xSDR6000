@@ -1,3 +1,5 @@
+// Stages DHCP or static address settings for validation before applying them.
+
 import SwiftUI
 import xLib6000
 

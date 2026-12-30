@@ -6,6 +6,8 @@
 //  Copyright © 2017 Douglas Adams. All rights reserved.
 //
 
+// Maps frequency labels to horizontal positions within the visible spectrum.
+
 import Cocoa
 import SwiftUI
 import xLib6000
@@ -29,7 +31,6 @@ struct FrequencyLegendView: View {
     static let purple   = NSColor(srgbRed: 1.0, green: 0.0, blue: 1.0, alpha: alpha)
     static let xxx      = NSColor(srgbRed: 0.5, green: 1.0, blue: 0.0, alpha: alpha)
 
-    // ----------------------------------------------------------------------------
     // MARK: - Internal properties
 
     private let _segments = Band.sharedInstance.segments

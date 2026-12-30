@@ -6,13 +6,13 @@
 //  Copyright © 2020 Douglas Adams. All rights reserved.
 //
 
+// Coordinates radio connection requests and SmartLink operations for the application.
+
 import Cocoa
 import xLib6000
 
 public final class RadioManager: NSObject {
     
-    // swiftlint:disable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Private properties
     
     private weak var _delegate  : WanManagerDelegate!
@@ -25,8 +25,6 @@ public final class RadioManager: NSObject {
     
 
     
-    // swiftlint:enable colon
-    // ----------------------------------------------------------------------------
     // MARK: Initialization
     
     init(delegate: WanManagerDelegate?) {
@@ -59,7 +57,6 @@ public final class RadioManager: NSObject {
         addNotifications()
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: Internal methods
     
     func smartLinkLogin(showPicker: Bool = true) {
@@ -125,7 +122,6 @@ public final class RadioManager: NSObject {
                      pendingDisconnect: pendingDisconnect)
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Private methods
     
     private func scheduleSupportingApps() {
@@ -171,7 +167,6 @@ public final class RadioManager: NSObject {
         return id
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Notification Methods
     
     /// Add subscriptions to Notifications

@@ -1,3 +1,5 @@
+// Sequences startup, login, and radio selection sheets so transitions wait for dismissal.
+
 import SwiftUI
 
 @MainActor @Observable

@@ -1,3 +1,5 @@
+// Provides compact access to the audio, DSP, mode, offset, and DAX panels.
+
 import SwiftUI
 
 struct RxControls: View {

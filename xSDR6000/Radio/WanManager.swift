@@ -6,12 +6,12 @@
 //  Copyright © 2020 Douglas Adams. All rights reserved.
 //
 
+// Relays WAN server events, connection handles, and test results to the SmartLink delegate.
+
 import Cocoa
 import xLib6000
 
-// --------------------------------------------------------------------------------
 // MARK: - WanManager Delegate protocol
-// --------------------------------------------------------------------------------
 
 protocol WanManagerDelegate: AnyObject {
     // swiftlint:disable colon
@@ -32,13 +32,10 @@ protocol WanManagerDelegate: AnyObject {
 
 public final class WanManager: WanServerDelegate {
     
-    // swiftlint:disable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Static properties
     
     static let kServiceName             = ".oauth-token"
     
-    // ----------------------------------------------------------------------------
     // MARK: - Private properties
     
     private weak var _delegate          : WanManagerDelegate!
@@ -52,7 +49,6 @@ public final class WanManager: WanServerDelegate {
     private let kService                = AppDelegate.kAppName + kServiceName
     
     // swiftlint:enable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Initialization
     
     init(delegate: WanManagerDelegate) {
@@ -60,7 +56,6 @@ public final class WanManager: WanServerDelegate {
         _wanServer = WanServer(delegate: self)
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Public methods
     
     /// Open a connection to the SmartLink server using existing credentials
@@ -114,7 +109,6 @@ public final class WanManager: WanServerDelegate {
         _wanServer?.sendTestConnection(for: serialNumber)
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Private methods
     
     /// Obtain an Id Token from previous credentials
@@ -223,7 +217,6 @@ public final class WanManager: WanServerDelegate {
         }
     }
 
-    // ----------------------------------------------------------------------------
     // MARK: - SmartLink authentication
     
     /// Set the id and refresh token
@@ -250,7 +243,6 @@ public final class WanManager: WanServerDelegate {
     }
     
     
-    // ----------------------------------------------------------------------------
     // MARK: - WanServerDelegate methods
     
     public func wanSettings(name: String, call: String) {

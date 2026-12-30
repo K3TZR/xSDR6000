@@ -1,3 +1,5 @@
+// Manages the Metal view and renderer as SwiftUI creates and removes the waterfall.
+
 import MetalKit
 import SwiftUI
 import xLib6000

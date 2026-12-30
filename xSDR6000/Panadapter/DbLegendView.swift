@@ -6,6 +6,8 @@
 //  Copyright © 2017 Douglas Adams. All rights reserved.
 //
 
+// Positions signal levels along the spectrum and handles vertical scale adjustments.
+
 import Cocoa
 import SwiftUI
 import xLib6000

@@ -6,6 +6,8 @@
 //  Copyright © 2018 Douglas Adams & Mario Illgen. All rights reserved.
 //
 
+// Embeds the bundled PDF manual in a SwiftUI window using PDFKit.
+
 import SwiftUI
 import PDFKit
 

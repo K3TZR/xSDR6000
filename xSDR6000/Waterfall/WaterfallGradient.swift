@@ -1,3 +1,5 @@
+// Identifies the color scales available for mapping waterfall intensity to color.
+
 import Foundation
 
 // Raw values are the radio's gradient_index values.

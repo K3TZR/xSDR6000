@@ -1,3 +1,5 @@
+// Routes application messages to the logging system and manages rotating log files.
+
 import Foundation
 import OSLog
 import xLib6000

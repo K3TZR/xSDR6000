@@ -1,3 +1,5 @@
+// Coordinates session startup and connection changes with the window presenter.
+
 import Foundation
 import Observation
 import xLib6000

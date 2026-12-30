@@ -1,3 +1,5 @@
+// Couples demodulation mode selection with the filter widths available for that mode.
+
 import SwiftUI
 import xLib6000
 

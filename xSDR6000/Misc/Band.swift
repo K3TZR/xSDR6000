@@ -5,11 +5,11 @@
 //  Created by Douglas Adams on 8/18/14.
 //
 
+// Defines frequency segments and the band ordering used by the tuning interface.
+
 import Cocoa
 
-// ----------------------------------------------------------------------------
 // MARK: - Band Model class implementation
-// ----------------------------------------------------------------------------
 
 final public class Band {
     
@@ -17,7 +17,6 @@ final public class Band {
     typealias BandExtent    = (start: Int, end: Int)
     
     // swiftlint:disable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Static Properties
     
     static let hfList = [
@@ -61,14 +60,12 @@ final public class Band {
         ( -2, "HF" )
     ]
     
-    // ----------------------------------------------------------------------------
     // MARK: - Internal Properties
     
     private(set) var segments               = [Segment]()
     private(set) var bands                  = [BandName:BandExtent]()
     private(set) var sortedBands            : [String]!
     
-    // ----------------------------------------------------------------------------
     // MARK: - Private Properties
         
     struct Segment {
@@ -86,7 +83,6 @@ final public class Band {
     private let kBandSegmentsFile           = "BandSegments"
     
     // swiftlint:enable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Singleton
     
     public static let sharedInstance = Band()

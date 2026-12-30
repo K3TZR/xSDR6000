@@ -1,3 +1,5 @@
+// Organizes profile commands by global, transmit, and microphone profile groups.
+
 import SwiftUI
 import xLib6000
 

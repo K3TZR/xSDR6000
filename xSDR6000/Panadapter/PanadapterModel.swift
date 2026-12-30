@@ -1,3 +1,5 @@
+// Tracks the visible frequency and signal ranges used to position spectrum overlays.
+
 import Foundation
 import Observation
 import xLib6000

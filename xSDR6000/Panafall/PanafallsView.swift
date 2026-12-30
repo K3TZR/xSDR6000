@@ -1,3 +1,5 @@
+// Arranges the active displays and manages the dividers between them.
+
 import SwiftUI
 import xLib6000
 

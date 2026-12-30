@@ -6,6 +6,8 @@
 //  Copyright © 2017 Douglas Adams. All rights reserved.
 //
 
+// Receives waterfall lines from the radio and renders their history with Metal.
+
 import Foundation
 import MetalKit
 import xLib6000
@@ -49,7 +51,6 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     //
     
     // swiftlint:disable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Public properties
     
     var updateNeeded                          = true                          // true == recalc texture coords
@@ -77,7 +78,6 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         var endingFrequency                     : Float = 0.0
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Private properties
     
     private var _params                       : Params!
@@ -114,14 +114,12 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         get { _waterQ.sync { __constants } }
         set { _waterQ.sync(flags: .barrier) { __constants = newValue } } }
     
-    // ----------------------------------------------------------------------------
     // *** Backing properties (Do NOT use) ***
     
     private var __constants                   = Constants()
     private var __topLine                     = 0
     
     // swiftlint:enable colon
-    // ----------------------------------------------------------------------------
     // MARK: - Initialization
     
     init(view: MTKView, params: Params, clearColor color: NSColor) {
@@ -136,7 +134,6 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         clearColor(color)
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Private methods
     
     /// The size of the MetalKit View has changed
@@ -210,7 +207,6 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         buffer.commit()
     }
     
-    // ----------------------------------------------------------------------------
     // MARK: - Internal methods
     
     func setConstants() {
@@ -246,7 +242,6 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
                                                   Double(color.alphaComponent) )
     }
 
-    // ----------------------------------------------------------------------------
     // MARK: - Private methods
     
     private func makeIntensityBuffer(device: MTLDevice) {
@@ -323,7 +318,6 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     }
 }
 
-// ----------------------------------------------------------------------------
 // MARK: - WaterfallStreamHandler protocol methods
 //
 

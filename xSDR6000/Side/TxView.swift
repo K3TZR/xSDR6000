@@ -6,6 +6,8 @@
 //  Copyright © 2018 Douglas Adams. All rights reserved.
 //
 
+// Groups power and profile selection with transmit, tune, and antenna tuner controls.
+
 import SwiftUI
 import xLib6000
 

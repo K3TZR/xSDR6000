@@ -1,3 +1,5 @@
+// Loads and filters log text for display in a scrollable AppKit text view.
+
 import Foundation
 import Observation
 import SwiftUI

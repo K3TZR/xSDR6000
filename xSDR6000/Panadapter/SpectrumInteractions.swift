@@ -1,3 +1,5 @@
+// Converts pointer drags and scroll wheel movement into frequency adjustments.
+
 import SwiftUI
 import xLib6000
 

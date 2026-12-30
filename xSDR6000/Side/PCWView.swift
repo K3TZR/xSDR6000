@@ -6,6 +6,8 @@
 //  Copyright © 2016 Douglas Adams. All rights reserved.
 //
 
+// Combines microphone profile selection with input and speech processor controls.
+
 import SwiftUI
 import xLib6000
 
