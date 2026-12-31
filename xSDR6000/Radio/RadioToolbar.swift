@@ -13,68 +13,114 @@ struct RadioToolbar: CustomizableToolbarContent {
             Button(model.connectionTitle) { model.toggleConnection() }
                 .help("Connect / Disconnect")
         }
+        .sharedBackgroundVisibility(.hidden)
         ToolbarSpacer(.flexible)
         ToolbarItem(id: "addPan") {
-            Button("Pan", action: model.addPanadapter)
-                .help("Add a Panadapter")
-                .disabled(!model.isConnected)
+            Button(action: model.addPanadapter) {
+                Label {
+                    Text("New Pan")
+                } icon: {
+                    Text("+Pan")
+                }
+            }
+            .help("Add a Panadapter")
+            .disabled(!model.isConnected)
         }
+        .sharedBackgroundVisibility(.hidden)
         ToolbarItem(id: "tnfsEnabled") {
-            Toggle("Tnf", isOn: Binding(
+            Toggle(isOn: Binding(
                 get: { model.controls?.tnfsEnabled.value ?? false },
                 set: model.setTnfsEnabled
-            ))
+            )) {
+                Label {
+                    Text(model.controls?.tnfsEnabled.value == true ? "disable" : "enable")
+                } icon: {
+                    Text("Tnfs")
+                }
+            }
             .toggleStyle(.button)
             .help("Tnf On/Off")
             .disabled(!model.isConnected)
         }
+        .sharedBackgroundVisibility(.hidden)
         ToolbarItem(id: "markersEnabled") {
-            Toggle("Mark", isOn: $markersEnabled)
-                .toggleStyle(.button)
-                .help("Markers On/Off")
-                .disabled(!model.isConnected)
+            Toggle(isOn: $markersEnabled) {
+                Label {
+                    Text(markersEnabled ? "disable" : "enable")
+                } icon: {
+                    Text("Markers")
+                }
+            }
+            .toggleStyle(.button)
+            .help("Markers On/Off")
+            .disabled(!model.isConnected)
         }
+        .sharedBackgroundVisibility(.hidden)
         ToolbarSpacer(.fixed)
         ToolbarItem(id: "macAudioEnabled") {
-            Toggle("Mac Audio", isOn: Binding(get: { model.macAudioActive }, set: {
+            Toggle(isOn: Binding(get: { model.macAudioActive }, set: {
                 model.macAudioActive = $0
                 model.changeAudio($0)
-            }))
+            })) {
+                Label {
+                    Text(model.macAudioActive ? "disable" : "enable")
+                } icon: {
+                    Text("Mac Audio")
+                }
+            }
             .toggleStyle(.button)
             .help("Rx Audio to Mac")
             .disabled(!model.isConnected)
         }
+        .sharedBackgroundVisibility(.hidden)
         ToolbarSpacer(.flexible)
         ToolbarItem(id: "lineoutMute") {
-            MuteButton(mute: model.controls?.lineoutMute, title: "Mute Lineout",
-                       symbol: "speaker.wave.2", mutedSymbol: "speaker.slash")
+            Toggle(model.controls?.lineoutMute.value == true ? "unmute" : "mute",
+                   systemImage: model.controls?.lineoutMute.value == true ? "speaker.slash" : "speaker.wave.2",
+                   isOn: model.controls?.lineoutMute.binding ?? .constant(false))
+            .toggleStyle(.button)
+            .help("Mute Lineout")
+            .disabled(model.controls?.lineoutMute == nil)
         }
+        .sharedBackgroundVisibility(.hidden)
         ToolbarItem(id: "lineoutGain") {
-            Slider(value: model.controls?.lineoutGain.slider ?? .constant(50), in: 0...100) {
-                Text("Lineout Gain")
+            Label {
+                Text("line out")
+            } icon: {
+                Slider(value: model.controls?.lineoutGain.slider ?? .constant(50), in: 0...100)
+                    .accessibilityLabel("line out")
+                    .frame(width: 100)
             }
-            .labelsHidden()
-            .frame(width: 100)
             .help("Speaker Gain")
             .disabled(!model.isConnected)
         }
+        .sharedBackgroundVisibility(.hidden)
         ToolbarSpacer(.flexible)
         ToolbarItem(id: "headphoneMute") {
-            MuteButton(mute: model.controls?.headphoneMute, title: "Mute Headphones",
-                       symbol: "headphones", mutedSymbol: "headphones.slash")
+            Toggle(model.controls?.headphoneMute.value == true ? "unmute" : "mute",
+                   systemImage: model.controls?.headphoneMute.value == true ? "headphones.slash" : "headphones",
+                   isOn: model.controls?.headphoneMute.binding ?? .constant(false))
+            .toggleStyle(.button)
+            .help("Mute Headphones")
+            .disabled(model.controls?.headphoneMute == nil)
         }
+        .sharedBackgroundVisibility(.hidden)
         ToolbarItem(id: "headphoneGain") {
-            Slider(value: model.controls?.headphoneGain.slider ?? .constant(50), in: 0...100) {
-                Text("Headphone Gain")
+            Label {
+                Text("headphones")
+            } icon: {
+                Slider(value: model.controls?.headphoneGain.slider ?? .constant(50), in: 0...100)
+                    .accessibilityLabel("headphones")
+                    .frame(width: 100)
             }
-            .labelsHidden()
-            .frame(width: 100)
             .help("Headphone Gain")
             .disabled(!model.isConnected)
         }
+        .sharedBackgroundVisibility(.hidden)
         ToolbarSpacer(.fixed)
         ToolbarItem(id: "VoltageTemp") {
             ParameterMonitor()
+                .accessibilityLabel("Voltage and Temperature")
         }
         .sharedBackgroundVisibility(.hidden)
         ToolbarSpacer(.fixed)
@@ -82,43 +128,29 @@ struct RadioToolbar: CustomizableToolbarContent {
             Toggle("Sidebar", systemImage: "sidebar.right", isOn: Binding(
                 get: { model.sideViewOpen }, set: model.changeSide
             ))
-            .labelStyle(.iconOnly)
             .toggleStyle(.button)
             .help(model.sideViewOpen ? "Hide Sidebar" : "Show Sidebar")
         }
+        .sharedBackgroundVisibility(.hidden)
         ToolbarItem(id: "fdxEnabled") {
-            Toggle("FDX", isOn: model.controls?.fullDuplexEnabled.binding ?? .constant(false))
+            Toggle("FDX", systemImage: "arrow.left.arrow.right", isOn: model.controls?.fullDuplexEnabled.binding ?? .constant(false))
                 .toggleStyle(.button)
                 .help("FDX On/Off")
                 .disabled(!model.isConnected)
         }
+        .sharedBackgroundVisibility(.hidden)
         .defaultCustomization(.hidden)
         ToolbarItem(id: "cwxEnabled") {
-            Toggle("CWX", isOn: $cwxViewOpen)
+            Toggle("CWX", systemImage: "keyboard", isOn: $cwxViewOpen)
                 .toggleStyle(.button)
                 .help("CWX On/Off")
                 .disabled(!model.isConnected)
         }
+        .sharedBackgroundVisibility(.hidden)
         .defaultCustomization(.hidden)
     }
 }
 
-private struct MuteButton: View {
-    let mute: RadioValue<Bool>?
-    let title: LocalizedStringKey
-    let symbol: String
-    let mutedSymbol: String
-
-    var body: some View {
-        Toggle(isOn: mute?.binding ?? .constant(false)) {
-            Label(title, systemImage: mute?.value == true ? mutedSymbol : symbol)
-                .labelStyle(.iconOnly)
-        }
-        .toggleStyle(.button)
-        .help(Text(title))
-        .disabled(mute == nil)
-    }
-}
 // MARK: - Radio toolbar model
 
 @MainActor @Observable
