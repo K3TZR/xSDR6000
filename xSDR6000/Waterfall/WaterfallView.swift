@@ -10,15 +10,22 @@ struct WaterfallView: View {
     let model: WaterfallModel
     let panadapter: PanadapterModel
     let device: MTLDevice
+    @AppStorage(AppPreferences.timeLegendSpacing.key) private var spacing = AppPreferences.timeLegendSpacing.defaultValue
 
     var body: some View {
         ZStack {
             MetalWaterfallView(params: model.params, device: device, band: model.band,
-                               gradient: model.gradient, background: model.background, enabled: model.enabled)
+                               gradient: model.gradient, background: model.background, enabled: model.enabled,
+                               secondsPerTick: max(1, Int(spacing) ?? 5))
                 .allowsHitTesting(false)
 
             SpectrumInteractions(model: panadapter, isWaterfall: true)
                 .modifier(SpectrumDoubleClick(model: panadapter, isWaterfall: true))
+        }
+        .overlay(alignment: .trailing) {
+            if model.enabled {
+                WaterfallTimeView(spacing: $spacing)
+            }
         }
         .clipped()
     }

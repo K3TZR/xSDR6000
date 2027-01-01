@@ -41,7 +41,7 @@
 		91E478AE23B666EE004DA6A7 /* Grayscale.tex in Resources */ = {isa = PBXBuildFile; fileRef = 91E4783D23B666EE004DA6A7 /* Grayscale.tex */; };
 		91E478AF23B666EE004DA6A7 /* Dark.tex in Resources */ = {isa = PBXBuildFile; fileRef = 91E4783E23B666EE004DA6A7 /* Dark.tex */; };
 		91E478B023B666EE004DA6A7 /* Deuteranopia.tex in Resources */ = {isa = PBXBuildFile; fileRef = 91E4783F23B666EE004DA6A7 /* Deuteranopia.tex */; };
-		91E478B123B666EE004DA6A7 /* TimeLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4784023B666EE004DA6A7 /* TimeLayer.swift */; };
+		91E478B123B666EE004DA6A7 /* WaterfallTimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4784023B666EE004DA6A7 /* WaterfallTimeView.swift */; };
 		91E478B223B666EE004DA6A7 /* Basic.tex in Resources */ = {isa = PBXBuildFile; fileRef = 91E4784123B666EE004DA6A7 /* Basic.tex */; };
 		91E478B323B666EE004DA6A7 /* Purple.tex in Resources */ = {isa = PBXBuildFile; fileRef = 91E4784223B666EE004DA6A7 /* Purple.tex */; };
 		91E478B423B666EE004DA6A7 /* Tritanopia.tex in Resources */ = {isa = PBXBuildFile; fileRef = 91E4784323B666EE004DA6A7 /* Tritanopia.tex */; };
@@ -164,7 +164,7 @@
 		91E4783D23B666EE004DA6A7 /* Grayscale.tex */ = {isa = PBXFileReference; lastKnownFileType = file; path = Grayscale.tex; sourceTree = "<group>"; };
 		91E4783E23B666EE004DA6A7 /* Dark.tex */ = {isa = PBXFileReference; lastKnownFileType = file; path = Dark.tex; sourceTree = "<group>"; };
 		91E4783F23B666EE004DA6A7 /* Deuteranopia.tex */ = {isa = PBXFileReference; lastKnownFileType = file; path = Deuteranopia.tex; sourceTree = "<group>"; };
-		91E4784023B666EE004DA6A7 /* TimeLayer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TimeLayer.swift; sourceTree = "<group>"; };
+		91E4784023B666EE004DA6A7 /* WaterfallTimeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WaterfallTimeView.swift; sourceTree = "<group>"; };
 		91E4784123B666EE004DA6A7 /* Basic.tex */ = {isa = PBXFileReference; lastKnownFileType = file; path = Basic.tex; sourceTree = "<group>"; };
 		91E4784223B666EE004DA6A7 /* Purple.tex */ = {isa = PBXFileReference; lastKnownFileType = file; path = Purple.tex; sourceTree = "<group>"; };
 		91E4784323B666EE004DA6A7 /* Tritanopia.tex */ = {isa = PBXFileReference; lastKnownFileType = file; path = Tritanopia.tex; sourceTree = "<group>"; };
@@ -398,12 +398,13 @@
 		91E4783A23B666EE004DA6A7 /* Waterfall */ = {
 			isa = PBXGroup;
 			children = (
-				91E4783B23B666EE004DA6A7 /* WaterfallRenderer.swift */,
 				91E4783C23B666EE004DA6A7 /* Gradients */,
-				91E4784523B666EE004DA6A7 /* WaterfallShaders.metal */,
-				9FFE512630E1610B00185B35 /* WaterfallGradient.swift */,
-				9FFE512A30E1619E00185B35 /* WaterfallView.swift */,
 				9FFE512C30E1619F00185B35 /* MetalWaterfallView.swift */,
+				9FFE512630E1610B00185B35 /* WaterfallGradient.swift */,
+				91E4783B23B666EE004DA6A7 /* WaterfallRenderer.swift */,
+				91E4784523B666EE004DA6A7 /* WaterfallShaders.metal */,
+				91E4784023B666EE004DA6A7 /* WaterfallTimeView.swift */,
+				9FFE512A30E1619E00185B35 /* WaterfallView.swift */,
 			);
 			path = Waterfall;
 			sourceTree = "<group>";
@@ -414,7 +415,6 @@
 				91E4783D23B666EE004DA6A7 /* Grayscale.tex */,
 				91E4783E23B666EE004DA6A7 /* Dark.tex */,
 				91E4783F23B666EE004DA6A7 /* Deuteranopia.tex */,
-				91E4784023B666EE004DA6A7 /* TimeLayer.swift */,
 				91E4784123B666EE004DA6A7 /* Basic.tex */,
 				91E4784223B666EE004DA6A7 /* Purple.tex */,
 				91E4784323B666EE004DA6A7 /* Tritanopia.tex */,
@@ -633,7 +633,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				91E478B123B666EE004DA6A7 /* TimeLayer.swift in Sources */,
+				91E478B123B666EE004DA6A7 /* WaterfallTimeView.swift in Sources */,
 				9FFE514130E29DFF00185B35 /* RadioPresentation.swift in Sources */,
 				9FFE511330E06F4100185B35 /* PreferencesSupport.swift in Sources */,
 				91E478CB23B666EE004DA6A7 /* FlagXritView.swift in Sources */,

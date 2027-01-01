@@ -45,7 +45,8 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     private var _params                       : Params!
     
     // values chosen to accomodate the largest possible waterfall
-    private let kBufferLines                  = 2048                       // must be >= max number of lines
+    static let rowsPerTick = 50
+    static let historyCapacity = 2048                       // must be >= max number of lines
     private let kMaxIntensities               = 3360                       // must be >= max number of Bins
     
     private var _metalView                    : MTKView!
@@ -60,7 +61,14 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     private var _binDataBuffer                : MTLBuffer!
     
     private var _writeIndex                   = 0
-//    private var _drawIndex                    = 0
+    // Store row lengths in units of 1/rowsPerTick second to avoid rounding drift.
+    private var secondsPerTick = 5
+    private var rowDuration: TimeInterval { Double(secondsPerTick) / Double(Self.rowsPerTick) }
+    private var rowLengths = [Int](repeating: 0, count: WaterfallRenderer.historyCapacity)
+    private var displayOffsets = [UInt16](repeating: 0, count: WaterfallRenderer.historyCapacity)
+    private var offsetsDirty = true
+    private var rowStart: TimeInterval?
+    private var previousBinCount = 0
     
     private let _waterQ                       = DispatchQueue(label: AppDelegate.kAppName + ".waterQ", attributes: [.concurrent])
     private var _waterDrawQ                   = DispatchQueue(label: AppDelegate.kAppName + ".waterDrawQ")
@@ -115,6 +123,11 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         guard height.isFinite, height >= 2, view.bounds.width > 0 else { return }
         _isDrawing.wait()
         var constants = _constants
+        if offsetsDirty {
+            updateDisplayOffsets()
+            offsetsDirty = false
+        }
+        let offsets = displayOffsets
         _isDrawing.signal()
         guard constants.numberOfBufferLines > 1 else { return }
         constants.numberOfScreenLines = UInt16(min(height, CGFloat(constants.numberOfBufferLines)))
@@ -133,6 +146,11 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         encoder.setVertexBuffer(_intensityBuffer, offset: 0, index: 0)
         encoder.setVertexBuffer(_binDataBuffer, offset: 0, index: 1)
         encoder.setVertexBytes(&constants, length: MemoryLayout<Constants>.size, index: 2)
+        offsets.withUnsafeBytes { bytes in
+            if let address = bytes.baseAddress {
+                encoder.setVertexBytes(address, length: bytes.count, index: 3)
+            }
+        }
         encoder.setFragmentTexture(_gradientTexture, index: 0)
         encoder.setFragmentSamplerState(_gradientSamplerState, index: 0)
 
@@ -152,15 +170,50 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     
     // MARK: - Internal methods
     
-    func setConstants() {
+    // Each display row references an age in the original circular buffer.
+    // Repeated offsets stretch older rows. Skipped offsets are combined by Metal.
+    private func updateDisplayOffsets() {
+        var offset = 0
+        var end = rowLengths[_writeIndex]
+        for age in displayOffsets.indices {
+            let target = age * secondsPerTick
+            while target >= end && offset < Self.historyCapacity {
+                offset += 1
+                guard offset < Self.historyCapacity else { break }
+                let index = (_writeIndex + Self.historyCapacity - offset) % Self.historyCapacity
+                let length = rowLengths[index]
+                if length == 0 {
+                    offset = Self.historyCapacity
+                    break
+                }
+                end += length
+            }
+            displayOffsets[age] = UInt16(offset)
+        }
+    }
+
+    func setTimeSpacing(_ seconds: Int) {
         _isDrawing.wait()
         defer { _isDrawing.signal() }
-        _constants.numberOfBufferLines = UInt16(kBufferLines)
+        // Start the new cadence here so a shorter interval cannot create phantom gaps.
+        if rowStart != nil { rowStart = ProcessInfo.processInfo.systemUptime }
+        secondsPerTick = seconds
+        offsetsDirty = true
+    }
+
+    func resetHistory() {
+        _isDrawing.wait()
+        defer { _isDrawing.signal() }
+        _constants.numberOfBufferLines = UInt16(Self.historyCapacity)
         _constants.binsPerLine = UInt16(kMaxIntensities)
         _constants.topLineIndex = 0
         _constants.startingFrequency = Float(_params.start)
         _constants.endingFrequency = Float(_params.end)
         _writeIndex = 0
+        rowLengths = [Int](repeating: 0, count: Self.historyCapacity)
+        offsetsDirty = true
+        rowStart = nil
+        memset(_binDataBuffer.contents(), 0, _binDataBuffer.length)
     }
     /// Setup persistent objects & state
     ///
@@ -191,13 +244,13 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     
     private func makeIntensityBuffer(device: MTLDevice) {
         // create the buffer at it's maximum size
-        let size = kBufferLines * kMaxIntensities * MemoryLayout<Intensity>.stride
+        let size = Self.historyCapacity * kMaxIntensities * MemoryLayout<Intensity>.stride
         _intensityBuffer = device.makeBuffer(length: size, options: [.storageModeShared])
     }
     
     private func makeBinDataBuffer(device: MTLDevice) {
         // create the buffer at it's maximum size
-        let size = kBufferLines * MemoryLayout<BinData>.stride
+        let size = Self.historyCapacity * MemoryLayout<BinData>.stride
         _binDataBuffer = device.makeBuffer(length: size, options: [.storageModeShared])
     }
     
@@ -258,43 +311,62 @@ extension WaterfallRenderer: StreamHandler {
     ///
     public func streamHandler<T>(_ streamFrame: T) {
         
-        guard var streamFrame = streamFrame as? WaterfallFrame else { return }
-        
+        guard let streamFrame = streamFrame as? WaterfallFrame else { return }
+        let count = streamFrame.binsInThisFrame
+        guard count > 0, count <= kMaxIntensities, count <= streamFrame.bins.count else { return }
+
         _isDrawing.wait()
-        
-        if _constants.numberOfBufferLines != 0 {
-            
-//          print("----->>>>>", streamFrame.receivedFrame, streamFrame.binsInThisFrame, streamFrame.totalBins, streamFrame.startingBin)
-          
-            _constants.topLineIndex = UInt16(_writeIndex)
-            
-            // copy the Intensities into the Intensity buffer
-            memcpy(_intensityBuffer.contents().advanced(by: _writeIndex * MemoryLayout<Intensity>.stride * kMaxIntensities),
-                   &streamFrame.bins, streamFrame.binsInThisFrame * MemoryLayout<UInt16>.size)
-            
-            // update the constants
-            _constants.startingFrequency = Float(_params.start)
-            _constants.endingFrequency = Float(_params.end)
-            _constants.blackLevel = _params.waterfall.autoBlackEnabled ? UInt16(streamFrame.autoBlackLevel) : UInt16( (Float(_params.waterfall.blackLevel) / 100.0) * Float(UInt16.max) )
-            _constants.colorGain = UInt16(_params.waterfall.colorGain)
-            
-            // copy the First Bin Frequency & Bin Bandwidth for this line
-            var firstBinFrequency = Float(streamFrame.firstBinFreq)
-            var binBandWidth = Float(streamFrame.binBandwidth)
-            memcpy(_binDataBuffer.contents().advanced(by: _writeIndex * MemoryLayout<BinData>.stride), &firstBinFrequency, MemoryLayout<Float>.size)
-            memcpy(_binDataBuffer.contents().advanced(by: _writeIndex * MemoryLayout<BinData>.stride + MemoryLayout<Float>.stride), &binBandWidth, MemoryLayout<Float>.size)
-            
-//          let startingBin = (_constants.startingFrequency - firstBinFrequency) / binBandWidth
-//          let endingBin = (_constants.endingFrequency - firstBinFrequency) / binBandWidth
-//          print("1st Bin Freq  = \(firstBinFrequency)")
-//          print("starting Freq = \(_constants.startingFrequency)")
-//          print("ending   Freq = \(_constants.endingFrequency)")
-//          print("starting Bin  = \(startingBin)")
-//          print("ending Bin    = \(endingBin)")
-//          print("deltaX        = \(1.0 / (endingBin - startingBin))")
-          
-            _writeIndex = (_writeIndex + 1) % kBufferLines
+        defer { _isDrawing.signal() }
+        guard _constants.numberOfBufferLines != 0 else { return }
+
+        let now = ProcessInfo.processInfo.systemUptime
+        let metadata = _binDataBuffer.contents().assumingMemoryBound(to: BinData.self)
+        var newRow = rowStart == nil
+        if let start = rowStart {
+            // Advance on a fixed timeline so frame jitter cannot accumulate as drift.
+            let elapsed = Int((now - start) / rowDuration)
+            if elapsed > 0 {
+                for _ in 0..<min(elapsed, Self.historyCapacity) {
+                    _writeIndex = (_writeIndex + 1) % Self.historyCapacity
+                    metadata[_writeIndex] = BinData()
+                    rowLengths[_writeIndex] = secondsPerTick
+                }
+                rowStart = start + Double(elapsed) * rowDuration
+                newRow = true
+            }
+        } else {
+            rowStart = now
         }
-        _isDrawing.signal()
+
+        if newRow {
+            rowLengths[_writeIndex] = secondsPerTick
+            offsetsDirty = true
+        }
+
+        let first = Float(streamFrame.firstBinFreq)
+        let bandwidth = Float(streamFrame.binBandwidth)
+        let previous = metadata[_writeIndex]
+        let intensities = _intensityBuffer.contents().assumingMemoryBound(to: UInt16.self)
+            .advanced(by: _writeIndex * kMaxIntensities)
+        // Combine only frames with matching frequency bins.
+        if newRow || previousBinCount != count || previous.firstBinFrequency != first || previous.binBandwidth != bandwidth {
+            streamFrame.bins.withUnsafeBufferPointer { bins in
+                if let source = bins.baseAddress { intensities.update(from: source, count: count) }
+            }
+            if count < kMaxIntensities {
+                memset(intensities + count, 0, (kMaxIntensities - count) * MemoryLayout<UInt16>.stride)
+            }
+        } else {
+            for index in 0..<count {
+                intensities[index] = max(intensities[index], streamFrame.bins[index])
+            }
+        }
+        previousBinCount = count
+        metadata[_writeIndex] = BinData(firstBinFrequency: first, binBandwidth: bandwidth)
+        _constants.topLineIndex = UInt16(_writeIndex)
+        _constants.startingFrequency = Float(_params.start)
+        _constants.endingFrequency = Float(_params.end)
+        _constants.blackLevel = _params.waterfall.autoBlackEnabled ? UInt16(streamFrame.autoBlackLevel) : UInt16((Float(_params.waterfall.blackLevel) / 100.0) * Float(UInt16.max))
+        _constants.colorGain = UInt16(_params.waterfall.colorGain)
     }
 }

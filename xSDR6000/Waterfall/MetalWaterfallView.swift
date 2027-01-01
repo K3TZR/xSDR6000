@@ -11,6 +11,7 @@ struct MetalWaterfallView: NSViewRepresentable {
     let gradient: WaterfallGradient
     let background: NSColor
     let enabled: Bool
+    let secondsPerTick: Int
 
     // Keep the history buffers alive across SwiftUI layout and appearance changes.
     @MainActor
@@ -19,6 +20,7 @@ struct MetalWaterfallView: NSViewRepresentable {
         var setupTask: Task<Void, Never>?
         var pendingUpdate: MetalWaterfallView?
         var renderer: WaterfallRenderer?
+        var secondsPerTick: Int?
         var band: String?
         var gradient: WaterfallGradient?
         var background: NSColor?
@@ -68,7 +70,11 @@ struct MetalWaterfallView: NSViewRepresentable {
         guard let renderer = coordinator.renderer else { return }
         if coordinator.band != band {
             coordinator.band = band
-            renderer.setConstants()
+            renderer.resetHistory()
+        }
+        if coordinator.secondsPerTick != secondsPerTick {
+            coordinator.secondsPerTick = secondsPerTick
+            renderer.setTimeSpacing(secondsPerTick)
         }
         if coordinator.gradient != gradient {
             coordinator.gradient = gradient

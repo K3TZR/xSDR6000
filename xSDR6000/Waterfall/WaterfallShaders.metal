@@ -44,13 +44,15 @@ struct VertexOutput {
 vertex VertexOutput waterfall_vertex(const device Intensity* history [[ buffer(0) ]],
                                      const device BinValue* bins [[ buffer(1) ]],
                                      constant Constants &constants [[ buffer(2) ]],
+                                     constant ushort* offsets [[ buffer(3) ]],
                                      uint vertexId [[ vertex_id ]],
                                      uint line [[ instance_id ]])
 {
   uint age = constants.numberOfScreenLines - 1u - line;
-  uint row = constants.topLineIndex;
-  if (row < age) row += constants.numberOfBufferLines;
-  row -= age;
+  uint offset = offsets[age];
+  uint capacity = constants.numberOfBufferLines;
+  if (offset >= capacity) return {float4(0.0, 0.0, 2.0, 1.0), 0.0};
+  uint row = (constants.topLineIndex + capacity - offset) % capacity;
 
   const device Intensity* intensities = history + row * constants.binsPerLine;
   BinValue binValue = bins[row];
@@ -81,8 +83,21 @@ vertex VertexOutput waterfall_vertex(const device Intensity* history [[ buffer(0
   // pass the vertex & texture coordinates to the Fragment shader
   v_out.coord = float4(xCoord, yCoord, 0.0, 1.0);
   
+  // Preserve brief peaks when multiple captured rows occupy one display row.
+  ushort peak = intensities[vertexId].i;
+  uint end = age + 1 < capacity ? offsets[age + 1] : offset + 1;
+  for (uint i = offset + 1; i < end; ++i) {
+    uint other = (constants.topLineIndex + capacity - i) % capacity;
+    BinValue sampleBins = bins[other];
+    if (sampleBins.binBandwidth == 0.0) break;
+    if (sampleBins.firstBinFrequency == binValue.firstBinFrequency &&
+        sampleBins.binBandwidth == binValue.binBandwidth) {
+      peak = max(peak, history[other * constants.binsPerLine + vertexId].i);
+    }
+  }
+
   // is the intensity below the black level?
-  if (intensities[vertexId].i < constants.blackLevel) {
+  if (peak < constants.blackLevel) {
     // YES, ignore it
     v_out.intensity = 0;
     
@@ -92,7 +107,7 @@ vertex VertexOutput waterfall_vertex(const device Intensity* history [[ buffer(0
     power = pow( (1.0 + float(constants.colorGain)/100.0), 4.0 );
     
     // normalize it (0 -> UInt16.max becomes 0.0 -> 1.0)
-    v_out.intensity = float( (intensities[vertexId].i - constants.blackLevel) / float(65536) ) * power;
+    v_out.intensity = float( (peak - constants.blackLevel) / float(65536) ) * power;
   }
   
   return v_out;
