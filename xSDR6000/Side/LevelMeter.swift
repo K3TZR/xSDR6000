@@ -83,6 +83,28 @@ struct LevelMeter: View {
 
     var body: some View {
         let config = scale.configuration
+        ZStack(alignment: .top) {
+            Rectangle()
+                .fill(.white.opacity(0.15))
+                .frame(height: 10)
+                .offset(y: 16)
+            MeterBar(config: config, reversed: scale == .compression, reading: reading)
+            // The ticks overlap the bar and peak, so keep the scale in front.
+            MeterScale(config: config, showTitle: scale != .signal)
+        }
+        .frame(height: scale == .signal ? 28 : 39)
+        .padding(.horizontal, 5)
+        .padding(.vertical, 2)
+        .background(.black)
+    }
+}
+
+private struct MeterBar: View {
+    let config: LevelMeter.Configuration
+    let reversed: Bool
+    let reading: MeterReading
+
+    var body: some View {
         let value = reading.value
         let peak = reading.peak
         Canvas { context, size in
@@ -90,12 +112,10 @@ struct LevelMeter: View {
             func position(_ number: Double) -> CGFloat {
                 width * max(0, min(1, (number - config.start) / (config.end - config.start)))
             }
-            let bar = CGRect(x: 0, y: 16, width: width, height: 10)
-            context.fill(Path(bar), with: .color(.white.opacity(0.15)))
             let x = position(value)
             let limit = position(config.warning)
-            let start = scale == .compression ? x : 0
-            let end = scale == .compression ? width : min(x, limit)
+            let start = reversed ? x : 0
+            let end = reversed ? width : min(x, limit)
             context.fill(Path(CGRect(x: start, y: 16, width: end - start, height: 10)), with: .color(.green))
             if x > limit {
                 context.fill(Path(CGRect(x: limit, y: 16, width: x - limit, height: 10)), with: .color(.red))
@@ -103,24 +123,33 @@ struct LevelMeter: View {
             if let peak {
                 context.fill(Path(CGRect(x: position(peak) - 1, y: 15, width: 2, height: 12)), with: .color(.yellow))
             }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(Text(verbatim: config.title))
+        .accessibilityValue(Text(value, format: .number.precision(.fractionLength(1))))
+    }
+}
+
+private struct MeterScale: View {
+    let config: LevelMeter.Configuration
+    let showTitle: Bool
+
+    var body: some View {
+        Canvas { context, size in
+            let width = size.width
             for (index, label) in config.labels.enumerated() {
                 let tick = width * CGFloat(index) / CGFloat(config.labels.count - 1)
                 context.fill(Path(CGRect(x: tick, y: 13, width: 1, height: 5)), with: .color(.white))
+                guard !label.isEmpty else { continue }
                 let anchor: UnitPoint = tick == 0 ? .leading : (tick == width ? .trailing : .center)
                 context.draw(Text(verbatim: label).font(.caption2).foregroundStyle(.white),
                              at: CGPoint(x: tick, y: 6), anchor: anchor)
             }
-            if scale != .signal {
+            if showTitle {
                 context.draw(Text(verbatim: config.title).font(.caption.bold()).foregroundStyle(.yellow),
                              at: CGPoint(x: width / 2, y: 33))
             }
         }
-        .frame(height: scale == .signal ? 28 : 39)
-        .padding(.horizontal, 5)
-        .padding(.vertical, 2)
-        .background(.black)
-        .accessibilityElement()
-        .accessibilityLabel(Text(verbatim: config.title))
-        .accessibilityValue(Text(value, format: .number.precision(.fractionLength(1))))
+        .accessibilityHidden(true)
     }
 }

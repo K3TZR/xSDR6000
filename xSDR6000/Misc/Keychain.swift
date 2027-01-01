@@ -12,8 +12,10 @@ import Foundation
 
 import Security
 
-final class Keychain {
-    private static func query(_ service: String, account: String) -> [String: Any] {
+actor Keychain {
+    static let shared = Keychain()
+
+    private func query(_ service: String, account: String) -> [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -21,7 +23,7 @@ final class Keychain {
         ]
     }
 
-    static func set(_ service: String, account: String, data: String) {
+    func set(_ service: String, account: String, data: String) {
         var item = query(service, account: account)
         let value = Data(data.utf8)
         let changes = [kSecValueData as String: value]
@@ -35,7 +37,7 @@ final class Keychain {
         }
     }
 
-    static func get(_ service: String, account: String) -> String? {
+    func get(_ service: String, account: String) -> String? {
         var item = query(service, account: account)
         item[kSecReturnData as String] = true
         item[kSecMatchLimit as String] = kSecMatchLimitOne
@@ -45,7 +47,7 @@ final class Keychain {
         return String(data: data, encoding: .utf8)
     }
 
-    static func delete(_ service: String, account: String) {
+    func delete(_ service: String, account: String) {
         let item = query(service, account: account)
         let status = SecItemDelete(item as CFDictionary)
         if status != errSecSuccess && status != errSecItemNotFound {

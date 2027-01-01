@@ -98,24 +98,3 @@ extension Bundle {
         fatalError("Unable to return array of dictionary")
     }
 }
-
-extension URLSession {
-    func synchronousDataTask(with urlRequest: URLRequest) -> (Data?, Error?) {
-        var data: Data?
-        var error: Error?
-        
-        let semaphore = DispatchSemaphore(value: 0)
-        
-        let dataTask = self.dataTask(with: urlRequest) {
-            data = $0
-            error = $2
-            
-            semaphore.signal()
-        }
-        dataTask.resume()
-        
-        _ = semaphore.wait(timeout: .distantFuture)
-        
-        return (data, error)
-    }
-}

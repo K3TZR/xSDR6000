@@ -6,12 +6,13 @@ import SwiftUI
 struct PanadapterView: View {
     let model: PanadapterModel
     let device: MTLDevice
+    @AppStorage(AppPreferences.panadapterEnabled.key) private var enabled = AppPreferences.panadapterEnabled.defaultValue
 
     var body: some View {
         GeometryReader { geometry in
             ZStack {
                 MetalSpectrumView(model: model, device: device, size: geometry.size,
-                                  spectrumRevision: model.spectrumRevision)
+                                  spectrumRevision: model.spectrumRevision, enabled: enabled)
                     .padding(.bottom, FrequencyLegendView.stripHeight)
                     .allowsHitTesting(false)
 

@@ -16,6 +16,8 @@ struct MetalWaterfallView: NSViewRepresentable {
     @MainActor
     final class Coordinator {
         let waterfall: Waterfall
+        var setupTask: Task<Void, Never>?
+        var pendingUpdate: MetalWaterfallView?
         var renderer: WaterfallRenderer?
         var band: String?
         var gradient: WaterfallGradient?
@@ -35,22 +37,34 @@ struct MetalWaterfallView: NSViewRepresentable {
         view.isPaused = true
         view.enableSetNeedsDisplay = false
         let renderer = WaterfallRenderer(view: view, params: params, clearColor: background)
-        renderer.setup(device: device)
-        renderer.setConstants()
-        renderer.setGradient(gradient.bytes)
-
         let coordinator = context.coordinator
-        coordinator.renderer = renderer
-        coordinator.band = band
-        coordinator.gradient = gradient
-        coordinator.background = background
-        view.delegate = renderer
-        coordinator.waterfall.delegate = renderer
+        coordinator.pendingUpdate = self
+        coordinator.setupTask = Task { [weak coordinator, device] in
+            do {
+                try await renderer.setup(device: device)
+                guard !Task.isCancelled, let coordinator, let latest = coordinator.pendingUpdate else { return }
+                coordinator.pendingUpdate = nil
+                coordinator.renderer = renderer
+                view.delegate = renderer
+                latest.apply(to: view, coordinator: coordinator)
+                coordinator.waterfall.delegate = renderer
+            } catch {
+                if !Task.isCancelled { NSLog("Waterfall setup failed: %@", String(describing: error)) }
+            }
+        }
         return view
     }
 
     func updateNSView(_ view: MTKView, context: Context) {
         let coordinator = context.coordinator
+        guard coordinator.renderer != nil else {
+            coordinator.pendingUpdate = self
+            return
+        }
+        apply(to: view, coordinator: coordinator)
+    }
+
+    private func apply(to view: MTKView, coordinator: Coordinator) {
         guard let renderer = coordinator.renderer else { return }
         if coordinator.band != band {
             coordinator.band = band
@@ -69,6 +83,8 @@ struct MetalWaterfallView: NSViewRepresentable {
 
     static func dismantleNSView(_ view: MTKView, coordinator: Coordinator) {
         view.isPaused = true
+        coordinator.setupTask?.cancel()
+        coordinator.pendingUpdate = nil
         view.delegate = nil
         if let renderer = coordinator.renderer, coordinator.waterfall.delegate as AnyObject? === renderer {
             coordinator.waterfall.delegate = nil

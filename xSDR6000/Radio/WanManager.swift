@@ -60,16 +60,17 @@ public final class WanManager: WanServerDelegate {
     /// Open a connection to the SmartLink server using existing credentials
     /// - Parameter auth0Email:     saved email (if any)
     ///
-    public func smartLinkLogin(_ userEmail: String?) -> Bool {
+    @MainActor
+    public func smartLinkLogin(_ userEmail: String?) async -> Bool {
         // is there an Id Token available?
-        if let idToken = getIdToken(userEmail) {
+        if let idToken = await getIdToken(userEmail), !Task.isCancelled {
             // YES, save the ID Token
             _previousIdToken = idToken
             
             _log("WanManager, Smartlink login: saved/refreshed ID Token found", .debug, #function, #file, #line)
             
             // try to connect
-            return _wanServer!.connect(appName: AppDelegate.kAppName, platform: "macOS", idToken: idToken)
+            return _wanServer?.connect(appName: AppDelegate.kAppName, platform: "macOS", idToken: idToken) == true
         }
         // NO, user will need to reenter Auth0 user/pwd to authenticate (i.e. obtain credentials)
         _log("WanManager, Smartlink login: saved/refreshed ID Token NOT found", .debug, #function, #file, #line)
@@ -114,39 +115,19 @@ public final class WanManager: WanServerDelegate {
     /// - Parameter userEmail:      saved email (if any)
     /// - Returns:                  an ID Token (if any)
     ///
-    private func getIdToken(_ userEmail: String?) -> IdToken? {
-        // is there a saved Auth0 token which has not expired?
-        if let previousToken = _previousIdToken, isValidIdToken(previousToken) {
-            // YES, use the saved token
-            return previousToken
-            
-        } else if userEmail != nil {
-            // use it to obtain a refresh token from Keychain
-            if let refreshToken = Keychain.get(kService, account: userEmail!) {
-                
-                // can we get an ID Token using the Refresh Token?
-                if let idToken = requestIdToken(from: refreshToken) {
-                    // YES,
-                    return idToken
-                    
-                } else {
-                    // NO, the Keychain entry is no longer valid, delete it
-                    Keychain.delete(kService, account: userEmail!)
-                }
-            }
-        }
-        return nil
+    @MainActor
+    private func getIdToken(_ userEmail: String?) async -> IdToken? {
+        if let previous = _previousIdToken, isValidIdToken(previous) { return previous }
+        guard let userEmail,
+              let refreshToken = await Keychain.shared.get(kService, account: userEmail),
+              !Task.isCancelled else { return nil }
+        return await requestIdToken(from: refreshToken, account: userEmail)
     }
-    
-    /// Given a Refresh Token, perform a URLRequest for an ID Token
-    ///
-    /// - Parameter refreshToken:     a Refresh Token
-    /// - Returns:                    the Data (if created)
-    ///
-    private func requestIdToken(from refreshToken: String) -> IdToken? {
-        // build a URL Request
-        let url = URL(string: "https://frtest.auth0.com/delegation")
-        var urlRequest = URLRequest(url: url!)
+
+    @MainActor
+    private func requestIdToken(from refreshToken: String, account: String) async -> IdToken? {
+        guard let url = URL(string: "https://frtest.auth0.com/delegation") else { return nil }
+        var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = "POST"
         urlRequest.addValue("application/json", forHTTPHeaderField: "content-type")
         
@@ -158,38 +139,43 @@ public final class WanManager: WanServerDelegate {
         dict["target"] = Auth0Login.clientID
         dict["scope"] = "openid email given_name family_name picture"
         
-        // try to obtain the data
         do {
-            let data = try JSONSerialization.data(withJSONObject: dict)
-            urlRequest.httpBody = data
-            // update the URL Request and retrieve the data
-            let (responseData, error) = URLSession.shared.synchronousDataTask(with: urlRequest)
-            
-            guard let jsonData = responseData, error == nil else {
-                _log("WanManager, Error retrieving ID Token from Refresh Token: \(error?.localizedDescription ?? "")", .error, #function, #file, #line)
+            urlRequest.httpBody = try JSONSerialization.data(withJSONObject: dict)
+            let (data, response) = try await URLSession.shared.data(for: urlRequest)
+            try Task.checkCancellation()
+            guard let http = response as? HTTPURLResponse else { return nil }
+            switch Self.refreshResult(status: http.statusCode, data: data) {
+            case .token(let token):
+                return isValidIdToken(token) ? token : nil
+            case .invalidGrant:
+                await Keychain.shared.delete(kService, account: account)
+                return nil
+            case .failure:
                 return nil
             }
-            do {
-                // try to parse
-                if let object = try JSONSerialization.jsonObject(with: jsonData, options: []) as? [String: Any] {
-                    // YES, does it have a Token?
-                    if let  idToken = object["id_token"] as? String {
-                        // YES, validate it
-                        if isValidIdToken(idToken) { return idToken }
-                        return nil  // invalid token
-                    }
-                }
-                _log("WanManager, Unable to parse Refresh Token response", .error, #function, #file, #line)
-                return nil          // unable to parse
-            } catch _ {
-                _log("WanManager, Unable to parse Refresh Token response", .error, #function, #file, #line)
-                return nil          // parse error
-            }
         } catch {
-            fatalError("WanManager: failed to create JSON data")
+            if !Task.isCancelled {
+                _log("WanManager, SmartLink token refresh failed", .error, #function, #file, #line)
+            }
+            return nil
         }
     }
-    
+
+    enum RefreshResult: Equatable {
+        case token(String)
+        case invalidGrant
+        case failure
+    }
+
+    // Only an explicit rejection of the refresh grant warrants deleting credentials.
+    static func refreshResult(status: Int, data: Data) -> RefreshResult {
+        guard let body = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .failure }
+        if status == 400, body["error"] as? String == "invalid_grant" { return .invalidGrant }
+        guard (200..<300).contains(status), let token = body["id_token"] as? String,
+              !token.isEmpty else { return .failure }
+        return .token(token)
+    }
+
     private func isValidIdToken(_ idToken: IdToken?) -> Bool {
         guard let idToken else { return false }
         do {
@@ -224,11 +210,14 @@ public final class WanManager: WanServerDelegate {
     ///   - idToken:        id Token string
     ///   - refreshToken:   refresh Token string
     ///
-    func setTokens(idToken: String, refreshToken: String) {
+    @MainActor
+    func setTokens(idToken: String, refreshToken: String) async {
+        guard !Task.isCancelled else { return }
         if isValidIdToken(idToken), let email = _delegate.userEmail {
             
             // save the Refresh Token (in Keychain)
-            Keychain.set(kService, account: email, data: refreshToken)
+            await Keychain.shared.set(kService, account: email, data: refreshToken)
+            guard !Task.isCancelled else { return }
             
             // save Id Token & note that we are logged in
             _previousIdToken = idToken

@@ -10,6 +10,7 @@
 
 import Foundation
 import MetalKit
+import Synchronization
 import xLib6000
 
 public final class PanadapterRenderer: NSObject {
@@ -41,6 +42,25 @@ public final class PanadapterRenderer: NSObject {
         var spectrumColor                       : SIMD4<Float>                        // spectrum / fill color
     }
     
+    @MainActor var drawingEnabled = false
+    private let drawPending = Mutex(false)
+
+    // Keep at most one request queued while the radio delivers newer frames.
+    func requestDraw() {
+        let alreadyQueued = drawPending.withLock { pending in
+            let previous = pending
+            pending = true
+            return previous
+        }
+        guard !alreadyQueued else { return }
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.drawPending.withLock { $0 = false }
+            guard self.drawingEnabled else { return }
+            self._metalView.draw()
+        }
+    }
+
     // MARK: - Private properties
     
     private var _metalView                    : MTKView!
@@ -61,7 +81,6 @@ public final class PanadapterRenderer: NSObject {
     //  private var _fillLevel                    = 1
     
     private let _panQ                         = DispatchQueue(label: AppDelegate.kAppName + ".panQ", attributes: [.concurrent])
-//    private let _panDrawQ                     = DispatchQueue(label: AppDelegate.kAppName + ".panDrawQ")
     private var _isDrawing                    : DispatchSemaphore = DispatchSemaphore(value: 1)
     
     // swiftlint:enable colon
@@ -87,8 +106,6 @@ public final class PanadapterRenderer: NSObject {
     
     // constants
     private let _log                          = AppLogger.sharedInstance
-    private let kPanadapterVertex             = "panadapter_vertex"
-    private let kPanadapterFragment           = "panadapter_fragment"
     private let kSpectrumBufferIndex          = 0
     private let kConstantsBufferIndex         = 1
     private let kColorBufferIndex             = 2
@@ -109,7 +126,6 @@ public final class PanadapterRenderer: NSObject {
         // set the Metal view Clear color
         clearColor(color)
         
-        view.delegate = self
     }
     
     // MARK: - Internal methods
@@ -162,8 +178,11 @@ public final class PanadapterRenderer: NSObject {
     
     /// Setup Objects, Buffers & State
     ///
-    func setup(device: MTLDevice) {
-        
+    // Only the setup task owns the renderer until both delegates are installed.
+    @concurrent
+    func setup(device: MTLDevice) async throws {
+        _pipelineState = try await MetalPipelineCache.shared.pipeline(for: .panadapter, device: device)
+        try Task.checkCancellation()
         _device = device
         
         // create and populate Spectrum buffers
@@ -183,22 +202,6 @@ public final class PanadapterRenderer: NSObject {
         let indexSize = _spectrumIndices.count * MemoryLayout.stride(ofValue: _spectrumIndices[0])
         _spectrumIndicesBuffer = _device.makeBuffer(bytes: _spectrumIndices, length: indexSize, options: [.storageModeShared])
         
-        // get the Shaders library
-        let library = _device.makeDefaultLibrary()!
-        
-        // create a Render Pipeline descriptor
-        let rpd = MTLRenderPipelineDescriptor()
-        rpd.vertexFunction = library.makeFunction(name: kPanadapterVertex)
-        rpd.fragmentFunction = library.makeFunction(name: kPanadapterFragment)
-        rpd.colorAttachments[0].pixelFormat = .bgra8Unorm
-        
-        // create the Render Pipeline State object
-        do {
-            _pipelineState = try _device.makeRenderPipelineState(descriptor: rpd)
-        } catch {
-            fatalError("PanadapterRenderer: failed to create render pipeline")
-        }
-        
         // create and save a Command Queue object
         _commandQueue = _device.makeCommandQueue()
         _commandQueue.label = "Panadapter"
@@ -216,14 +219,14 @@ extension PanadapterRenderer: MTKViewDelegate {
     ///   - size:             its new size
     ///
     public func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
-        // not used
+        if drawingEnabled { requestDraw() }
     }
     /// Draw in the MTKView
     ///
     /// - Parameter view:     the MTKView
     ///
     public func draw(in view: MTKView) {
-        
+        guard drawingEnabled else { return }
         self._isDrawing.wait()
         
         // A SwiftUI layout transition can temporarily leave the view without a drawable.
@@ -315,10 +318,52 @@ extension PanadapterRenderer: StreamHandler {
         
         _isDrawing.signal()
         
-        //    _panDrawQ.async { [unowned self] in
-        //      autoreleasepool {
-        //        self._metalView.draw()
-        //      }
-        //    }
+        requestDraw()
+    }
+}
+
+// Both renderers use a single BGRA8 attachment and the default sample count.
+actor MetalPipelineCache {
+    static let shared = MetalPipelineCache()
+
+    enum Kind: String {
+        case panadapter, waterfall
+    }
+
+    private struct Key: Hashable {
+        let device: ObjectIdentifier
+        let kind: Kind
+    }
+
+    private enum PipelineError: Error {
+        case missingShaders(Kind)
+    }
+
+    private var pipelines: [Key: Task<MTLRenderPipelineState, Error>] = [:]
+
+    func pipeline(for kind: Kind, device: MTLDevice) async throws -> MTLRenderPipelineState {
+        let key = Key(device: ObjectIdentifier(device), kind: kind)
+        if let existing = pipelines[key] { return try await existing.value }
+
+        // Share in-flight compilation even if the first requesting view disappears.
+        let task = Task<MTLRenderPipelineState, Error> {
+            guard let library = device.makeDefaultLibrary(),
+                  let vertex = library.makeFunction(name: kind.rawValue + "_vertex"),
+                  let fragment = library.makeFunction(name: kind.rawValue + "_fragment") else {
+                throw PipelineError.missingShaders(kind)
+            }
+            let descriptor = MTLRenderPipelineDescriptor()
+            descriptor.vertexFunction = vertex
+            descriptor.fragmentFunction = fragment
+            descriptor.colorAttachments[0].pixelFormat = .bgra8Unorm
+            return try await device.makeRenderPipelineState(descriptor: descriptor)
+        }
+        pipelines[key] = task
+        do {
+            return try await task.value
+        } catch {
+            pipelines[key] = nil
+            throw error
+        }
     }
 }

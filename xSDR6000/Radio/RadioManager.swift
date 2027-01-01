@@ -22,9 +22,11 @@ public final class RadioManager: NSObject {
     private var _clientId: String?
     private let _log            = AppLogger.sharedInstance.logMessage
     private var _wanManager: WanManager?
+    private(set) var loginTask: Task<Void, Never>?
     
     // MARK: Initialization
     
+    @MainActor
     init(delegate: WanManagerDelegate?) {
         super.init()
         
@@ -56,33 +58,39 @@ public final class RadioManager: NSObject {
     
     // MARK: Internal methods
     
+    @MainActor
     func smartLinkLogin(showPicker: Bool = true) {
-        // instantiate the WanManager
-        let manager = WanManager(delegate: _delegate)
+        loginTask?.cancel()
+        guard let delegate = _delegate else { return }
+        let manager = WanManager(delegate: delegate)
         _wanManager = manager
-        
-        // attempt a SmartLink login using existing credentials
-        if manager.smartLinkLogin(UserDefaults.standard[AppPreferences.userEmail]) {
-            UserDefaults.standard[AppPreferences.smartLinkWasLoggedIn] = true
-            _delegate.setLoggedIn(true)
-            if showPicker { _delegate.showRadioPicker() }
-            
-        } else {
-            _delegate.showLogin(.init(showPickerOnDismiss: showPicker || UserDefaults.standard[AppPreferences.defaultRadio] != nil) { [weak manager] id, refresh in
-                manager?.setTokens(idToken: id, refreshToken: refresh)
-            })
+        loginTask = Task { [weak self, manager] in
+            guard !Task.isCancelled else { return }
+            let success = await manager.smartLinkLogin(UserDefaults.standard[AppPreferences.userEmail])
+            guard !Task.isCancelled, let self, self._wanManager === manager else { return }
+            if success {
+                delegate.smartLinkWasLoggedIn = true
+                delegate.setLoggedIn(true)
+                if showPicker { delegate.showRadioPicker() }
+            } else {
+                let showAfterLogin = showPicker || UserDefaults.standard[AppPreferences.defaultRadio] != nil
+                delegate.showLogin(.init(showPickerOnDismiss: showAfterLogin) { [weak self, weak manager] id, refresh in
+                    guard let self, let manager, self._wanManager === manager else { return }
+                    self.loginTask = Task {
+                        await manager.setTokens(idToken: id, refreshToken: refresh)
+                    }
+                })
+            }
         }
     }
-    
+
+    @MainActor
     func smartLinkLogout() {
+        loginTask?.cancel()
+        loginTask = nil
         // remember the current state
         UserDefaults.standard[AppPreferences.smartLinkWasLoggedIn] = false
         
-        //    if let email = UserDefaults.standard[AppPreferences.userEmail] {
-        //      // remove the Keychain entry
-        //      Keychain.delete( AppDelegate.kAppName + ".oauth-token", account: email)
-        //      UserDefaults.standard[AppPreferences.userEmail] = nil
-        //    }
         Discovery.sharedInstance.removeSmartLinkRadios()
         
         _wanManager?.smartLinkLogout()

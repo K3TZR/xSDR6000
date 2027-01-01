@@ -66,6 +66,8 @@ final class RadioSessionModel: NSObject {
         pending?.cancel()
         guard let selection = UserDefaults.standard[AppPreferences.defaultRadio] else { showPicker(); return }
         pending = Task { [weak self] in
+            // Start the discovery timeout after automatic SmartLink authentication.
+            await self?.manager.loginTask?.value
             for attempt in 0...4 {
                 guard !Task.isCancelled else { return }
                 if let packet = Discovery.sharedInstance.defaultFound(selection) {

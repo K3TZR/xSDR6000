@@ -24,16 +24,13 @@ struct BinValue {
   float   binBandwidth;
 };
 
-struct Line {
-  ushort  index ;
-};
-
 struct Constants {
   ushort  blackLevel;
   ushort  colorGain;
   ushort  numberOfBufferLines;
   ushort  numberOfScreenLines;
   ushort  topLineIndex;
+  ushort  binsPerLine;
   float   startingFrequency;
   float   endingFrequency;
 };
@@ -43,23 +40,20 @@ struct VertexOutput {
   float   intensity;                  // vertex intensity
 };
 
-// Waterfall vertex shader
-//
-//  - Parameters:
-//    - intensities:    an array of Intensity structs
-//    - Line:           an array of Line struct
-//    - constants:      a Constants struct
-//    - vertexId:       a system generated vertex index
-//
-//  - Returns:          a VertexOutput struct
-//
-vertex VertexOutput waterfall_vertex(const device Intensity* intensities [[ buffer(0) ]],
-                                     const device BinValue &binValue [[ buffer(1) ]],
-                                     const device Line &line [[ buffer(2) ]],
-                                     constant Constants &constants [[ buffer(3) ]],
-                                     unsigned int vertexId [[ vertex_id ]])
-
+// Instance zero draws the oldest visible row. The last instance draws the newest.
+vertex VertexOutput waterfall_vertex(const device Intensity* history [[ buffer(0) ]],
+                                     const device BinValue* bins [[ buffer(1) ]],
+                                     constant Constants &constants [[ buffer(2) ]],
+                                     uint vertexId [[ vertex_id ]],
+                                     uint line [[ instance_id ]])
 {
+  uint age = constants.numberOfScreenLines - 1u - line;
+  uint row = constants.topLineIndex;
+  if (row < age) row += constants.numberOfBufferLines;
+  row -= age;
+
+  const device Intensity* intensities = history + row * constants.binsPerLine;
+  BinValue binValue = bins[row];
   VertexOutput v_out;
   float  xCoord;
   float  yCoord;
@@ -69,6 +63,11 @@ vertex VertexOutput waterfall_vertex(const device Intensity* intensities [[ buff
   float endingBin;
   float deltaX;
   
+  // Unwritten history has no frequency span. Clip it before dividing by bandwidth.
+  if (binValue.binBandwidth == 0.0) {
+    return {float4(0.0, 0.0, 2.0, 1.0), 0.0};
+  }
+
   startingBin = (constants.startingFrequency - binValue.firstBinFrequency) / binValue.binBandwidth;
   endingBin = (constants.endingFrequency - binValue.firstBinFrequency) / binValue.binBandwidth;
   deltaX = 1.0 / (endingBin - startingBin);
@@ -77,7 +76,7 @@ vertex VertexOutput waterfall_vertex(const device Intensity* intensities [[ buff
   xCoord = ((float(vertexId - startingBin) * deltaX) * 2) - 1 ;
   
   // normalize the y coordinate to clip space
-  yCoord = ( ( (float(line.index) / float(constants.numberOfScreenLines - 1)) * 2.0) - 1.0);
+  yCoord = ( ( (float(line) / float(constants.numberOfScreenLines - 1)) * 2.0) - 1.0);
 
   // pass the vertex & texture coordinates to the Fragment shader
   v_out.coord = float4(xCoord, yCoord, 0.0, 1.0);

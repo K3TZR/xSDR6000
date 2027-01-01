@@ -14,42 +14,7 @@ import xLib6000
 
 public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     
-    //  Vertices    v1  (-1, 1)     |     ( 1, 1)  v3       Texture     v1  ( 0, 0) |---------  ( 1, 0)  v3
-    //  (-1 to +1)                  |                       (0 to 1)                |
-    //                          ----|----                                           |
-    //                              |                                               |
-    //              v0  (-1,-1)     |     ( 1,-1)  v2                   v0  ( 0, 1) |           ( 1, 1)  v2
-    //
-    
-    // as an example, consider a 10 line array of lines
-    //
-    //    index 0
-    //          1
-    //          2
-    //          3
-    //          4
-    //          5
-    //          6
-    //          7
-    //          8
-    //          9
-    //
-    //  * write the 1st line into index 9
-    //  * draw line 9 at the top of the waterfall area
-    //
-    //  * write the 2nd line into index 8
-    //  * draw line 8 at the top of the waterfall area
-    //  .......
-    //  * write the 10th line into index 0
-    //  * draw line 0 at the top of the waterfall area
-    //
-    //  * write the 11th line into index 9
-    //  * draw line 9 at the top of the waterfall area
-    //
-    // the writeIndex is initially set to = (array.count - 1)
-    // after each write the writeIndex = (writeIndex - 1) % array.count
-    //
-    
+    // Each new row advances through the circular history. The newest row draws at the top.
     // swiftlint:disable colon
     // MARK: - Public properties
     
@@ -57,10 +22,6 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     
     struct Intensity {
         var i                                   : UInt16 = 0
-    }
-    
-    struct Line {
-        var index                               : UInt16 = 0
     }
     
     struct BinData {
@@ -74,6 +35,7 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         var numberOfBufferLines                 : UInt16 = 0
         var numberOfScreenLines                 : UInt16 = 0
         var topLineIndex                        : UInt16 = 0
+        var binsPerLine                         : UInt16 = 0
         var startingFrequency                   : Float = 0.0
         var endingFrequency                     : Float = 0.0
     }
@@ -89,7 +51,6 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     private var _metalView                    : MTKView!
     private var _commandQueue                 : MTLCommandQueue!
 //    private var _binData                      = BinData()
-    private var _line                         = Line()
     private var _device                       : MTLDevice!
     
     private var _intensityBuffer              : MTLBuffer!
@@ -97,7 +58,6 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     private var _gradientSamplerState         : MTLSamplerState!
     private var _gradientTexture              : MTLTexture!
     private var _binDataBuffer                : MTLBuffer!
-    private var _lineIndexBuffer              : MTLBuffer!
     
     private var _writeIndex                   = 0
 //    private var _drawIndex                    = 0
@@ -106,8 +66,6 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     private var _waterDrawQ                   = DispatchQueue(label: AppDelegate.kAppName + ".waterDrawQ")
     private var _isDrawing                    : DispatchSemaphore = DispatchSemaphore(value: 1)
     
-    private let kFragmentShader               = "waterfall_fragment"
-    private let kVertexShader                 = "waterfall_vertex"
     private let kGradientSize                 = 256
     
     private var _constants                    : Constants {
@@ -174,29 +132,14 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         // bind the buffers
         encoder.setVertexBuffer(_intensityBuffer, offset: 0, index: 0)
         encoder.setVertexBuffer(_binDataBuffer, offset: 0, index: 1)
-        encoder.setVertexBuffer(_lineIndexBuffer, offset: 0, index: 2)
-        encoder.setVertexBytes(&constants, length: MemoryLayout<Constants>.size, index: 3)
-        
-        // bind the Gradient texture & sampler
+        encoder.setVertexBytes(&constants, length: MemoryLayout<Constants>.size, index: 2)
         encoder.setFragmentTexture(_gradientTexture, index: 0)
         encoder.setFragmentSamplerState(_gradientSamplerState, index: 0)
-        
-        var bottom = Int(constants.topLineIndex) - Int(constants.numberOfScreenLines - 1)
-        if bottom < 0 { bottom = Int(constants.numberOfBufferLines) + bottom }
-        
-        // Draw as many lines as fit on the screen
-        for i in (0..<Int(constants.numberOfScreenLines)) {
-            // find the offset of the line in the buffer
-            let offset = (bottom + i) % Int(constants.numberOfBufferLines)
-            
-            // set the buffer offsets
-            encoder.setVertexBufferOffset(offset * MemoryLayout<Intensity>.stride * kMaxIntensities, index: 0)
-            encoder.setVertexBufferOffset((offset * MemoryLayout<BinData>.stride), index: 1)
-            encoder.setVertexBufferOffset(i * MemoryLayout<Line>.stride, index: 2)
-            // add the line to the drawing
-            encoder.drawPrimitives(type: .lineStrip, vertexStart: 0, vertexCount: kMaxIntensities)
-        }
-        
+
+        // Each instance is an independent line strip, with no joins between rows.
+        encoder.drawPrimitives(type: .lineStrip, vertexStart: 0, vertexCount: kMaxIntensities,
+                               instanceCount: Int(constants.numberOfScreenLines))
+
         // finish encoding commands
         encoder.endEncoding()
         
@@ -213,6 +156,7 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         _isDrawing.wait()
         defer { _isDrawing.signal() }
         _constants.numberOfBufferLines = UInt16(kBufferLines)
+        _constants.binsPerLine = UInt16(kMaxIntensities)
         _constants.topLineIndex = 0
         _constants.startingFrequency = Float(_params.start)
         _constants.endingFrequency = Float(_params.end)
@@ -220,13 +164,14 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     }
     /// Setup persistent objects & state
     ///
-    func setup(device: MTLDevice) {
-        
+    // Only the setup task owns the renderer until both delegates are installed.
+    @concurrent
+    func setup(device: MTLDevice) async throws {
+        _pipelineState = try await MetalPipelineCache.shared.pipeline(for: .waterfall, device: device)
+        try Task.checkCancellation()
         _device = device
         makeIntensityBuffer(device: device)
         makeBinDataBuffer(device: device)
-        makeLineIndexBuffer(device: device)
-        makePipeline(device: device)
         makeGradient(device: device)
         makeCommandQueue(device: device)
     }
@@ -254,38 +199,6 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
         // create the buffer at it's maximum size
         let size = kBufferLines * MemoryLayout<BinData>.stride
         _binDataBuffer = device.makeBuffer(length: size, options: [.storageModeShared])
-    }
-    
-    private func makeLineIndexBuffer(device: MTLDevice) {
-        // create the buffer at it's maximum size
-        let size = kBufferLines * MemoryLayout<Line>.stride
-        _lineIndexBuffer = device.makeBuffer(length: size, options: [.storageModeShared])
-        
-        // number each entry with its index value
-        for i in 0..<kBufferLines {
-            _line.index = UInt16(i)
-            memcpy(_lineIndexBuffer.contents().advanced(by: i * MemoryLayout<Line>.stride), &_line, MemoryLayout<Line>.size)
-        }
-    }
-    
-    private func makePipeline(device: MTLDevice) {
-        // get the Library (contains all compiled .metal files in this project)
-        let library = device.makeDefaultLibrary()
-        
-        // are the vertex & fragment shaders in the Library?
-        guard let vertexShader = library?.makeFunction(name: kVertexShader), let fragmentShader = library?.makeFunction(name: kFragmentShader) else {
-            fatalError("Unable to find shader function(s) - \(kVertexShader) or \(kFragmentShader)")
-        }
-        // create the Render Pipeline State object
-        let pipelineDesc = MTLRenderPipelineDescriptor()
-        pipelineDesc.vertexFunction = vertexShader
-        pipelineDesc.fragmentFunction = fragmentShader
-        pipelineDesc.colorAttachments[0].pixelFormat = .bgra8Unorm
-        do {
-            _pipelineState = try device.makeRenderPipelineState(descriptor: pipelineDesc)
-        } catch {
-            fatalError("WaterfallRenderer: failed to create render pipeline state")
-        }
     }
     
     private func makeGradient(device: MTLDevice) {
