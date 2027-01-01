@@ -17,8 +17,8 @@ struct DbLegendView: View {
     let model: PanadapterModel
 
     var body: some View {
-        let _ = model.appearanceRevision
-        DbLegend(
+        _ = model.appearanceRevision
+        return DbLegend(
             minimum: model.minimumDbm,
             maximum: model.maximumDbm,
             labelColor: Color(nsColor: UserDefaults.standard[AppPreferences.dbLegend]),

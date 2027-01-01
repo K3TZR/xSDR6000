@@ -17,10 +17,14 @@ struct FrequencyLegendView: View {
     static let stripHeight: CGFloat = 20
     let model: PanadapterModel
 
-    typealias BandwidthParamTuple = (high: Int, low: Int, spacing: Int, format: String)
+    private struct BandwidthParameters {
+        let high: Int
+        let low: Int
+        let spacing: Int
+        let format: String
+    }
 
-    // swiftlint:disable colon
-    static let alpha : CGFloat = 0.3
+    static let alpha: CGFloat = 0.3
 
     static let green    = NSColor(srgbRed: 0.0, green: 1.0, blue: 0.0, alpha: alpha)
     static let yellow   = NSColor(srgbRed: 1.0, green: 0.5, blue: 0.0, alpha: alpha)
@@ -35,29 +39,29 @@ struct FrequencyLegendView: View {
 
     private let _segments = Band.sharedInstance.segments
 
-    private let kBandwidthParams: [BandwidthParamTuple] =                     // spacing & format vs Bandwidth
+    private let kBandwidthParams: [BandwidthParameters] =                     // spacing & format vs Bandwidth
         [   //      Bandwidth               Legend
             //  high         low      spacing   format
-            (15_000_000, 10_000_000, 1_000_000, "%0.0f"), // 15.00 -> 10.00 Mhz
-            (10_000_000, 5_000_000, 400_000, "%0.1f"),    // 10.00 ->  5.00 Mhz
-            ( 5_000_000, 2_000_000, 200_000, "%0.1f"),    //  5.00 ->  2.00 Mhz
-            ( 2_000_000, 1_000_000, 100_000, "%0.1f"),    //  2.00 ->  1.00 Mhz
-            ( 1_000_000, 500_000, 50_000, "%0.2f"),       //  1.00 ->  0.50 Mhz
-            (   500_000, 400_000, 40_000, "%0.2f"),       //  0.50 ->  0.40 Mhz
-            (   400_000, 200_000, 20_000, "%0.2f"),       //  0.40 ->  0.20 Mhz
-            (   200_000, 100_000, 10_000, "%0.2f"),       //  0.20 ->  0.10 Mhz
-            (   100_000, 40_000, 4_000, "%0.3f"),         //  0.10 ->  0.04 Mhz
-            (    40_000, 20_000, 2_000, "%0.3f"),         //  0.04 ->  0.02 Mhz
-            (    20_000, 10_000, 1_000, "%0.3f"),         //  0.02 ->  0.01 Mhz
-            (    10_000, 5_000, 500, "%0.4f"),            //  0.01 ->  0.005 Mhz
-            (    5_000, 0, 400, "%0.4f")                  //  0.005 -> 0 Mhz
+            .init(high: 15_000_000, low: 10_000_000, spacing: 1_000_000, format: "%0.0f"), // 15.00 -> 10.00 Mhz
+            .init(high: 10_000_000, low: 5_000_000, spacing: 400_000, format: "%0.1f"),    // 10.00 ->  5.00 Mhz
+            .init(high: 5_000_000, low: 2_000_000, spacing: 200_000, format: "%0.1f"),    //  5.00 ->  2.00 Mhz
+            .init(high: 2_000_000, low: 1_000_000, spacing: 100_000, format: "%0.1f"),    //  2.00 ->  1.00 Mhz
+            .init(high: 1_000_000, low: 500_000, spacing: 50_000, format: "%0.2f"),       //  1.00 ->  0.50 Mhz
+            .init(high: 500_000, low: 400_000, spacing: 40_000, format: "%0.2f"),       //  0.50 ->  0.40 Mhz
+            .init(high: 400_000, low: 200_000, spacing: 20_000, format: "%0.2f"),       //  0.40 ->  0.20 Mhz
+            .init(high: 200_000, low: 100_000, spacing: 10_000, format: "%0.2f"),       //  0.20 ->  0.10 Mhz
+            .init(high: 100_000, low: 40_000, spacing: 4_000, format: "%0.3f"),         //  0.10 ->  0.04 Mhz
+            .init(high: 40_000, low: 20_000, spacing: 2_000, format: "%0.3f"),         //  0.04 ->  0.02 Mhz
+            .init(high: 20_000, low: 10_000, spacing: 1_000, format: "%0.3f"),         //  0.02 ->  0.01 Mhz
+            .init(high: 10_000, low: 5_000, spacing: 500, format: "%0.4f"),            //  0.01 ->  0.005 Mhz
+            .init(high: 5_000, low: 0, spacing: 400, format: "%0.4f")                  //  0.005 -> 0 Mhz
         ]
     private let _segmentColors                = [green, yellow, blue, red, gray, brown, purple, xxx]
 
     var body: some View {
         // Snapshot non-observable radio values before Canvas draws.
-        let _ = model.frequencyRevision
-        let _ = model.appearanceRevision
+        _ = model.frequencyRevision
+        _ = model.appearanceRevision
         return legend()
     }
 

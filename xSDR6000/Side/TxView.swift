@@ -153,12 +153,12 @@ final class TxModel {
         observeProfile(radio?.profiles[Profile.Group.tx.rawValue])
         if let radio {
             observe(radio, \.mox)
-            if let tx = radio.transmit {
-                observe(tx, \.tune)
-                observe(tx, \.tunePower)
-                observe(tx, \.rfPower)
-                observe(tx, \.maxPowerLevel)
-                observe(tx, \.txRfPowerChanges)
+            if let transmitter = radio.transmit {
+                observe(transmitter, \.tune)
+                observe(transmitter, \.tunePower)
+                observe(transmitter, \.rfPower)
+                observe(transmitter, \.maxPowerLevel)
+                observe(transmitter, \.txRfPowerChanges)
             }
             if let atu = radio.atu {
                 observe(atu, \.status)
@@ -178,13 +178,13 @@ final class TxModel {
 
     // KVO callbacks can arrive after a reconnect. Read only the current radio.
     private func refresh() {
-        let tx = radio?.transmit
+        let transmitter = radio?.transmit
         mox = radio?.mox ?? false
-        tune = tx?.tune ?? false
-        rfPower = tx?.rfPower ?? 0
-        tunePower = tx?.tunePower ?? 0
-        maximum = min(100, max(0, tx?.maxPowerLevel ?? 0))
-        canChangePower = tx?.txRfPowerChanges == true && maximum > 0
+        tune = transmitter?.tune ?? false
+        rfPower = transmitter?.rfPower ?? 0
+        tunePower = transmitter?.tunePower ?? 0
+        maximum = min(100, max(0, transmitter?.maxPowerLevel ?? 0))
+        canChangePower = transmitter?.txRfPowerChanges == true && maximum > 0
         let atu = radio?.atu
         memories = atu?.memoriesEnabled ?? false
         let result = atu?.status ?? ""
@@ -193,9 +193,9 @@ final class TxModel {
     }
 
     func setPower(_ value: Int, for key: ReferenceWritableKeyPath<Transmit, Int>) {
-        guard let tx = radio?.transmit, tx.txRfPowerChanges,
-              (0...100).contains(value), value <= tx.maxPowerLevel else { return }
-        tx[keyPath: key] = value
+        guard let transmitter = radio?.transmit, transmitter.txRfPowerChanges,
+              (0...100).contains(value), value <= transmitter.maxPowerLevel else { return }
+        transmitter[keyPath: key] = value
         refresh()
     }
 

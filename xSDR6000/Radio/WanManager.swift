@@ -38,17 +38,16 @@ public final class WanManager: WanServerDelegate {
     
     // MARK: - Private properties
     
-    private weak var _delegate          : WanManagerDelegate!
+    private weak var _delegate: WanManagerDelegate!
     
     private let _log                    = AppLogger.sharedInstance.logMessage
-    private var _previousIdToken        : IdToken? = nil
-    private var _imageRequestId         : UUID?
-    private var _wanServer              : WanServer?
+    private var _previousIdToken: IdToken?
+    private var _imageRequestId: UUID?
+    private var _wanServer: WanServer?
     
     // constants
     private let kService                = AppDelegate.kAppName + kServiceName
-    
-    // swiftlint:enable colon
+
     // MARK: - Initialization
     
     init(delegate: WanManagerDelegate) {
@@ -241,7 +240,6 @@ public final class WanManager: WanServerDelegate {
             }
         }
     }
-    
     
     // MARK: - WanServerDelegate methods
     

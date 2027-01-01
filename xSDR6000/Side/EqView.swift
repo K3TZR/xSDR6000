@@ -94,19 +94,19 @@ struct EqBand: Identifiable {
 
 @MainActor @Observable
 final class EqModel {
-    private var rx: Equalizer?
-    private var tx: Equalizer?
-    private var selected: Equalizer? { receive ? rx : tx }
+    private var receiveEqualizer: Equalizer?
+    private var transmitEqualizer: Equalizer?
+    private var selected: Equalizer? { receive ? receiveEqualizer : transmitEqualizer }
     @ObservationIgnored private var observations = [NSKeyValueObservation]()
 
     private var receive = AppPreferences.eqRxSelected.defaultValue
     private(set) var enabled = false
     private(set) var levels = [String: Int]()
-    var connected: Bool { rx != nil && tx != nil }
+    var connected: Bool { receiveEqualizer != nil && transmitEqualizer != nil }
 
     func connect(_ radio: Radio?) {
-        rx = radio?.equalizers[.rxsc]
-        tx = radio?.equalizers[.txsc]
+        receiveEqualizer = radio?.equalizers[.rxsc]
+        transmitEqualizer = radio?.equalizers[.txsc]
         observeSelection()
     }
 

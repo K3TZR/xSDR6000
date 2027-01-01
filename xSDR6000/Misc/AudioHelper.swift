@@ -40,7 +40,7 @@ public final class AudioHelper {
   ///   - id:                 the DeviceID
   /// - Returns:              success / failure
   ///
-  public class func setAsDefault(_ device: AHAudioDevice) -> Bool {
+  public static func setAsDefault(_ device: AHAudioDevice) -> Bool {
     
     var deviceID = device.id
 
@@ -67,7 +67,7 @@ public final class AudioHelper {
   /// - Parameter direction:    Input / Output
   /// - Returns:                an array of AudioDevice
   ///
-  public final class func getDeviceList(for direction: Direction) -> [AHAudioDevice] {
+  public static func getDeviceList(for direction: Direction) -> [AHAudioDevice] {
     
     var deviceArray = [AHAudioDevice]()
     var property = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDevices,
@@ -93,18 +93,9 @@ public final class AudioHelper {
                                       deviceIDs ) == noErr else { fatalError() }
     numberOfDevices = Int(size) / MemoryLayout<AudioDeviceID>.size
     
-    // iterate through the found devices
-    for i in 0..<numberOfDevices {
-      
-      // is the device in the desired direction?
-      if directionOf(deviceIDs.advanced(by: i).pointee) == direction {
-        
-        // YES, initialize an AudioDevice
-        if let device = AHAudioDevice( id: deviceIDs.advanced(by: i ).pointee, direction: direction ) {
-          
-          // add it to the array
-          deviceArray.append( device )
-        }
+    for index in 0..<numberOfDevices where directionOf(deviceIDs[index]) == direction {
+      if let device = AHAudioDevice(id: deviceIDs[index], direction: direction) {
+        deviceArray.append(device)
       }
     }
     return deviceArray
@@ -118,7 +109,7 @@ public final class AudioHelper {
   ///   - id:                 a Device ID
   /// - Returns:              .input / .output
   ///
-  private class func directionOf(_ deviceID: AudioDeviceID) -> Direction {
+  private static func directionOf(_ deviceID: AudioDeviceID) -> Direction {
     var size: UInt32 = 0
     
     // setup for the specified direction
@@ -169,21 +160,6 @@ public struct AHAudioDevice {
       uniqueID = deviceUID
     }
   }
-  
-  // MARK: - Public methods
-  
-  /// Produce a description of this class
-  ///
-  /// - Returns:              a String representation of the class
-  ///
-//  public func desc() -> String {
-//    return "name = \(name!)" + "\n" +
-//      "id = \(id)" + "\n" +
-//      "direction = \(direction.rawValue)" + "\n" +
-//      "isDefault = \(isDefault)" + "\n" +
-//      "uniqueID = \(uniqueID!)" + "\n" +
-//      "ASBD = \(asbd!)" + "\n"
-//  }
   
   // MARK: - Private methods
   

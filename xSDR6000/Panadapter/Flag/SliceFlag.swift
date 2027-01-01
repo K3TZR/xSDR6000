@@ -205,9 +205,9 @@ private struct FlagFrequency: View {
             }
     }
 
-    static func display(_ hz: Int) -> String {
-        let fraction = String(format: "%03d.%03d", hz / 1_000 % 1_000, hz % 1_000)
-        return hz < 1_000_000 ? fraction : "\(hz / 1_000_000)." + fraction
+    static func display(_ hertz: Int) -> String {
+        let fraction = String(format: "%03d.%03d", hertz / 1_000 % 1_000, hertz % 1_000)
+        return hertz < 1_000_000 ? fraction : "\(hertz / 1_000_000)." + fraction
     }
 
     static func parse(_ text: String) -> Double? {

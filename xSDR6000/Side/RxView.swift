@@ -146,7 +146,7 @@ final class RxModel {
     private(set) var modeList: [String] = [String]()
     private(set) var rxAntList: [String] = [String]()
     private(set) var txAntList: [String] = [String]()
-    private(set) var sliceLetter: String? = nil
+    private(set) var sliceLetter: String?
 
     init(slice: Receiver, radio: Radio, split: ReceiverSplit) {
         self.split = split

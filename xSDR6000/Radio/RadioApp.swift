@@ -123,9 +123,9 @@ final class RadioWindowModel: RadioSessionPresenter {
         slices[(index + 1) % slices.count].active = true
     }
 
-    func stepFrequency(up: Bool) {
+    func stepFrequency(increasing: Bool) {
         guard let radio = toolbar.controls?.radio, let slice = radio.findActiveSlice() else { return }
-        let delta = up ? slice.step : -slice.step
+        let delta = increasing ? slice.step : -slice.step
         slice.frequency += delta
         radio.panadapters[slice.panadapterId]?.center += delta
     }
@@ -165,8 +165,8 @@ private struct RadioCommands: Commands {
                     .keyboardShortcut("s")
                 Button("Next Slice") { model.nextSlice() }.keyboardShortcut("n")
                 Button("Toggle TX") { RadioSessionModel.toggleTransmit() }.keyboardShortcut("x")
-                Button("Decr frequency") { model.stepFrequency(up: false) }.keyboardShortcut(.leftArrow)
-                Button("Incr frequency") { model.stepFrequency(up: true) }.keyboardShortcut(.rightArrow)
+                Button("Decr frequency") { model.stepFrequency(increasing: false) }.keyboardShortcut(.leftArrow)
+                Button("Incr frequency") { model.stepFrequency(increasing: true) }.keyboardShortcut(.rightArrow)
             }
             .disabled(!toolbar.isConnected)
         }

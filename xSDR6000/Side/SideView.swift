@@ -29,21 +29,21 @@ struct SideView: View {
 
             ScrollView {
                 VStack(spacing: 0) {
-                    if rxOpen, let rx = model.rx {
-                        RxView(model: rx, signal: model.meters.signal)
-                            .id(ObjectIdentifier(rx))
+                    if rxOpen, let receiver = model.receiver {
+                        RxView(model: receiver, signal: model.meters.signal)
+                            .id(ObjectIdentifier(receiver))
                     }
                     if txOpen {
                         Divider()
                         LevelMeter(.power, model.meters.power)
                         LevelMeter(.swr, model.meters.swr)
-                        TxView(model: model.tx).frame(minHeight: 121)
+                        TxView(model: model.transmitter).frame(minHeight: 121)
                     }
-                    if pcwOpen, let rx = model.rx {
+                    if pcwOpen, let receiver = model.receiver {
                         Divider()
-                        if rx.mode == "CW" {
+                        if receiver.mode == "CW" {
                             LevelMeter(.alc, model.meters.alc)
-                            CWView(model: model.cw).frame(minHeight: 181)
+                            CWView(model: model.morse).frame(minHeight: 181)
                         } else {
                             LevelMeter(.mic, model.meters.mic)
                             LevelMeter(.compression, model.meters.compression)
@@ -54,7 +54,7 @@ struct SideView: View {
                         PhoneView(model: model.phone).frame(minHeight: 210)
                     }
                     if eqOpen {
-                        EqView(model: model.eq).frame(minHeight: 210)
+                        EqView(model: model.equalizer).frame(minHeight: 210)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -68,12 +68,12 @@ struct SideView: View {
 
 @MainActor @Observable
 final class SideModel: NSObject {
-    let tx = TxModel()
-    let cw = CWModel()
+    let transmitter = TxModel()
+    let morse = CWModel()
     let pcw = PCWModel()
     let phone = PhoneModel()
-    let eq = EqModel()
-    private(set) var rx: RxModel?
+    let equalizer = EqModel()
+    private(set) var receiver: RxModel?
     private(set) var meters = SideMeters()
     private var radio: Radio?
     private var split = ReceiverSplit()
@@ -97,25 +97,25 @@ final class SideModel: NSObject {
     func connect(_ radio: Radio?) {
         if self.radio !== radio {
             split = ReceiverSplit()
-            rx = nil
+            receiver = nil
         }
         self.radio = radio
         meters = SideMeters()
-        tx.connect(radio)
+        transmitter.connect(radio)
         pcw.connect(radio)
-        eq.connect(radio)
+        equalizer.connect(radio)
         phone.connect(radio?.transmit)
-        cw.connect(radio?.transmit)
+        morse.connect(radio?.transmit)
         select(radio?.findActiveSlice())
     }
 
     private func select(_ slice: xLib6000.Slice?) {
-        guard rx?.slice !== slice else { return }
+        guard receiver?.slice !== slice else { return }
         meters.signal.value = -127
         if let radio, let slice {
-            rx = RxModel(slice: slice, radio: radio, split: split)
+            receiver = RxModel(slice: slice, radio: radio, split: split)
         } else {
-            rx = nil
+            receiver = nil
         }
     }
 
@@ -141,7 +141,7 @@ final class SideModel: NSObject {
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             split.removed(slice)
-            if rx?.slice === slice {
+            if receiver?.slice === slice {
                 let active = radio?.findActiveSlice()
                 select(active === slice ? nil : active)
             }
@@ -152,7 +152,7 @@ final class SideModel: NSObject {
         guard let profile = note.object as? Profile else { return }
         DispatchQueue.main.async { [weak self] in
             guard let self, radio?.profiles[profile.id] === profile else { return }
-            if profile.id == Profile.Group.tx.rawValue { tx.observeProfile(profile) }
+            if profile.id == Profile.Group.tx.rawValue { transmitter.observeProfile(profile) }
             if profile.id == Profile.Group.mic.rawValue { pcw.observeProfile(profile) }
         }
     }
@@ -161,7 +161,7 @@ final class SideModel: NSObject {
         guard let profile = note.object as? Profile else { return }
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
-            if tx.profile === profile { tx.observeProfile(nil) }
+            if transmitter.profile === profile { transmitter.observeProfile(nil) }
             if pcw.profile === profile { pcw.observeProfile(nil) }
         }
     }
@@ -170,7 +170,7 @@ final class SideModel: NSObject {
         guard let meter = note.object as? Meter, let current = Api.sharedInstance.radio else { return }
         DispatchQueue.main.async { [weak self] in
             guard let self, radio === current else { return }
-            meters.update(meter, radio: current, slice: rx?.slice)
+            meters.update(meter, radio: current, slice: receiver?.slice)
         }
     }
 }

@@ -50,17 +50,25 @@ final class SideMeters {
 }
 
 struct LevelMeter: View {
+    struct Configuration {
+        let title: String
+        let start: Double
+        let end: Double
+        let warning: Double
+        let labels: [String]
+    }
+
     enum Scale {
         case power, swr, mic, compression, alc, signal
 
-        var configuration: (title: String, start: Double, end: Double, warning: Double, labels: [String]) {
+        var configuration: Configuration {
             switch self {
-            case .power: ("RF Pwr", 0, 120, 100, ["0","","","","40","","","","80","","100","","120"])
-            case .swr: ("SWR", 1, 3, 2.5, ["1","","1.5","","","","2.5","","3"])
-            case .mic: ("Level", -40, 5, 0, ["-40dB","","-30","","","","-10","","0",""])
-            case .compression: ("Compression", -25, 0, 1, ["-25dB","","","","","0"])
-            case .alc: ("ALC", 0, 100, 100, ["0","","","","","100"])
-            case .signal: ("Signal", -127, -43, -73, ["","1","","3","","5","","7","","9","","+20","","+40",""])
+            case .power: .init(title: "RF Pwr", start: 0, end: 120, warning: 100, labels: ["0", "", "", "", "40", "", "", "", "80", "", "100", "", "120"])
+            case .swr: .init(title: "SWR", start: 1, end: 3, warning: 2.5, labels: ["1", "", "1.5", "", "", "", "2.5", "", "3"])
+            case .mic: .init(title: "Level", start: -40, end: 5, warning: 0, labels: ["-40dB", "", "-30", "", "", "", "-10", "", "0", ""])
+            case .compression: .init(title: "Compression", start: -25, end: 0, warning: 1, labels: ["-25dB", "", "", "", "", "0"])
+            case .alc: .init(title: "ALC", start: 0, end: 100, warning: 100, labels: ["0", "", "", "", "", "100"])
+            case .signal: .init(title: "Signal", start: -127, end: -43, warning: -73, labels: ["", "1", "", "3", "", "5", "", "7", "", "9", "", "+20", "", "+40", ""])
             }
         }
     }

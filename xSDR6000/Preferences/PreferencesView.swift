@@ -4,9 +4,11 @@ import SwiftUI
 import xLib6000
 
 private enum PreferencesSection: String, CaseIterable, Identifiable {
-    case radio, network, gps, tx
+    case radio, network, gps
+    case transmit = "tx"
     case phoneCW = "phone/cw"
-    case rx, filters, xvtr, colors, info
+    case receive = "rx"
+    case filters, xvtr, colors, info
 
     var id: String { rawValue }
 
@@ -15,9 +17,9 @@ private enum PreferencesSection: String, CaseIterable, Identifiable {
         case .radio: "Radio"
         case .network: "Network"
         case .gps: "GPS"
-        case .tx: "TX"
+        case .transmit: "TX"
         case .phoneCW: "Phone/CW"
-        case .rx: "RX"
+        case .receive: "RX"
         case .filters: "Filters"
         case .xvtr: "XVTR"
         case .colors: "Colors"
@@ -30,9 +32,9 @@ private enum PreferencesSection: String, CaseIterable, Identifiable {
         case .radio: "radio"
         case .network: "network"
         case .gps: "location"
-        case .tx: "antenna.radiowaves.left.and.right"
+        case .transmit: "antenna.radiowaves.left.and.right"
         case .phoneCW: "mic"
-        case .rx: "headphones"
+        case .receive: "headphones"
         case .filters: "slider.horizontal.3"
         case .xvtr: "arrow.left.arrow.right"
         case .colors: "paintpalette"
@@ -92,9 +94,9 @@ struct PreferencesView: View {
         switch selection {
         case .radio: RadioPrefsView(model: connection.general)
         case .network: NetworkPrefsView(model: connection.network)
-        case .tx: TXPrefsView(model: connection.tx)
+        case .transmit: TXPrefsView(model: connection.transmit)
         case .phoneCW: PCWPrefsView(model: connection.phoneCW)
-        case .rx: RxPrefsView(model: connection.rx)
+        case .receive: RxPrefsView(model: connection.receive)
         case .filters: FiltersPrefsView(model: connection.filters)
         default: EmptyView()
         }
@@ -107,9 +109,9 @@ final class RadioPreferences {
     let radio: Radio
     lazy var general = RadioPrefsModel(radio)
     lazy var network = NetworkPrefsModel(radio)
-    lazy var tx = TXPrefsModel(radio)
+    lazy var transmit = TXPrefsModel(radio)
     lazy var phoneCW = PCWPrefsModel(radio)
-    lazy var rx = RxPrefsModel(radio)
+    lazy var receive = RxPrefsModel(radio)
     lazy var filters = FiltersPrefsModel(radio)
 
     init(_ radio: Radio) {

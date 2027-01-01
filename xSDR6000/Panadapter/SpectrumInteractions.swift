@@ -41,9 +41,9 @@ struct SpectrumWheelBridge: NSViewRepresentable {
                 super.scrollWheel(with: event)
                 return
             }
-            let up = (delta > 0) != event.isDirectionInvertedFromDevice
+            let increasing = (delta > 0) != event.isDirectionInvertedFromDevice
             FrequencyTuning(model: tuningModel, width: bounds.width).scroll(
-                up: up, shift: shift, option: event.modifierFlags.contains(.option)
+                increasing: increasing, shift: shift, option: event.modifierFlags.contains(.option)
             )
         }
     }
@@ -106,24 +106,24 @@ struct FrequencyTuning {
         let start = pan.center - bandwidth / 2
         let end = pan.center + bandwidth / 2
         let hzPerPoint = CGFloat(end - start) / width
-        let dx = drag.current.x - drag.previous.x
-        let dy = drag.current.y - drag.previous.y
-        let filterDelta = Int(dy * CGFloat(bandwidth) * 0.001)
+        let horizontalDelta = drag.current.x - drag.previous.x
+        let verticalDelta = drag.current.y - drag.previous.y
+        let filterDelta = Int(verticalDelta * CGFloat(bandwidth) * 0.001)
 
         switch drag.target {
         case .frequency:
             model.updateZoom(drag, width: width)
         case .spectrum:
-            pan.center -= Int(dx * hzPerPoint)
+            pan.center -= Int(horizontalDelta * hzPerPoint)
         case .tnf(let tnf):
-            if abs(dx) > abs(dy) {
+            if abs(horizontalDelta) > abs(verticalDelta) {
                 tnf.frequency = Int(drag.current.x * hzPerPoint) + start
             } else {
                 tnf.width += filterDelta
             }
         case .slice(let slice):
-            if abs(dx) > abs(dy) {
-                let increment = Int(dx * hzPerPoint)
+            if abs(horizontalDelta) > abs(verticalDelta) {
+                let increment = Int(horizontalDelta * hzPerPoint)
                 tune(slice, by: increment)
             } else {
                 switch slice.mode {
@@ -154,7 +154,7 @@ struct FrequencyTuning {
         return Int((Double(frequency) / Double(step)).rounded()) * step
     }
 
-    func scroll(up: Bool, shift: Bool, option: Bool) {
+    func scroll(increasing: Bool, shift: Bool, option: Bool) {
         guard let slice = model.radio.findActiveSlice(on: pan.id) else { return }
         let step: Int
         switch (shift, option) {
@@ -165,7 +165,7 @@ struct FrequencyTuning {
         }
         guard step > 0 else { return }
         let remainder = slice.frequency % step
-        let increment = up ? step - remainder : (remainder == 0 ? -step : -remainder)
+        let increment = increasing ? step - remainder : (remainder == 0 ? -step : -remainder)
         tune(slice, by: increment)
         model.invalidateFrequency()
     }

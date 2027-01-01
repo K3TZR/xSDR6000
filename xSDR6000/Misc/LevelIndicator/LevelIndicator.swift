@@ -10,7 +10,11 @@
 
 import Cocoa
 
-public typealias LegendTuple = (tick: Int?, label: String, fudge: CGFloat)
+public struct LegendEntry {
+    public let tick: Int?
+    public let label: String
+    public let fudge: CGFloat
+}
 
 // swiftlint:disable colon
 struct IndicatorParams {
@@ -44,7 +48,7 @@ final class LevelIndicator: NSView {
         didSet { _peakView?.level = peak ; _peakView?.needsDisplay = true } }
     
     public var font                           = NSFont(name: "Monaco", size: 14.0)
-    public var legends                        : [LegendTuple] = [ (nil, "Level", 0) ]
+    public var legends                        : [LegendEntry] = [LegendEntry(tick: nil, label: "Level", fudge: 0)]
     
     // layout
     @IBInspectable var _style                 : Int = 0
@@ -281,9 +285,9 @@ final class LevelIndicator: NSView {
     }
     /// Draw a legend at specified vertical bar(s)
     ///
-    /// - Parameter legends:        an array of LegendTuple
+    /// - Parameter legends:        an array of LegendEntry
     ///
-    private func drawLegends(_ legends: [LegendTuple]) {
+    private func drawLegends(_ legends: [LegendEntry]) {
         var xPosition: CGFloat = 0.0
         var fix: CGFloat = 0.0
         

@@ -13,7 +13,7 @@ struct NetworkPrefsView: View {
                 HStack {
                     VStack(alignment: .leading) {
                         Text("IP Address")
-                        Text(model.ip.value)
+                        Text(model.ipAddress.value)
                     }
                     Spacer()
                     VStack(alignment: .leading) {
@@ -44,7 +44,7 @@ struct NetworkPrefsView: View {
                             .disabled(true)
                     }
                     Form {
-                        TextField("IP Address", text: $model.draft.ip)
+                        TextField("IP Address", text: $model.draft.ipAddress)
                         TextField("Mask", text: $model.draft.mask)
                         TextField("Gateway", text: $model.draft.gateway)
                     }
@@ -76,19 +76,19 @@ struct NetworkPrefsView: View {
 
 struct NetworkSettings: Equatable {
     var dhcp: Bool
-    var ip: String
+    var ipAddress: String
     var mask: String
     var gateway: String
 
     var isValid: Bool {
-        dhcp || (ip.isValidIP4() && mask.isValidIP4() && gateway.isValidIP4())
+        dhcp || (ipAddress.isValidIP4() && mask.isValidIP4() && gateway.isValidIP4())
     }
 }
 
 @MainActor @Observable
 final class NetworkPrefsModel {
     private let radio: Radio
-    let ip: RadioValue<String>
+    let ipAddress: RadioValue<String>
     let mask: RadioValue<String>
     let mac: RadioValue<String>
     let enforce: RadioValue<Bool>
@@ -103,7 +103,7 @@ final class NetworkPrefsModel {
         get {
             edits ?? NetworkSettings(
                 dhcp: staticIP.value.isEmpty && staticMask.value.isEmpty && staticGateway.value.isEmpty,
-                ip: staticIP.value, mask: staticMask.value, gateway: staticGateway.value
+                ipAddress: staticIP.value, mask: staticMask.value, gateway: staticGateway.value
             )
         }
         set { edits = newValue }
@@ -111,7 +111,7 @@ final class NetworkPrefsModel {
 
     init(_ radio: Radio) {
         self.radio = radio
-        ip = RadioValue(radio, observing: \.ipAddress)
+        ipAddress = RadioValue(radio, observing: \.ipAddress)
         mask = RadioValue(radio, observing: \.netmask)
         mac = RadioValue(radio, observing: \.macAddress)
         enforce = RadioValue(radio, observing: \.enforcePrivateIpEnabled)
@@ -127,7 +127,7 @@ final class NetworkPrefsModel {
         if settings.dhcp {
             radio.staticNetParamsReset()
         } else {
-            radio.staticIp = settings.ip
+            radio.staticIp = settings.ipAddress
             radio.staticNetmask = settings.mask
             radio.staticGateway = settings.gateway
             radio.staticNetParamsSet()

@@ -250,7 +250,6 @@ final class RadioPickerModel: NSObject {
         update(Discovery.sharedInstance.discoveryPackets)
     }
 
-
     @objc private func changed(_ notification: Notification) {
         DispatchQueue.main.async { [weak self] in
             self?.update(Discovery.sharedInstance.discoveryPackets)

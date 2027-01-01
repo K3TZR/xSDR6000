@@ -371,7 +371,6 @@ extension WaterfallRenderer: StreamHandler {
             memcpy(_binDataBuffer.contents().advanced(by: _writeIndex * MemoryLayout<BinData>.stride), &firstBinFrequency, MemoryLayout<Float>.size)
             memcpy(_binDataBuffer.contents().advanced(by: _writeIndex * MemoryLayout<BinData>.stride + MemoryLayout<Float>.stride), &binBandWidth, MemoryLayout<Float>.size)
             
-          
 //          let startingBin = (_constants.startingFrequency - firstBinFrequency) / binBandWidth
 //          let endingBin = (_constants.endingFrequency - firstBinFrequency) / binBandWidth
 //          print("1st Bin Freq  = \(firstBinFrequency)")

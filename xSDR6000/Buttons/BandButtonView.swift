@@ -42,11 +42,11 @@ final class BandButtonModel {
         bands.enumerated().map { Slot(id: $0.offset, number: $0.element.0, title: $0.element.1) }
     }
 
-    private static let hf = slots(Band.hfList)
+    private static let hfSlots = slots(Band.hfList)
     private static let xvtr = slots(Band.xvtrList)
     private let band: RadioValue<String>
     private var showingXvtr = false
-    var slots: [Slot] { showingXvtr ? Self.xvtr : Self.hf }
+    var slots: [Slot] { showingXvtr ? Self.xvtr : Self.hfSlots }
 
     init(_ panadapter: Panadapter) {
         band = RadioValue(panadapter, \.band)

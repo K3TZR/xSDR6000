@@ -119,9 +119,10 @@ struct RadioSheets: ViewModifier {
     let presentation: RadioPresentation?
 
     func body(content: Content) -> some View {
-        content.sheet(item: Binding(get: { presentation?.sheet }, set: { value in
+        let sheetBinding = Binding(get: { presentation?.sheet }, set: { value in
             if value == nil { presentation?.dismiss() }
-        }), onDismiss: { presentation?.didDismiss() }) { sheet in
+        })
+        return content.sheet(item: sheetBinding, onDismiss: { presentation?.didDismiss() }, content: { sheet in
             switch sheet {
             case .startup:
                 StartupMessage { presentation?.dismiss() }
@@ -149,7 +150,7 @@ struct RadioSheets: ViewModifier {
                 .padding(24)
                 .frame(width: 390)
             }
-        }
+        })
     }
 }
 

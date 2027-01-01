@@ -142,7 +142,7 @@ typealias LogFunction = (String, MessageLevel, StaticString, StaticString, Int) 
 /// Frequency bounds are computed from the panadapter each time they are read.
 public struct Params: Identifiable {
     /// Identifies the two stream objects for the lifetime of this display.
-    public struct ID: Hashable {
+    public struct DisplayID: Hashable {
         fileprivate let panadapter: ObjectIdentifier
         fileprivate let waterfall: ObjectIdentifier
     }
@@ -161,7 +161,7 @@ public struct Params: Identifiable {
     var end: Int { center + bandwidth / 2 }
 
     /// Uses object identity so SwiftUI creates fresh models when a connection reuses stream IDs.
-    public var id: ID {
-        ID(panadapter: ObjectIdentifier(panadapter), waterfall: ObjectIdentifier(waterfall))
+    public var id: DisplayID {
+        DisplayID(panadapter: ObjectIdentifier(panadapter), waterfall: ObjectIdentifier(waterfall))
     }
 }

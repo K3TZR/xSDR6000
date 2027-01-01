@@ -15,15 +15,13 @@ public final class RadioManager: NSObject {
     
     // MARK: - Private properties
     
-    private weak var _delegate  : WanManagerDelegate!
+    private weak var _delegate: WanManagerDelegate!
     
-    private var _activity       : NSObjectProtocol?
+    private var _activity: NSObjectProtocol?
     private var _api            = Api.sharedInstance
-    private var _clientId       : String?
+    private var _clientId: String?
     private let _log            = AppLogger.sharedInstance.logMessage
-    private var _wanManager     : WanManager?
-    
-
+    private var _wanManager: WanManager?
     
     // MARK: Initialization
     
@@ -41,7 +39,6 @@ public final class RadioManager: NSObject {
         // start Discovery
         _ = Discovery.sharedInstance
         
-
         if UserDefaults.standard[AppPreferences.smartLinkEnabled] {
             // only log in if we were logged in previously
             if UserDefaults.standard[AppPreferences.smartLinkWasLoggedIn] {
