@@ -13,7 +13,6 @@
 		91537D8A245CEEDC000BE1C8 /* LogViewerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91537D89245CEEDC000BE1C8 /* LogViewerWindow.swift */; };
 		915B9A5B24BF9F2900BEC75B /* MiniView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 915B9A5A24BF9F2900BEC75B /* MiniView.swift */; };
 		916E98A7246196E700287335 /* WanManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916E98A6246196E700287335 /* WanManager.swift */; };
-		919614F723D28F8F0069AE94 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 919614F623D28F8F0069AE94 /* README.md */; };
 		919F57DC24109324001956B0 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 919F57DB24109324001956B0 /* Logger.swift */; };
 		91E2430E246D8DD500AECEC1 /* RadioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E2430D246D8DD500AECEC1 /* RadioManager.swift */; };
 		91E4788A23B666EE004DA6A7 /* AudioHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4780923B666EE004DA6A7 /* AudioHelper.swift */; };
@@ -22,7 +21,6 @@
 		91E4789423B666EE004DA6A7 /* BarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4781C23B666EE004DA6A7 /* BarView.swift */; };
 		91E4789823B666EE004DA6A7 /* AudioStreamAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782023B666EE004DA6A7 /* AudioStreamAdapter.swift */; };
 		91E4789923B666EE004DA6A7 /* ParameterMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782123B666EE004DA6A7 /* ParameterMonitor.swift */; };
-		91E4789A23B666EE004DA6A7 /* xSDR6000.pages in Resources */ = {isa = PBXBuildFile; fileRef = 91E4782323B666EE004DA6A7 /* xSDR6000.pages */; };
 		91E4789B23B666EE004DA6A7 /* xSDR6000.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 91E4782423B666EE004DA6A7 /* xSDR6000.pdf */; };
 		91E4789C23B666EE004DA6A7 /* PCWPrefsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782623B666EE004DA6A7 /* PCWPrefsView.swift */; };
 		91E4789D23B666EE004DA6A7 /* GpsPrefsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E4782723B666EE004DA6A7 /* GpsPrefsView.swift */; };
@@ -627,10 +625,8 @@
 			files = (
 				91E478B223B666EE004DA6A7 /* Basic.tex in Resources */,
 				91E4789B23B666EE004DA6A7 /* xSDR6000.pdf in Resources */,
-				919614F723D28F8F0069AE94 /* README.md in Resources */,
 				91E478B323B666EE004DA6A7 /* Purple.tex in Resources */,
 				91E478B023B666EE004DA6A7 /* Deuteranopia.tex in Resources */,
-				91E4789A23B666EE004DA6A7 /* xSDR6000.pages in Resources */,
 				91E478AE23B666EE004DA6A7 /* Grayscale.tex in Resources */,
 				91E478B423B666EE004DA6A7 /* Tritanopia.tex in Resources */,
 				910BF87C25C39467000BE180 /* BandSegments.plist in Resources */,

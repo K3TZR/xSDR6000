@@ -9,63 +9,8 @@
 // Shares menu, control, and drawing helpers across the AppKit portions of the interface.
 
 import Cocoa
-// import simd
 
 typealias NCtr = NotificationCenter
-
-/*
-extension Bool {
-    var state: NSControl.StateValue {
-        return self == true ? NSControl.StateValue.on : NSControl.StateValue.off
-    }
-}
-
-extension NSButton {
-    /// Boolean equivalent of an NSButton state property
-    ///
-    var boolState: Bool {
-        get { return self.state == NSControl.StateValue.on ? true : false }
-        set { self.state = (newValue == true ? NSControl.StateValue.on : NSControl.StateValue.off) }
-    }
-}
-
-extension NSMenuItem {
-    /// Boolean equivalent of an NSMenuItem state property
-    ///
-    var boolState: Bool {
-        get { return self.state == NSControl.StateValue.on ? true : false }
-        set { self.state = (newValue == true ? NSControl.StateValue.on : NSControl.StateValue.off) }
-    }
-}
-
-extension NSMenuItem {
-    func item(title: String) -> NSMenuItem? {
-        self.submenu?.items.first(where: {$0.title == title})
-    }
-}
-
-extension FileManager {
-    /// Get / create the Application Support folder
-    ///
-    static var appFolder: URL {
-        let fileManager = FileManager.default
-        let urls = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask )
-        let appFolderUrl = urls.first!.appendingPathComponent( Bundle.main.bundleIdentifier! )
-        
-        // does the folder exist?
-        if !fileManager.fileExists( atPath: appFolderUrl.path ) {
-            
-            // NO, create it
-            do {
-                try fileManager.createDirectory( at: appFolderUrl, withIntermediateDirectories: false, attributes: nil)
-            } catch let error as NSError {
-                fatalError("Error creating App Support folder: \(error.localizedDescription)")
-            }
-        }
-        return appFolderUrl
-    }
-}
-*/
 
 extension NSBezierPath {
     
@@ -92,110 +37,6 @@ extension NSBezierPath {
         line( to: CGPoint( x: x, y: toY ) )
     }
     
-    /*
-    /// Fill a Rectangle
-    ///
-    /// - Parameters:
-    ///   - rect:           the rect
-    ///   - color:          the fill color
-    ///
-    func fillRect( _ rect: NSRect, withColor color: NSColor, andAlpha alpha: CGFloat = 1) {
-        // fill the rectangle with the requested color and alpha
-        color.withAlphaComponent(alpha).set()
-        appendRect( rect )
-        fill()
-    }
-    
-    /// Draw a triangle
-    ///
-    ///
-    /// - Parameters:
-    ///   - center:         x-posiion of the triangle's center
-    ///   - topWidth:       width of the triangle
-    ///   - triangleHeight: height of the triangle
-    ///   - topPosition:    y-position of the top of the triangle
-    ///
-    func drawTriangle(at center: CGFloat, topWidth: CGFloat, triangleHeight: CGFloat, topPosition: CGFloat) {
-        move(to: NSPoint(x: center - (topWidth/2), y: topPosition))
-        line(to: NSPoint(x: center + (topWidth/2), y: topPosition))
-        line(to: NSPoint(x: center, y: topPosition - triangleHeight))
-        line(to: NSPoint(x: center - (topWidth/2), y: topPosition))
-        fill()
-    }
-    
-    /// Draw an Oval inside a Rectangle
-    ///
-    /// - Parameters:
-    ///   - rect:           the rect
-    ///   - color:          the color
-    ///   - alpha:          the alpha value
-    ///
-    func drawCircle(in rect: NSRect, color: NSColor, andAlpha alpha: CGFloat = 1) {
-        appendOval(in: rect)
-        color.withAlphaComponent(alpha).set()
-        fill()
-    }
-    
-    /// Draw a Circle
-    ///
-    /// - Parameters:
-    ///   - point:          the center of the circle
-    ///   - radius:         the radius of the circle
-    ///
-    func drawCircle(at point: NSPoint, radius: CGFloat) {
-        let rect = NSRect(x: point.x - radius, y: point.y - radius, width: radius * 2, height: radius * 2)
-        appendOval(in: rect)
-    }
-    
-    /// Draw an X
-    ///
-    /// - Parameters:
-    ///   - point:          the center of the X
-    ///   - halfWidth:      the half width of the X
-    ///
-    func drawX(at point: NSPoint, halfWidth: CGFloat) {
-        move(to: NSPoint(x: point.x - halfWidth, y: point.y + halfWidth))
-        line(to: NSPoint(x: point.x + halfWidth, y: point.y - halfWidth))
-        move(to: NSPoint(x: point.x + halfWidth, y: point.y + halfWidth))
-        line(to: NSPoint(x: point.x - halfWidth, y: point.y - halfWidth))
-    }
-    
-    /// Crosshatch an area
-    ///
-    /// - Parameters:
-    ///   - rect:           the rect
-    ///   - color:          a color
-    ///   - depth:          an integer ( 1, 2 or 3)
-    ///   - linewidth:      width of the crosshatch lines
-    ///   - multiplier:     lines per depth
-    ///
-    func crosshatch(_ rect: NSRect, color: NSColor, depth: Int, twoWay: Bool = false, linewidth: CGFloat = 1, multiplier: Int = 5) {
-        if depth == 1 || depth > 3 { return }
-        
-        // calculate the number of lines to draw
-        let numberOfLines = depth * multiplier * (depth == 2 ? 1 : 2)
-        
-        // calculate the line increment
-        let incr: CGFloat = rect.size.height / CGFloat(numberOfLines)
-        
-        // set color and line width
-        color.set()
-        lineWidth = linewidth
-        
-        // draw the crosshatch
-        for i in 0..<numberOfLines {
-            move( to: CGPoint( x: rect.origin.x, y: CGFloat(i) * incr))
-            line(to: CGPoint(x: rect.origin.x + rect.size.width, y: CGFloat(i+1) * incr))
-        }
-        if twoWay {
-            // draw the opposite crosshatch
-            for i in 0..<numberOfLines {
-                move( to: CGPoint( x: rect.origin.x + rect.size.width, y: CGFloat(i) * incr))
-                line(to: CGPoint(x: rect.origin.x, y: CGFloat(i+1) * incr))
-            }
-        }
-    }
-    */
     /// Stroke and then Remove all points
     ///
     func strokeRemove() {
@@ -204,93 +45,6 @@ extension NSBezierPath {
     }
 }
 
-/*
-extension NSGradient {
-    // return a "basic" Gradient
-    static var basic: NSGradient {
-        let colors = [
-            NSColor(red: 0, green: 0, blue: 0, alpha: 1),                     // black
-            NSColor(red: 0, green: 0, blue: 1, alpha: 1),                     // blue
-            NSColor(red: 0, green: 1, blue: 1, alpha: 1),                     // cyan
-            NSColor(red: 0, green: 1, blue: 0, alpha: 1),                     // green
-            NSColor(red: 1, green: 1, blue: 0, alpha: 1),                     // yellow
-            NSColor(red: 1, green: 0, blue: 0, alpha: 1),                     // red
-            NSColor(red: 1, green: 1, blue: 1, alpha: 1)                      // white
-        ]
-        let locations: [CGFloat] = [ 0.0, 0.15, 0.25, 0.35, 0.55, 0.90, 1.0 ]
-        return NSGradient(colors: colors, atLocations: locations, colorSpace: .deviceRGB)!
-    }
-    
-    // return a "dark" Gradient
-    static var dark: NSGradient {
-        let colors = [
-            NSColor(red: 0, green: 0, blue: 0, alpha: 1),                     // black
-            NSColor(red: 0, green: 0, blue: 1, alpha: 1),                     // blue
-            NSColor(red: 0, green: 1, blue: 0, alpha: 1),                     // green
-            NSColor(red: 1, green: 0, blue: 0, alpha: 1),                     // red
-            NSColor(red: 1, green: 0.71, blue: 0.76, alpha: 1)                // light pink
-        ]
-        let locations: [CGFloat] = [ 0.0, 0.65, 0.90, 0.95, 1.0 ]
-        return NSGradient(colors: colors, atLocations: locations, colorSpace: .deviceRGB)!
-    }
-    
-    // return a "deuteranopia" Gradient
-    static var deuteranopia: NSGradient {
-        let colors = [
-            NSColor(red: 0, green: 0, blue: 0, alpha: 1),                     // black
-            NSColor(red: 0.03, green: 0.23, blue: 0.42, alpha: 1),            // dark blue
-            NSColor(red: 0.52, green: 0.63, blue: 0.84, alpha: 1),            // light blue
-            NSColor(red: 0.65, green: 0.59, blue: 0.45, alpha: 1),            // dark yellow
-            NSColor(red: 1, green: 1, blue: 0, alpha: 1),                     // yellow
-            NSColor(red: 1, green: 1, blue: 0, alpha: 1),                     // yellow
-            NSColor(red: 1, green: 1, blue: 1, alpha: 1)                      // white
-        ]
-        let locations: [CGFloat] = [ 0.0, 0.15, 0.50, 0.65, 0.75, 0.95, 1.0 ]
-        return NSGradient(colors: colors, atLocations: locations, colorSpace: .deviceRGB)!
-    }
-    
-    // return a "grayscale" Gradient
-    static var grayscale: NSGradient {
-        let colors = [
-            NSColor(red: 0, green: 0, blue: 0, alpha: 1),                     // black
-            NSColor(red: 1, green: 1, blue: 1, alpha: 1)                      // white
-        ]
-        let locations: [CGFloat] = [ 0.0, 1.0 ]
-        return NSGradient(colors: colors, atLocations: locations, colorSpace: .deviceRGB)!
-    }
-    
-    // return a "purple" Gradient
-    static var purple: NSGradient {
-        let colors = [
-            NSColor(red: 0, green: 0, blue: 0, alpha: 1),                     // black
-            NSColor(red: 0, green: 0, blue: 1, alpha: 1),                     // blue
-            NSColor(red: 0, green: 1, blue: 0, alpha: 1),                     // green
-            NSColor(red: 1, green: 1, blue: 0, alpha: 1),                     // yellow
-            NSColor(red: 1, green: 0, blue: 0, alpha: 1),                     // red
-            NSColor(red: 0.5, green: 0, blue: 0.5, alpha: 1),                 // purple
-            NSColor(red: 1, green: 1, blue: 1, alpha: 1)                      // white
-        ]
-        let locations: [CGFloat] = [ 0.0, 0.15, 0.30, 0.45, 0.60, 0.75, 1.0 ]
-        return NSGradient(colors: colors, atLocations: locations, colorSpace: .deviceRGB)!
-    }
-    
-    // return a "tritanopia" Gradient
-    static var tritanopia: NSGradient {
-        let colors = [
-            NSColor(red: 0, green: 0, blue: 0, alpha: 1),                     // black
-            NSColor(red: 0, green: 0.27, blue: 0.32, alpha: 1),               // dark teal
-            NSColor(red: 0.42, green: 0.73, blue: 0.84, alpha: 1),            // light blue
-            NSColor(red: 0.29, green: 0.03, blue: 0.09, alpha: 1),            // dark red
-            NSColor(red: 1, green: 0, blue: 0, alpha: 1),                     // red
-            NSColor(red: 0.84, green: 0.47, blue: 0.52, alpha: 1),            // light red
-            NSColor(red: 1, green: 1, blue: 1, alpha: 1)                      // white
-        ]
-        let locations: [CGFloat] = [ 0.0, 0.15, 0.25, 0.45, 0.90, 0.95, 1.0 ]
-        return NSGradient(colors: colors, atLocations: locations, colorSpace: .deviceRGB)!
-    }
-}
-*/
-
 extension NSColor {
     // return a float4 version of an rgba NSColor
     var float4Color: SIMD4<Float> { return SIMD4<Float>( Float(self.redComponent),
@@ -298,47 +52,7 @@ extension NSColor {
                                                          Float(self.blueComponent),
                                                          Float(self.alphaComponent))
     }
-    /*
-    // return a bgr8Unorm version of an rgba NSColor
-    var bgra8Unorm: UInt32 {
-        
-        // capture the component values (assumes that the Blue & Red are swapped)
-        //      see the Note at the top of this class
-        let alpha = UInt32( UInt8( self.alphaComponent * CGFloat(UInt8.max) ) ) << 24
-        let red = UInt32( UInt8( self.redComponent * CGFloat(UInt8.max) ) ) << 16
-        let green = UInt32( UInt8( self.greenComponent * CGFloat(UInt8.max) ) ) << 8
-        let blue = UInt32( UInt8( self.blueComponent * CGFloat(UInt8.max) ) )
-        
-        // return the UInt32 (in bgra format)
-        return alpha + red + green + blue
-    }
-    */
 }
-
-/*
-extension String {
-    var numbers: String {
-        return String(describing: filter { String($0).rangeOfCharacter(from: CharacterSet(charactersIn: "0123456789")) != nil })
-    }
-}
-
-extension String {
-    static func random(length: Int) -> String {
-        let letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-        var randomString = ""
-        
-        while randomString.utf8.count < length {
-            let randomLetter = letters.randomElement()
-            randomString += randomLetter?.description ?? ""
-        }
-        return randomString
-    }
-}
-
-extension String {
-    var expandingTilde: String { NSString(string: self).expandingTildeInPath }
-}
-*/
 
 extension Float {
     // return the Power value of a Dbm (1 watt) value
@@ -352,7 +66,6 @@ extension URL {
     ///
     static var appSupport: URL { return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first! }
     static var logs: URL { return createAsNeeded("net.k3tzr." + AppDelegate.kAppName + "/Logs") }
-    // static var macros: URL { return createAsNeeded("net.k3tzr." + AppDelegate.kAppName + "/Macros") }
     
     static func createAsNeeded(_ folder: String) -> URL {
         let fileManager = FileManager.default
@@ -372,16 +85,6 @@ extension URL {
     }
 }
 
-/*
-extension Int {  
-    var intHzToDoubleMhz: Double { Double(self) / 1_000_000 }
-}
-
-extension Double {
-    var doubleMhzToIntHz: Int { Int( self * 1_000_000 ) }
-}
-*/
-
 extension Bundle {
     static func parsePlist(_ name: String, bundle: Bundle) -> [[String: String]] {
         var arrayOfDict = NSArray()
@@ -399,14 +102,12 @@ extension Bundle {
 extension URLSession {
     func synchronousDataTask(with urlRequest: URLRequest) -> (Data?, Error?) {
         var data: Data?
-        //    var response: URLResponse?
         var error: Error?
         
         let semaphore = DispatchSemaphore(value: 0)
         
         let dataTask = self.dataTask(with: urlRequest) {
             data = $0
-            //      response = $1
             error = $2
             
             semaphore.signal()
@@ -418,218 +119,3 @@ extension URLSession {
         return (data, error)
     }
 }
-
-/*
-extension String {
-    var responseDict: [String: String] {
-        let elementSeparator = "&"
-        let partsSeparator = "="
-        
-        var string = self
-        var parameters = [String: String]()
-        
-        if hasPrefix(elementSeparator) { string = String(dropFirst(1)) }
-        
-        for item in string.components(separatedBy: elementSeparator) {
-            let parts = item.components(separatedBy: partsSeparator)
-            parameters[parts[0]] = parts[1]
-        }
-        return parameters
-    }
-}
-
-func +=<K: RangeReplaceableCollection, V: RangeReplaceableCollection> (left: inout [K: V], right: [K: V]) { left.merge(right, uniquingKeysWith: { (_, new) in new }) }
-
-// MARK: - TOP-LEVEL FUNCTIONS
-
-/// Repeatedly perform a condition func until satisfied or a timeout
-/// - Parameters:
-///   - interval:           how offten to check the condition func (seconds)
-///   - wait:               how long until timeout (seconds)
-///   - condition:          a condition func ()->Bool
-///   - completionHandler:  a completion handler (wasCancelled)->()
-///
-func checkLoop(interval: Int, wait: TimeInterval, condition: @escaping () -> Bool, completionHandler: @escaping (Bool) -> Void) {
-    
-    // create the timer
-    let start = Date()
-    let timer = DispatchSource.makeTimerSource()
-    
-    timer.schedule(deadline: DispatchTime.now(), repeating: .seconds(interval))
-    timer.setEventHandler {
-        // timeout after "wait" seconds
-        if Date(timeIntervalSinceNow: 0).timeIntervalSince(start) > wait {
-            // time out
-            timer.cancel()
-            completionHandler(false)
-        } else {
-            // not time out, check condition
-            if condition() {
-                timer.cancel()
-                completionHandler(true)
-            }
-        }
-    }
-    // start the timer
-    timer.resume()
-}
-
-/// Display an Alert sheet for a limited time or until some condition is met (whichever comes first)
-/// - Parameters:
-///   - message:            the message to display
-///   - window:             the window for the sheet
-///   - interval:           how offten to check the condition func (seconds)
-///   - wait:               how long until timeout (seconds)
-///   - condition:          a condition func ()->Bool
-///   - completionHandler:  a completion handler (wasCancelled)->()
-///
-func waitAlert(message: String, window: NSWindow, interval: Int, wait: TimeInterval, condition: @escaping () -> Bool, completionHandler: @escaping (Bool) -> Void) {
-    
-    // create the timer
-    let start = Date()
-    let timer = DispatchSource.makeTimerSource()
-    let alert = NSAlert()
-    
-    timer.schedule(deadline: DispatchTime.now(), repeating: .seconds(interval))
-    timer.setEventHandler {
-        // timeout after "wait" seconds
-        if Date(timeIntervalSinceNow: 0).timeIntervalSince(start) > wait {
-            // time out
-            timer.cancel()
-            completionHandler(false)
-            DispatchQueue.main.async {
-                window.endSheet(alert.window)
-            }
-        } else {
-            // not time out, check condition
-            if condition() {
-                timer.cancel()
-                completionHandler(true)
-                DispatchQueue.main.async {
-                    window.endSheet(alert.window)
-                }
-            }
-        }
-    }
-    alert.messageText = message
-    alert.alertStyle = .informational
-    alert.addButton(withTitle: "Cancel")
-    alert.beginSheetModal(for: window, completionHandler: { (response) in
-        if response == NSApplication.ModalResponse.alertFirstButtonReturn { timer.cancel() ; completionHandler(false) }
-    })
-    // start the timer
-    timer.resume()
-}
-
-func notImplemented(_ featureName: String) -> NSAlert {
-    
-    let alert = NSAlert()
-    alert.alertStyle = .informational
-    alert.messageText = featureName + " NOT IMPLEMENTED"
-    alert.informativeText = "Later versions may incorporate this feature"
-    return alert
-}
-
-/// Setup & Register User Defaults from a file
-///
-/// - Parameter file:         a file name (w/wo extension)
-///
-func defaults(from file: String) {
-    var fileURL: URL?
-    
-    // get the name & extension
-    let parts = file.split(separator: ".")
-    
-    // exit if invalid
-    guard !parts.isEmpty else {return }
-    
-    if parts.count >= 2 {
-        
-        // name & extension
-        fileURL = Bundle.main.url(forResource: String(parts[0]), withExtension: String(parts[1]))
-        
-    } else if parts.count == 1 {
-        
-        // name only
-        fileURL = Bundle.main.url(forResource: String(parts[0]), withExtension: "")
-    }
-    
-    if let fileURL = fileURL {
-        // load the contents
-        if let myDefaults = NSDictionary(contentsOf: fileURL) as? [String: Any] {
-            
-            // register the defaults
-            UserDefaults.standard.register(defaults: myDefaults)
-        }
-    }
-}
-
-// MARK: - DEBUG FUNCTIONS
-
-/// Print a Responder Chain on the console
-///
-/// - Parameter view:               a view at the root of the chain
-///
-func responderChain(for rootView: NSView) {
-    var currentResponder: NSResponder?
-    
-    DispatchQueue.main.async {
-        currentResponder = rootView as NSResponder
-        
-        Swift.print("\nResponder chain for \(rootView.identifier?.rawValue ?? "No Identifier")\n")
-        while true {
-            if let responder = currentResponder?.nextResponder {
-                
-                if let view = responder as? NSView {
-                    Swift.print("\t\(view.identifier?.rawValue ?? String(describing: view))")
-                } else if let viewController = responder as? NSViewController {
-                    Swift.print("\t\(viewController.identifier?.rawValue ?? String(describing: viewController))")
-                }
-                currentResponder = responder
-            } else {
-                break
-            }
-        }
-        Swift.print("")
-    }
-}
-/// Print a View Hierarchy on the console
-///
-/// - Parameter view:               a view at the root of the chain
-///
-func viewHierarchy(for rootView: NSView) {
-    var currentView: NSView?
-    
-    DispatchQueue.main.async {
-        currentView = rootView as NSView
-        
-        Swift.print("\nView Hierarchy for \(rootView.identifier?.rawValue ?? "No Identifier")\n")
-        while currentView != nil {
-            if let view = currentView?.superview {
-                
-                if view === NSApp.mainWindow?.contentView {
-                    Swift.print("\t\(NSApp.mainWindow?.identifier?.rawValue ?? String(describing: NSApp.mainWindow))")
-                } else {
-                    Swift.print("\t\(view.identifier?.rawValue ?? String(describing: view))")
-                }
-                currentView = view
-            }
-        }
-        Swift.print("")
-    }
-}
-/// Print a list of a view's constraints
-///
-/// - Parameters:
-///   - name:                     the name of the view
-///   - view:                     the view
-///
-func listConstraints(for name: String, view: NSView) {
-    
-    Swift.print("\(name), frame = \(view.frame), isHidden = \(view.isHidden)")
-    for constraint in view.constraints {
-        Swift.print("\t\(constraint)")
-    }
-    Swift.print("")
-}
-*/
