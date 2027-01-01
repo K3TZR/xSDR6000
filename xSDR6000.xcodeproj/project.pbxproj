@@ -280,24 +280,24 @@
 		91E4780723B666EE004DA6A7 /* xSDR6000 */ = {
 			isa = PBXGroup;
 			children = (
-				919614F523D28DB50069AE94 /* xSDR6000.entitlements */,
-				91E4784623B666EE004DA6A7 /* Assets.xcassets */,
-				91E4787423B666EE004DA6A7 /* Info.plist */,
 				91E4786F23B666EE004DA6A7 /* AppDelegate.swift */,
 				91E4787223B666EE004DA6A7 /* AppExtensions.swift */,
-				915B9A5C24C3331A00BEC75B /* Mini */,
-				91E4783223B666EE004DA6A7 /* Radio */,
-				91E4786A23B666EE004DA6A7 /* Panafall */,
-				91E4785C23B666EE004DA6A7 /* Panadapter */,
-				91E4783A23B666EE004DA6A7 /* Waterfall */,
-				91E4780823B666EE004DA6A7 /* Misc */,
-				91E4782223B666EE004DA6A7 /* Documentation */,
-				91E4782523B666EE004DA6A7 /* Preferences */,
+				91E4784623B666EE004DA6A7 /* Assets.xcassets */,
 				91E4783523B666EE004DA6A7 /* Buttons */,
-				91E4784723B666EE004DA6A7 /* Side */,
-				91E4787023B666EE004DA6A7 /* Profiles */,
-				91E4787523B666EE004DA6A7 /* CommonClientCode */,
+				91E4782223B666EE004DA6A7 /* Documentation */,
 				91E4788523B666EE004DA6A7 /* Help */,
+				91E4787423B666EE004DA6A7 /* Info.plist */,
+				915B9A5C24C3331A00BEC75B /* Mini */,
+				91E4780823B666EE004DA6A7 /* Misc */,
+				91E4785C23B666EE004DA6A7 /* Panadapter */,
+				91E4786A23B666EE004DA6A7 /* Panafall */,
+				91E4782523B666EE004DA6A7 /* Preferences */,
+				91E4787023B666EE004DA6A7 /* Profiles */,
+				91E4783223B666EE004DA6A7 /* Radio */,
+				91E4788123B666EE004DA6A7 /* RadioPicker */,
+				91E4784723B666EE004DA6A7 /* Side */,
+				91E4783A23B666EE004DA6A7 /* Waterfall */,
+				919614F523D28DB50069AE94 /* xSDR6000.entitlements */,
 			);
 			path = xSDR6000;
 			sourceTree = "<group>";
@@ -305,6 +305,7 @@
 		91E4780823B666EE004DA6A7 /* Misc */ = {
 			isa = PBXGroup;
 			children = (
+				91E4787723B666EE004DA6A7 /* Keychain.swift */,
 				910BF87B25C39467000BE180 /* BandSegments.plist */,
 				91E4780923B666EE004DA6A7 /* AudioHelper.swift */,
 				91E4780A23B666EE004DA6A7 /* RingBuffer */,
@@ -484,23 +485,6 @@
 				91E4787123B666EE004DA6A7 /* ProfilesView.swift */,
 			);
 			path = Profiles;
-			sourceTree = "<group>";
-		};
-		91E4787523B666EE004DA6A7 /* CommonClientCode */ = {
-			isa = PBXGroup;
-			children = (
-				91E4787623B666EE004DA6A7 /* Misc */,
-				91E4788123B666EE004DA6A7 /* RadioPicker */,
-			);
-			path = CommonClientCode;
-			sourceTree = "<group>";
-		};
-		91E4787623B666EE004DA6A7 /* Misc */ = {
-			isa = PBXGroup;
-			children = (
-				91E4787723B666EE004DA6A7 /* Keychain.swift */,
-			);
-			path = Misc;
 			sourceTree = "<group>";
 		};
 		91E4788123B666EE004DA6A7 /* RadioPicker */ = {

@@ -27,9 +27,9 @@ public final class PanadapterRenderer: NSObject {
     
     // MARK: - Shader structs
     
-    private struct SpectrumValue {
-        var i                                   : ushort                        // intensity
-    }
+//    private struct SpectrumValue {
+//        var i                                   : ushort                        // intensity
+//    }
     
     private struct Constants {
         var delta                               : Float = 0                     // distance between x coordinates
@@ -61,7 +61,7 @@ public final class PanadapterRenderer: NSObject {
     //  private var _fillLevel                    = 1
     
     private let _panQ                         = DispatchQueue(label: AppDelegate.kAppName + ".panQ", attributes: [.concurrent])
-    private let _panDrawQ                     = DispatchQueue(label: AppDelegate.kAppName + ".panDrawQ")
+//    private let _panDrawQ                     = DispatchQueue(label: AppDelegate.kAppName + ".panDrawQ")
     private var _isDrawing                    : DispatchSemaphore = DispatchSemaphore(value: 1)
     
     // swiftlint:enable colon

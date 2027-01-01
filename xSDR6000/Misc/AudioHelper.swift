@@ -1,216 +1,216 @@
+////
+////  AudioHelper.swift
+////  xSDR6000
+////
+////  Created by Douglas Adams on 7/21/18.
+////  Copyright © 2018 Douglas Adams. All rights reserved.
+////
 //
-//  AudioHelper.swift
-//  xSDR6000
+//// Enumerates Core Audio devices by direction and manages default device selection.
 //
-//  Created by Douglas Adams on 7/21/18.
-//  Copyright © 2018 Douglas Adams. All rights reserved.
+//import Foundation
+//import CoreAudio
 //
-
-// Enumerates Core Audio devices by direction and manages default device selection.
-
-import Foundation
-import CoreAudio
-
-// ------------------------------------------------------------------------------
-// MARK: - AudioHelper Class implementation
-// ------------------------------------------------------------------------------
-
-// public typealias DeviceID = UInt32
-
-public final class AudioHelper {
-  
-  // MARK: - Public properties
-  
-  public enum Direction: String {
-    case input = "Input"
-    case output = "Output"
-  }
-  
-  public static var inputDevices: [AHAudioDevice] { return getDeviceList(for: .input) }
-  public static var inputDeviceNames: [String] { return inputDevices.map { $0.name! } }
-  
-  public static var outputDevices: [AHAudioDevice] { return getDeviceList(for: .output) }
-  public static var outputDeviceNames: [String] { return outputDevices.map { $0.name! } }
-
-  // MARK: - Public class methods
-  
-  /// Set the device as the default
-  ///
-  /// - Parameters:
-  ///   - id:                 the DeviceID
-  /// - Returns:              success / failure
-  ///
-  public static func setAsDefault(_ device: AHAudioDevice) -> Bool {
-    
-    var deviceID = device.id
-
-    // get the device's direction
-    let direction = directionOf(deviceID)
-    
-    var propertyAddress = AudioObjectPropertyAddress(mSelector: direction == .input ? kAudioHardwarePropertyDefaultInputDevice : kAudioHardwarePropertyDefaultOutputDevice,
-                                                     mScope: kAudioObjectPropertyScopeGlobal,
-                                                     mElement: kAudioObjectPropertyElementMain)
-    // set the default device
-    let error = AudioObjectSetPropertyData(AudioObjectID(kAudioObjectSystemObject),
-                                           &propertyAddress,
-                                           0,
-                                           nil,
-                                           UInt32(MemoryLayout<AudioDeviceID>.size),
-                                           &deviceID)
-    return error == noErr
-  }
-
-  // MARK: - Private class methods
-  
-  /// Find all AudioDevices
-  ///
-  /// - Parameter direction:    Input / Output
-  /// - Returns:                an array of AudioDevice
-  ///
-  public static func getDeviceList(for direction: Direction) -> [AHAudioDevice] {
-    
-    var deviceArray = [AHAudioDevice]()
-    var property = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDevices,
-                                              mScope: kAudioObjectPropertyScopeGlobal,
-                                              mElement: kAudioObjectPropertyElementMain)
-    // find the number of devices
-    var size: UInt32 = 0
-    var numberOfDevices = 0
-    guard AudioObjectGetPropertyDataSize( AudioObjectID(kAudioObjectSystemObject),
-                                          &property,
-                                          0,
-                                          nil,
-                                          &size ) == noErr else { fatalError() }
-    numberOfDevices = Int(size) / MemoryLayout<AudioDeviceID>.size
-    
-    // get the device ids
-    let deviceIDs = UnsafeMutablePointer<UInt32>.allocate(capacity: numberOfDevices)
-    guard AudioObjectGetPropertyData( AudioObjectID(kAudioObjectSystemObject),
-                                      &property,
-                                      0,
-                                      nil,
-                                      &size,
-                                      deviceIDs ) == noErr else { fatalError() }
-    numberOfDevices = Int(size) / MemoryLayout<AudioDeviceID>.size
-    
-    for index in 0..<numberOfDevices where directionOf(deviceIDs[index]) == direction {
-      if let device = AHAudioDevice(id: deviceIDs[index], direction: direction) {
-        deviceArray.append(device)
-      }
-    }
-    return deviceArray
-  }
-
-  // MARK: - Private class methods
-  
-  /// Obtain the direction (Input/Output) of a Device
-  ///
-  /// - Parameters:
-  ///   - id:                 a Device ID
-  /// - Returns:              .input / .output
-  ///
-  private static func directionOf(_ deviceID: AudioDeviceID) -> Direction {
-    var size: UInt32 = 0
-    
-    // setup for the specified direction
-    var propertyAddress = AudioObjectPropertyAddress(mSelector: kAudioDevicePropertyStreams,
-                                                     mScope: kAudioDevicePropertyScopeInput,
-                                                     mElement: 0)
-    // get the number of devices with the specified id & direction
-    guard AudioObjectGetPropertyDataSize(deviceID,
-                                         &propertyAddress,
-                                         0,
-                                         nil,
-                                         &size) == noErr else { fatalError() }
-    //
-    return (size != 0 ? .input : .output)
-  }
-}
-
-// ------------------------------------------------------------------------------
-// MARK: - AHAudioDevice Struct implementation
-// ------------------------------------------------------------------------------
-
-public struct AHAudioDevice {
-  
-  // MARK: - Public properties
-  
-  public var id: AudioDeviceID
-  public var direction: AudioHelper.Direction
-
-  public var asbd: AudioStreamBasicDescription?
-  public var isDefault: Bool { return isDefaultDevice() }
-  public var name: String?
-  public var uniqueID: String?
-
-  // MARK: - Initialization
-  
-  init?(id: AudioDeviceID, direction: AudioHelper.Direction) {
-    self.id = id
-    self.direction = direction
-    
-    // get the Audio Stream Basic Description
-    if let physicalFormat = getASBD() {
-      // save it
-      asbd = physicalFormat
-      
-      guard let deviceName = stringProperty(kAudioObjectPropertyName),
-            let deviceUID = stringProperty(kAudioDevicePropertyDeviceUID) else { return nil }
-      name = deviceName
-      uniqueID = deviceUID
-    }
-  }
-  
-  // MARK: - Private methods
-  
-  private func stringProperty(_ selector: AudioObjectPropertySelector) -> String? {
-    var address = AudioObjectPropertyAddress(mSelector: selector,
-                                             mScope: kAudioObjectPropertyScopeGlobal,
-                                             mElement: kAudioObjectPropertyElementMain)
-    // Core Audio transfers ownership of the device name and UID to the caller.
-    var value: Unmanaged<CFString>?
-    var size = UInt32(MemoryLayout.size(ofValue: value))
-    guard AudioObjectGetPropertyData(id, &address, 0, nil, &size, &value) == noErr,
-          let value else { return nil }
-    return value.takeRetainedValue() as String
-  }
-
-  /// Determine if this device is the Default device
-  ///
-  /// - Returns:                a Bool
-  ///
-  private func isDefaultDevice() -> Bool {
-    var size = UInt32(MemoryLayout<AudioDeviceID>.size)
-    var deviceID: UInt32 = 0
-    var property = AudioObjectPropertyAddress(mSelector: direction == .input ? kAudioHardwarePropertyDefaultInputDevice : kAudioHardwarePropertyDefaultOutputDevice,
-                                              mScope: kAudioObjectPropertyScopeGlobal,
-                                              mElement: kAudioObjectPropertyElementMain)
-    // get the default device
-    guard AudioObjectGetPropertyData( AudioObjectID(kAudioObjectSystemObject),
-                                      &property,
-                                      0,
-                                      nil,
-                                      &size,
-                                      &deviceID ) == noErr else { fatalError() }
-    return deviceID == id
-  }
-  /// Get the Audio Stream Basic Description
-  ///
-  /// - Returns:              an ASBD (if any)
-  ///
-  private func getASBD() -> AudioStreamBasicDescription? {
-    var asbd = AudioStreamBasicDescription()
-    var formatProperty = AudioObjectPropertyAddress(mSelector: kAudioStreamPropertyPhysicalFormat,
-                                                    mScope: direction == .input ? kAudioDevicePropertyScopeInput : kAudioDevicePropertyScopeOutput,
-                                                    mElement: kAudioObjectPropertyElementMain)
-    // get the AudioStreamBasicDescription
-    var size = UInt32(MemoryLayout<AudioStreamBasicDescription>.size)
-    guard AudioObjectGetPropertyData( id,
-                                      &formatProperty,
-                                      0,
-                                      nil,
-                                      &size,
-                                      &asbd ) == noErr else { fatalError() }
-    return asbd
-  }
-}
+//// ------------------------------------------------------------------------------
+//// MARK: - AudioHelper Class implementation
+//// ------------------------------------------------------------------------------
+//
+//// public typealias DeviceID = UInt32
+//
+//public final class AudioHelper {
+//  
+//  // MARK: - Public properties
+//  
+//  public enum Direction: String {
+//    case input = "Input"
+//    case output = "Output"
+//  }
+//  
+//  public static var inputDevices: [AHAudioDevice] { return getDeviceList(for: .input) }
+//  public static var inputDeviceNames: [String] { return inputDevices.map { $0.name! } }
+//  
+//  public static var outputDevices: [AHAudioDevice] { return getDeviceList(for: .output) }
+//  public static var outputDeviceNames: [String] { return outputDevices.map { $0.name! } }
+//
+//  // MARK: - Public class methods
+//  
+//  /// Set the device as the default
+//  ///
+//  /// - Parameters:
+//  ///   - id:                 the DeviceID
+//  /// - Returns:              success / failure
+//  ///
+//  public static func setAsDefault(_ device: AHAudioDevice) -> Bool {
+//    
+//    var deviceID = device.id
+//
+//    // get the device's direction
+//    let direction = directionOf(deviceID)
+//    
+//    var propertyAddress = AudioObjectPropertyAddress(mSelector: direction == .input ? kAudioHardwarePropertyDefaultInputDevice : kAudioHardwarePropertyDefaultOutputDevice,
+//                                                     mScope: kAudioObjectPropertyScopeGlobal,
+//                                                     mElement: kAudioObjectPropertyElementMain)
+//    // set the default device
+//    let error = AudioObjectSetPropertyData(AudioObjectID(kAudioObjectSystemObject),
+//                                           &propertyAddress,
+//                                           0,
+//                                           nil,
+//                                           UInt32(MemoryLayout<AudioDeviceID>.size),
+//                                           &deviceID)
+//    return error == noErr
+//  }
+//
+//  // MARK: - Private class methods
+//  
+//  /// Find all AudioDevices
+//  ///
+//  /// - Parameter direction:    Input / Output
+//  /// - Returns:                an array of AudioDevice
+//  ///
+//  public static func getDeviceList(for direction: Direction) -> [AHAudioDevice] {
+//    
+//    var deviceArray = [AHAudioDevice]()
+//    var property = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDevices,
+//                                              mScope: kAudioObjectPropertyScopeGlobal,
+//                                              mElement: kAudioObjectPropertyElementMain)
+//    // find the number of devices
+//    var size: UInt32 = 0
+//    var numberOfDevices = 0
+//    guard AudioObjectGetPropertyDataSize( AudioObjectID(kAudioObjectSystemObject),
+//                                          &property,
+//                                          0,
+//                                          nil,
+//                                          &size ) == noErr else { fatalError() }
+//    numberOfDevices = Int(size) / MemoryLayout<AudioDeviceID>.size
+//    
+//    // get the device ids
+//    let deviceIDs = UnsafeMutablePointer<UInt32>.allocate(capacity: numberOfDevices)
+//    guard AudioObjectGetPropertyData( AudioObjectID(kAudioObjectSystemObject),
+//                                      &property,
+//                                      0,
+//                                      nil,
+//                                      &size,
+//                                      deviceIDs ) == noErr else { fatalError() }
+//    numberOfDevices = Int(size) / MemoryLayout<AudioDeviceID>.size
+//    
+//    for index in 0..<numberOfDevices where directionOf(deviceIDs[index]) == direction {
+//      if let device = AHAudioDevice(id: deviceIDs[index], direction: direction) {
+//        deviceArray.append(device)
+//      }
+//    }
+//    return deviceArray
+//  }
+//
+//  // MARK: - Private class methods
+//  
+//  /// Obtain the direction (Input/Output) of a Device
+//  ///
+//  /// - Parameters:
+//  ///   - id:                 a Device ID
+//  /// - Returns:              .input / .output
+//  ///
+//  private static func directionOf(_ deviceID: AudioDeviceID) -> Direction {
+//    var size: UInt32 = 0
+//    
+//    // setup for the specified direction
+//    var propertyAddress = AudioObjectPropertyAddress(mSelector: kAudioDevicePropertyStreams,
+//                                                     mScope: kAudioDevicePropertyScopeInput,
+//                                                     mElement: 0)
+//    // get the number of devices with the specified id & direction
+//    guard AudioObjectGetPropertyDataSize(deviceID,
+//                                         &propertyAddress,
+//                                         0,
+//                                         nil,
+//                                         &size) == noErr else { fatalError() }
+//    //
+//    return (size != 0 ? .input : .output)
+//  }
+//}
+//
+//// ------------------------------------------------------------------------------
+//// MARK: - AHAudioDevice Struct implementation
+//// ------------------------------------------------------------------------------
+//
+//public struct AHAudioDevice {
+//  
+//  // MARK: - Public properties
+//  
+//  public var id: AudioDeviceID
+//  public var direction: AudioHelper.Direction
+//
+//  public var asbd: AudioStreamBasicDescription?
+//  public var isDefault: Bool { return isDefaultDevice() }
+//  public var name: String?
+//  public var uniqueID: String?
+//
+//  // MARK: - Initialization
+//  
+//  init?(id: AudioDeviceID, direction: AudioHelper.Direction) {
+//    self.id = id
+//    self.direction = direction
+//    
+//    // get the Audio Stream Basic Description
+//    if let physicalFormat = getASBD() {
+//      // save it
+//      asbd = physicalFormat
+//      
+//      guard let deviceName = stringProperty(kAudioObjectPropertyName),
+//            let deviceUID = stringProperty(kAudioDevicePropertyDeviceUID) else { return nil }
+//      name = deviceName
+//      uniqueID = deviceUID
+//    }
+//  }
+//  
+//  // MARK: - Private methods
+//  
+//  private func stringProperty(_ selector: AudioObjectPropertySelector) -> String? {
+//    var address = AudioObjectPropertyAddress(mSelector: selector,
+//                                             mScope: kAudioObjectPropertyScopeGlobal,
+//                                             mElement: kAudioObjectPropertyElementMain)
+//    // Core Audio transfers ownership of the device name and UID to the caller.
+//    var value: Unmanaged<CFString>?
+//    var size = UInt32(MemoryLayout.size(ofValue: value))
+//    guard AudioObjectGetPropertyData(id, &address, 0, nil, &size, &value) == noErr,
+//          let value else { return nil }
+//    return value.takeRetainedValue() as String
+//  }
+//
+//  /// Determine if this device is the Default device
+//  ///
+//  /// - Returns:                a Bool
+//  ///
+//  private func isDefaultDevice() -> Bool {
+//    var size = UInt32(MemoryLayout<AudioDeviceID>.size)
+//    var deviceID: UInt32 = 0
+//    var property = AudioObjectPropertyAddress(mSelector: direction == .input ? kAudioHardwarePropertyDefaultInputDevice : kAudioHardwarePropertyDefaultOutputDevice,
+//                                              mScope: kAudioObjectPropertyScopeGlobal,
+//                                              mElement: kAudioObjectPropertyElementMain)
+//    // get the default device
+//    guard AudioObjectGetPropertyData( AudioObjectID(kAudioObjectSystemObject),
+//                                      &property,
+//                                      0,
+//                                      nil,
+//                                      &size,
+//                                      &deviceID ) == noErr else { fatalError() }
+//    return deviceID == id
+//  }
+//  /// Get the Audio Stream Basic Description
+//  ///
+//  /// - Returns:              an ASBD (if any)
+//  ///
+//  private func getASBD() -> AudioStreamBasicDescription? {
+//    var asbd = AudioStreamBasicDescription()
+//    var formatProperty = AudioObjectPropertyAddress(mSelector: kAudioStreamPropertyPhysicalFormat,
+//                                                    mScope: direction == .input ? kAudioDevicePropertyScopeInput : kAudioDevicePropertyScopeOutput,
+//                                                    mElement: kAudioObjectPropertyElementMain)
+//    // get the AudioStreamBasicDescription
+//    var size = UInt32(MemoryLayout<AudioStreamBasicDescription>.size)
+//    guard AudioObjectGetPropertyData( id,
+//                                      &formatProperty,
+//                                      0,
+//                                      nil,
+//                                      &size,
+//                                      &asbd ) == noErr else { fatalError() }
+//    return asbd
+//  }
+//}

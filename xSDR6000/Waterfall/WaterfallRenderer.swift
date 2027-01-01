@@ -53,7 +53,7 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     // swiftlint:disable colon
     // MARK: - Public properties
     
-    var updateNeeded                          = true                          // true == recalc texture coords
+//    var updateNeeded                          = true                          // true == recalc texture coords
     
     struct Intensity {
         var i                                   : UInt16 = 0
@@ -88,7 +88,7 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     
     private var _metalView                    : MTKView!
     private var _commandQueue                 : MTLCommandQueue!
-    private var _binData                      = BinData()
+//    private var _binData                      = BinData()
     private var _line                         = Line()
     private var _device                       : MTLDevice!
     
@@ -100,7 +100,7 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     private var _lineIndexBuffer              : MTLBuffer!
     
     private var _writeIndex                   = 0
-    private var _drawIndex                    = 0
+//    private var _drawIndex                    = 0
     
     private let _waterQ                       = DispatchQueue(label: AppDelegate.kAppName + ".waterQ", attributes: [.concurrent])
     private var _waterDrawQ                   = DispatchQueue(label: AppDelegate.kAppName + ".waterDrawQ")
@@ -117,7 +117,7 @@ public final class WaterfallRenderer: NSObject, MTKViewDelegate {
     // *** Backing properties (Do NOT use) ***
     
     private var __constants                   = Constants()
-    private var __topLine                     = 0
+//    private var __topLine                     = 0
     
     // swiftlint:enable colon
     // MARK: - Initialization
